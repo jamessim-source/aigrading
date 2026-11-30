@@ -476,3 +476,7 @@ PM: *redraw the new course flow* (Weekly AI Direction Discussion, 19 Nov). Four 
 ## 30 Nov: AI answer level removed
 
 PM: *keep settings to a minimal, i do not think we need an answer level dial.* The 0 to 3 control is gone from the Add LO dialog (T2) and the Settings tab (T4). The chat boards (9, M11) show "Hints only, no answers" in place of a level, and the ask-back chip reads "Ask-back only". AI Feedback never gives the answer; it is a fixed rule, not a setting (PRD v1.23).
+
+## 30 Nov (2) — T2: dates in the dialog, submission-method options removed
+
+PM comments on T2. The Add Learning Objective dialog now carries the start, due and end dates directly (the note pointing to Course Management is gone; the resubmission helper reads "until the end date"). The "How students submit" checkboxes and the matching Settings rows are removed: every AI Feedback LO accepts file, photos and typed answer. PRD v1.24.

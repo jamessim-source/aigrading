@@ -2335,7 +2335,7 @@ TJA = dict(
     t_s_when="公開期間と締切", t_f_start="開始日時", t_v_start="2026/11/06 09:00", t_f_due="締切日時", t_v_due="2026/11/13 23:59",
     t_when_course="公開開始日・締切・再提出締切は、この教材を割り当てたコースの「コース管理 › 教材 › 学習項目の公開期間」で設定します。同じ教材を複数のコースで使う場合、コースごとに別の日程を管理できます。",
     t_when_link="コース管理で日程を設定する",
-    t_f_resub="再提出を許可する", t_v_resub="2026/11/20 23:59 まで", t_resub_note="再提出の締切はコース管理で設定します",
+    t_f_resub="再提出を許可する", t_v_resub="2026/11/20 23:59 まで", t_resub_note="終了日まで再提出できます",
     t_s_how="提出方法", t_how=["ファイル（PDF ・ Word ・ Excel ・ PowerPoint）", "写真（複数枚まとめて）", "直接入力"],
     t_how_limit="文字数の上限 2,000字（テナント設定）",
     t_s_review="先生の確認", t_review_on="返却前に先生が確認する",
@@ -2349,7 +2349,7 @@ TJA = dict(
     # Settings tab (read-only; Edit reopens the dialog prefilled)
     t_set_gen=[("種類", "AIフィードバック"), ("学習目標", "第7回 演習レポート"), ("外部LO ID", "—"), ("課題の説明（生徒に表示）", "__desc__")],
     t_set_set=[("公開期間と締切", "__course__"), ("再提出", "許可する"),
-               ("提出方法", "ファイル（PDF ・ Word ・ Excel ・ PowerPoint） ・ 写真（複数枚まとめて） ・ 直接入力（上限 2,000字）"), ("先生の確認", "あり ・ 返却前に先生が確認する"), ("提出前のAIフィードバック", "許可する ・ 回数制限なし（締切まで）")],
+               ("先生の確認", "あり ・ 返却前に先生が確認する"), ("提出前のAIフィードバック", "許可する ・ 回数制限なし（締切まで）")],
     t_set_h_status="公開状態", t_set_status=[("状態", "__status__"), ("作成", "2026/11/05 14:12 ・ HTN Admin"), ("最終更新", "2026/11/05 14:40 ・ HTN Admin")],
     t_set_note="設定はLOを追加したダイアログで入力した内容です。「設定を編集」で同じダイアログが入力済みで開きます。公開期間と締切はコースごとにコース管理で設定します。教材・評価項目・観点は「内容」タブにあります。",
     t_set_course_lead="コース管理で設定（コースごと）", t_edit_dates="コース管理で日程を編集",
@@ -2461,7 +2461,7 @@ TJA = dict(
     t_st2="未確認", t_st2_n="8", t_st2_s="下書きができています。確認して返却してください", t_st3="返却済み", t_st3_n="3 / 30", t_st3_s="30人中3人に返却しました",
     t_open_list="確認する（8件）",
     t_s_sum="設定", t_sum=[("提出期間（コース）", "11月6日 09:00 — 11月13日 23:59 ・ 地域環境統計学（2026年度）"), ("再提出", "許可する ・ 11月20日 23:59 まで（コース）"),
-                            ("提出方法", "ファイル ・ 写真 ・ 直接入力"), ("先生の確認", "あり（返却前に確認）")],
+                            ("先生の確認", "あり（返却前に確認）")],
     # submissions
     t_cols=["生徒", "提出", "状態", ""], t_bulk="一括操作", t_bulk_note="内容を見てから返却することをおすすめします",
     t_rows=[("山田 花子", "11月11日 14:32", "wait", "確認待ち"), ("佐藤 太郎", "11月11日 18:05", "wait", "確認待ち"),
@@ -2611,7 +2611,7 @@ TEN = dict(
     t_s_when="Availability and due date", t_f_start="Opens", t_v_start="6 Nov 2026, 09:00", t_f_due="Due", t_v_due="13 Nov 2026, 23:59",
     t_when_course="The start date, due date and resubmission deadline are set per course, under Course Management › Books › Learning Objectives Availability, for each course this book is assigned to. One book used by several courses can run on a different schedule in each.",
     t_when_link="Set the dates in Course Management",
-    t_f_resub="Allow resubmission", t_v_resub="until 20 Nov 2026, 23:59", t_resub_note="The resubmission deadline is set in Course Management",
+    t_f_resub="Allow resubmission", t_v_resub="until 20 Nov 2026, 23:59", t_resub_note="Students can resubmit until the end date",
     t_s_how="How students submit", t_how=["File (PDF · Word · Excel · PowerPoint)", "Photos (several at once)", "Typed answer"],
     t_how_limit="2,000-character limit (tenant setting)",
     t_s_review="Teacher review", t_review_on="I review the feedback before it is returned",
@@ -2623,7 +2623,7 @@ TEN = dict(
     t_lo_tabs=["Content", "Settings"], t_course_tabs=["Overview", "Submissions"], t_publish="Publish", t_edit="Edit settings", t_save="Save",
     t_set_gen=[("Type", "AI Feedback"), ("Learning Objective", "Session 7 exercise report"), ("External LO ID", "—"), ("Assignment description (shown to students)", "__desc__")],
     t_set_set=[("Availability and due date", "__course__"), ("Resubmission", "Allowed"),
-               ("Submission methods", "File (PDF · Word · Excel · PowerPoint) · Photos (several at once) · Typed (2,000-character limit)"), ("Teacher review", "On · the teacher reviews before it is returned"), ("AI feedback before submission", "On · unlimited drafts until the due date")],
+               ("Teacher review", "On · the teacher reviews before it is returned"), ("AI feedback before submission", "On · unlimited drafts until the due date")],
     t_set_h_status="Publishing", t_set_status=[("Status", "__status__"), ("Created", "5 Nov 2026, 14:12 · HTN Admin"), ("Last updated", "5 Nov 2026, 14:40 · HTN Admin")],
     t_set_note="These are the values entered in the Add LO dialog. Edit settings reopens that dialog prefilled. The availability and due dates are set per course in Course Management. The material, the evaluation items and the criteria live on the Content tab.",
     t_set_course_lead="Set in Course Management, per course", t_edit_dates="Edit dates in Course Management",
@@ -3062,10 +3062,6 @@ def lo_dialog(S, L, edit=False):
         <span class="lbl" style="color:#2196F3">{S["t_dlg_select"]} <span class="req">*</span></span>
         <span class="in" style="border-color:#2196F3;box-shadow:inset 0 0 0 1px #2196F3">{S["t_type_fb"]}<span class="gr">{mi("expandMore", 22)}</span></span>
       </button>{menu}</div>'''
-    how = "".join(
-        f'<button class="check {{{{c{i}}}}}" onClick="{{{{t{i}}}}}"><span class="cbx">{mi("check", 14, "#fff")}</span><span>{label}'
-        + (f'<span class="helper" style="margin:0">{S["t_how_limit"]}</span>' if i == 2 else "") + '</span></button>'
-        for i, label in enumerate(S["t_how"]))
     dialog = f'''<div class="tscrim">
   <div class="dlg">
     <div class="dlg-head"><h2>{title}</h2>{close}</div>
@@ -3083,17 +3079,13 @@ def lo_dialog(S, L, edit=False):
         <h3 class="sec-head">{S["t_dlg_settings"]}</h3>
         <div class="settings-list">
           <div class="setting">
-            <span class="setting-label" style="font-weight:500">{S["t_s_when"]}</span>
-            <!-- Start, due and resubmission dates left this dialog (PM, 22 Sep): they belong to the course, in Course Management -->
-            <div class="alert info" style="margin-top:10px">{mi("calendar", 20, "#2196F3")}<span>{S["t_when_course"]}<br><a href="{tfn("T-CourseBook", L)}" style="font-weight:500;display:inline-block;margin-top:4px">{S["t_when_link"]} →</a></span></div>
+            <span class="setting-label" style="font-weight:500">{S["nf_dlg_dates"]}</span>
+            <!-- Start, due and end dates are set here directly (PM, 30 Nov) -->
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px">{"".join(f'<div>{field(S[k], f"<span class=num>{S[k + chr(95) + chr(118)]}</span>", icon="calendar")}<span class="helper" style="margin:4px 0 0">{S[k + "_h"]}</span></div>' for k in ("nf_d_start", "nf_d_due", "nf_d_end"))}</div>
             <div style="display:flex;align-items:center;gap:16px;margin-top:12px">
               <button class="switch {{{{rs}}}}" onClick="{{{{toggleRs}}}}"><span class="track"></span><span>{S["t_f_resub"]}</span></button>
               <sc-if value="{{{{rsOn}}}}" hint-placeholder-val="{{{{true}}}}"><span class="helper" style="margin:0">{S["t_resub_note"]}</span></sc-if>
             </div>
-          </div>
-          <div class="setting">
-            <span class="setting-label" style="font-weight:500">{S["t_s_how"]}</span>
-            <div style="display:flex;flex-direction:column;gap:2px;margin-top:4px">{how}</div>
           </div>
           <div class="setting">
             <span class="setting-label" style="font-weight:500">{S["t_s_review"]}</span>
@@ -8592,6 +8584,7 @@ TNOTES = {
 }
 TNOTES["t14"] = "TEACHER-ONLY IMPORT (3 Nov; PRD A2 / C2 — the PM assigned the teacher-only mode to AI Feedback; DLSC spec F1). Students never touch Manabie: staff or the teacher upload the reports exported from the external LMS (KULeD) as a ZIP of PDF / Word or an XLSX / CSV with one row per report, into a named batch. The field mapping fixes the external ID, submission time, return due date, the four answers, and the optional past grade and comment; names and student numbers are dropped on import and only the external ID is kept. Unreadable files are listed; the AI check starts right after import and the batch lands on Submission Grading ordered by return due date (T9's Due segment). The page reuses the AI Grading import layout (G4) — one import module, two shapes."
 TNOTES["t2"] = TNOTES["t2"] + " REMOVED 30 Nov (PM: keep settings to a minimum, no answer level dial): the AI answer level control is gone from this dialog and from the Settings tab. AI Feedback never gives the answer, in the feedback or in the chat; that is a fixed rule of the feature, not a setting (PRD v1.23, C3)."
+TNOTES["t2"] = TNOTES["t2"] + " CHANGED 30 Nov (PM comments, PRD v1.24): (1) the start, due and end dates are set in this dialog directly; the note pointing to Course Management is gone. (2) The 'How students submit' options are removed: every AI Feedback LO accepts a file, photos or a typed answer, with no per-LO choice."
 for _k, _a in {"t2": " UPDATED 3 Nov (PRD v1.18): 提出前のAIフィードバック is now ON BY DEFAULT — unlimited drafts until the due date, a tenant may cap it, the teacher sees each student's count; the typed limit is 2,000 characters (Env default, Tenant-level). ADDED 3 Nov — AI ANSWER LEVEL (PRD C3; universities memo's 0–3 dial, Okayama, Kindai 10/22): a per-LO setting under Settings — 0 ask back only · 1 hints and where to look (default) · 2 a pattern on another topic · 3 full explanation; the tenant cap (2 here) greys out the levels above it. It applies to the feedback comments and to the Ask AI chat.", "t3": " UPDATED 3 Nov (PRD v1.18): the 提出の基本条件 paper is REMOVED — the PM dropped the structural checks (a page-count rule cannot apply to a workbook); what the teacher wants checked goes into the evaluation items and comes back as a verdict per criterion, and the student's hint path is the pre-submission AI feedback. ADDED 3 Nov — EVALUATION ITEMS (PRD C3 criteria fidelity; Kyushu Sangyo demo #1–3, DLSC F6, Okayama): the teacher's own numbered list, ★ on the key items, between the requirements and the rubric; 'Generate rubric from items' writes exactly one criterion per item in the teacher's order — never merges, drops or adds — and the rubric header now reads '6 criteria · from 6 items · version 1'. Regenerating after adding files replaces the text (the 21 Oct 'Generate ignored the new files' bug is the negative case). Feedback uses this rubric as-is; the learner side never makes its own.", "t4": " UPDATED 3 Nov (PRD v1.18): 提出前のAIフィードバック reads 許可する ・ 回数制限なし / On · unlimited drafts, and 直接入力 carries the 2,000-character limit. ADDED 3 Nov — the Settings tab lists the AI answer level ('1 · Hints and where to look (tenant cap 2)') with the other per-LO settings.", "t6": " ADDED 3 Nov — DUE-DATE VIEW (DLSC F2, Kindai): a second segment beside the status counts — All · Due this week · Overdue — and a Due column at the end of the table, so a teacher who grades in batches against the return date can work the queue in due order without leaving the page.", "tc2": " ADDED 3 Nov — REFERENCE LIBRARY tab (change list P2; Kindai T2 / Q4, DLSC F7, Okayama): the course's textbook (page / line index), lecture PDFs and the faculty's report-writing guide, each with two switches — Grounding (the feedback cites page and line from it) and Quote check (a deterministic, character-level match of quoted passages). One entity, two uses; an LO picks from it. The textbook text needs the publisher's permission first (open).", "t9": " ADDED 3 Nov — VERDICT PER COMMENT (PRD C3 feedback shape): each draft comment carries ✓ Needs work or ― No issue beside its criterion, the same verdict the student sees. CORRECT THE AI (PRD C2 phase 1, 3 Nov; DLSC F5, Okayama, universities memo): Dismiss ▾ on every comment with a reason (not an issue · too strict · wrong criterion · wrong location) greys it and tags it; Add a missed issue at the report head opens passage / criterion / note and appends it as a teacher-added comment; the info panel counts them as pending criteria changes, and Approve changes (v2) is the phase-2 action that makes the rubric version 2 for every generation from then on. Past comments keep their version.", "t12": " ADDED 3 Nov — VERSIONS LINE: under a feedback LO's status the student's latest version, its time, the chat questions and the draft-check count ('v2 · 16 Nov 14:02 · 4 questions · 2 draft checks' — PRD v1.18: the teacher sees how many pre-submission checks each student used), so the teacher sees iterations without the student pressing Complete (Kindai 2-2 A, Kyushu #8, DLSC F3).", "t13": " ADDED 3 Nov — EXPORT SHAPES (PRD C7): the export dialog gains a Shape switch — Chat and feedback · Results per criterion · Usage — the columns line follows the shape, and every file ships with a data dictionary and the period, filters and rubric version stamped (Kindai D, DLSC F8–F9, Okayama, universities memo)."}.items():
     TNOTES[_k] += _a
 MNOTES = {
