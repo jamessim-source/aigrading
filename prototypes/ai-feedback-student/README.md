@@ -496,3 +496,7 @@ Two new boards after N4. N5 `C-Classes`: the course Class tab, each class with i
 ## 30 Nov (6) — T1, T2, T6, T7, T8 retired
 
 PM decision: the Book Management tree (T1), its Add LO dialog (T2), the course list (T6), course detail (T7) and Learning Objectives Availability (T8) are removed; the new course flow N1-N6 replaces them. `RETIRED` in gen.py maps each to the board that took over, so every link that pointed at them now lands on N2 (Syllabus) or N3 (Add LO).
+
+## 30 Nov (7) — N3: Accept resubmission switch removed
+
+PM comment on N3. The Add LO dialog keeps three switches: teacher review, AI feedback before submission, scoring.
