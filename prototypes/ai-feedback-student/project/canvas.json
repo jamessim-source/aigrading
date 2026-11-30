@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-11-30T07:39:08Z"
+    "at": "2026-11-30T07:53:46Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -434,6 +434,22 @@
       "title": "N4 · New course flow — an LO opened from the tree: its dates, counts, and the students with status, score and due date (JA)",
       "is_interactive": true
     },
+    "C-Classes.dc.html": {
+      "x": 28880,
+      "y": 5400,
+      "w": 1440,
+      "h": 900,
+      "title": "N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class (JA)",
+      "is_interactive": true
+    },
+    "C-Join.dc.html": {
+      "x": 30400,
+      "y": 5400,
+      "w": 1440,
+      "h": 900,
+      "title": "N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined (JA)",
+      "is_interactive": true
+    },
     "T-Book-en.dc.html": {
       "x": 0,
       "y": 7000,
@@ -584,6 +600,22 @@
       "w": 1440,
       "h": 900,
       "title": "N4 · New course flow — an LO opened from the tree: its dates, counts, and the students with status, score and due date (EN)",
+      "is_interactive": true
+    },
+    "C-Classes-en.dc.html": {
+      "x": 28880,
+      "y": 7000,
+      "w": 1440,
+      "h": 900,
+      "title": "N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class (EN)",
+      "is_interactive": true
+    },
+    "C-Join-en.dc.html": {
+      "x": 30400,
+      "y": 7000,
+      "w": 1440,
+      "h": 900,
+      "title": "N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined (EN)",
       "is_interactive": true
     },
     "P-Dialog.dc.html": {
@@ -1473,6 +1505,8 @@
     "C-Syllabus.dc.html",
     "C-AddLO.dc.html",
     "C-LO.dc.html",
+    "C-Classes.dc.html",
+    "C-Join.dc.html",
     "T-Book-en.dc.html",
     "T-Dialog-en.dc.html",
     "T-Material-en.dc.html",
@@ -1492,6 +1526,8 @@
     "C-Syllabus-en.dc.html",
     "C-AddLO-en.dc.html",
     "C-LO-en.dc.html",
+    "C-Classes-en.dc.html",
+    "C-Join-en.dc.html",
     "P-Dialog.dc.html",
     "P-Source.dc.html",
     "P-Detail.dc.html",
@@ -1912,6 +1948,20 @@
       "w": 640,
       "maxH": 460,
       "text": "N4: an LO opened from the tree. Its start, due and end; submitted, returned and average score; and the students with class, status, submitted time, score and the due date each one actually has. Friday-class students show the class override; one student shows a personal extension (the ⋮ menu on a row offers 'Change dates for this student'). Use the class buttons to filter. Review / View go to the existing review board (T12). The score column follows the 18 Nov decision to score per criterion; whether students see the score is still open (PRD C11.20)."
+    },
+    "t20": {
+      "x": 28880,
+      "y": 6360,
+      "w": 640,
+      "maxH": 460,
+      "text": "N5 (PM, 30 Nov: where does a student join a class, and how does a class relate to an LO). The Class tab of the course. A class is a group of students inside the course; it holds no content. PROPOSAL, NOT YET DECIDED: each class has its own join code and QR, so one scan puts the student in the course and in the class. Click Share QR code on a row for that class's dialog; the ⋮ menu carries rename, move students, add by CSV and delete. HOW A CLASS RELATES TO AN LO: the LO belongs to the course's syllabus, so every student of the course gets every LO; the class only changes the dates (an override per class, N2) and what the teacher filters by (N4, dashboards). Assigning an LO to one class only is not in the first version (19 Nov). This replaces T6's drawing of the Thursday and Friday classes as two separate courses. OPEN: one QR per class (drawn) versus one QR per course with the teacher sorting students afterwards; whether a student may be in two classes of one course; what happens to a student in no class."
+    },
+    "t21": {
+      "x": 30400,
+      "y": 6360,
+      "w": 640,
+      "maxH": 460,
+      "text": "N6: the student side of N5, three steps of the learner app drawn side by side. 1 — scan the QR the teacher shared, or type the join code. 2 — the app names the course, the class and the teacher before anything is saved. 3 — joined; the course's LOs appear in To-do with the dates of that class (the Friday class sees its own due date for the Session 7 report). A student who is already in the course and scans another class's code is moved to that class after a confirmation (not drawn)."
     },
     "p_P-Dialog": {
       "x": 0,

@@ -8340,6 +8340,124 @@ def c_lo(S, L):
 for _n, _b in (("C-Blank", c_blank), ("C-Syllabus", c_syllabus), ("C-AddLO", c_addlo), ("C-LO", c_lo)):
     TSCREENS.append(_n); TBUILDERS[_n] = _b
 
+# ---------- N5 / N6: classes inside a course, and a student joining one (PM, 30 Nov) ----------
+NC_JA = dict(
+    nc_t5="BO — コース › クラス", nc_t6="生徒アプリ — クラスに参加",
+    nc_add="クラスを追加", nc_cols=["クラス", "生徒数", "参加コード", "日付の個別設定", ""],
+    nc_rows=[("木曜クラス", "16", "7QK4M2", "なし"), ("金曜クラス", "14", "R8T3VN", "1件のLO")],
+    nc_none="クラス未所属", nc_none_n="0", nc_share="QRコードを共有", nc_view="生徒を表示",
+    nc_dlg_sub="このQRコードを読み取った生徒は、コースとこのクラスに参加します", nc_dlg_code="QRコードが使えない場合は、このコードを入力します",
+    nc_menu=["クラス名を変更", "生徒を移動", "CSVで生徒を追加", "クラスを削除"],
+    nc_s_app="生徒アプリ", nc_steps=["1. QRコードを読み取る", "2. 参加先を確認する", "3. 参加完了"],
+    nc_s_join="クラスに参加", nc_s_scan="先生が共有したQRコードを読み取ってください", nc_s_or="または", nc_s_code="参加コードを入力", nc_s_next="次へ",
+    nc_s_confirm_h="このクラスに参加しますか？", nc_s_course="コース", nc_s_class="クラス", nc_s_teacher="担当", nc_s_teacher_v="安本 雅義", nc_s_class_v="金曜クラス",
+    nc_s_do="参加する", nc_s_back="戻る", nc_s_done_h="参加しました", nc_s_done_p="このコースの課題が「やること」に表示されます。",
+    nc_s_todo="やること", nc_s_todo_rows=[("第7回 演習レポート", "期限 11/14 23:59"), ("第7回 確認クイズ", "期限 11/13 23:59")], nc_s_open="やることを開く",
+)
+NC_EN = dict(
+    nc_t5="BO — Course › Class", nc_t6="Student app — join a class",
+    nc_add="Add class", nc_cols=["Class", "Students", "Join code", "Date overrides", ""],
+    nc_rows=[("Thursday class", "16", "7QK4M2", "None"), ("Friday class", "14", "R8T3VN", "1 LO")],
+    nc_none="Not in a class", nc_none_n="0", nc_share="Share QR code", nc_view="View students",
+    nc_dlg_sub="A student who scans this QR code joins the course and this class", nc_dlg_code="If the QR code cannot be used, students enter this code",
+    nc_menu=["Rename class", "Move students", "Add students by CSV", "Delete class"],
+    nc_s_app="Student app", nc_steps=["1. Scan the QR code", "2. Confirm where you are joining", "3. Joined"],
+    nc_s_join="Join a class", nc_s_scan="Scan the QR code your teacher shared", nc_s_or="or", nc_s_code="Enter the join code", nc_s_next="Next",
+    nc_s_confirm_h="Join this class?", nc_s_course="Course", nc_s_class="Class", nc_s_teacher="Teacher", nc_s_teacher_v="Masayoshi Yasumoto", nc_s_class_v="Friday class",
+    nc_s_do="Join", nc_s_back="Back", nc_s_done_h="You have joined", nc_s_done_p="This course's assignments now appear in your To-do.",
+    nc_s_todo="To-do", nc_s_todo_rows=[("Session 7 exercise report", "Due 14 Nov, 23:59"), ("Session 7 check quiz", "Due 13 Nov, 23:59")], nc_s_open="Open To-do",
+)
+JA.update(NC_JA); EN.update(NC_EN)
+JA["t_titles"]["nf5"] = NC_JA["nc_t5"]; EN["t_titles"]["nf5"] = NC_EN["nc_t5"]
+JA["t_titles"]["nf6"] = NC_JA["nc_t6"]; EN["t_titles"]["nf6"] = NC_EN["nc_t6"]
+
+NC_CSS = """
+.nc-stage{display:flex;gap:56px;justify-content:center;align-items:flex-start;padding:36px 0;background:#F5F5F5;width:100%;height:100%;box-sizing:border-box}
+.nc-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.nc-step{font-size:14px;font-weight:500;color:#424242}
+.nc-phone{width:320px;height:660px;background:#fff;border:1px solid #BDBDBD;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.nc-bar{height:52px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:16px;border-bottom:1px solid #EEEEEE;flex:0 0 52px}
+.nc-body{flex:1;display:flex;flex-direction:column;gap:16px;padding:24px 20px;align-items:stretch}
+.nc-cam{height:240px;border-radius:12px;background:#212121;display:flex;align-items:center;justify-content:center;position:relative}
+.nc-cam .fr{width:150px;height:150px;border:3px solid #fff;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff}
+.nc-or{display:flex;align-items:center;gap:10px;color:#9E9E9E;font-size:12px}.nc-or:before,.nc-or:after{content:"";flex:1;border-top:1px solid #E0E0E0}
+.nc-in{height:48px;border:1px solid #BDBDBD;border-radius:8px;display:flex;align-items:center;padding:0 14px;letter-spacing:3px;font-size:16px;color:#9E9E9E}
+.nc-btn{height:48px;border-radius:24px;background:#2196F3;color:#fff;font-weight:500;display:flex;align-items:center;justify-content:center;font-size:15px}
+.nc-btn.ghost{background:none;color:#2196F3}
+.nc-kv{border:1px solid #E0E0E0;border-radius:12px;padding:4px 16px}.nc-kv div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px}.nc-kv div+div{border-top:1px solid #EEEEEE}.nc-kv .k{color:#757575;flex:0 0 auto}.nc-kv .v{text-align:right;font-weight:500}
+.nc-ok{width:72px;height:72px;border-radius:50%;background:#E8F5E9;color:#2E7D32;display:flex;align-items:center;justify-content:center;align-self:center;margin-top:12px}
+.nc-todo{border:1px solid #E0E0E0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px}.nc-todo .d{font-size:12px;color:#757575}
+"""
+
+NCC_LOGIC = """state = { s: -1, m: -1 };
+  renderVals() { const s = this.state.s, m = this.state.m; return {
+    s0: s === 0, s1: s === 1, m0: m === 0, m1: m === 1,
+    open0: () => this.setState({ s: 0, m: -1 }), open1: () => this.setState({ s: 1, m: -1 }), closeS: () => this.setState({ s: -1 }),
+    tm0: () => this.setState({ m: m === 0 ? -1 : 0 }), tm1: () => this.setState({ m: m === 1 ? -1 : 1 }) }; }"""
+
+def c_classes(S, L):
+    """N5 — the course's Class tab: the classes (student groups) of the course, each with its own join code and
+    QR; Share QR code opens the dialog for that class."""
+    trs = ""
+    for i, (name, n, code, ovr) in enumerate(S["nc_rows"]):
+        menu = (f'<span style="position:relative"><button class="ticon sm" onClick="{{{{tm{i}}}}}" aria-label="More">{mi("more", 18)}</button>'
+                f'<sc-if value="{{{{m{i}}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tpop" style="right:0;top:32px;min-width:220px">' + "".join(f'<span class="it">{t}</span>' for t in S["nc_menu"]) + '</div></sc-if></span>')
+        trs += (f'<tr><td style="font-weight:500">{name}</td><td class="num">{n}</td><td class="num" style="letter-spacing:1px">{code}</td><td>{ovr}</td>'
+                f'<td style="text-align:right;white-space:nowrap"><button class="tbtn sm" onClick="{{{{open{i}}}}}">{mi("share", 16)}{S["nc_share"]}</button><a class="tbtn sm" href="{tfn("C-LO", L)}">{S["nc_view"]}</a>{menu}</td></tr>')
+    trs += f'<tr><td class="cell-muted">{S["nc_none"]}</td><td class="num cell-muted">{S["nc_none_n"]}</td><td><span class="dd">—</span></td><td><span class="dd">—</span></td><td></td></tr>'
+    head = "".join(f'<th>{c}</th>' for c in S["nc_cols"])
+    dlgs = ""
+    for i, (name, n, code, ovr) in enumerate(S["nc_rows"]):
+        dlgs += f'''<sc-if value="{{{{s{i}}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tscrim"><div class="dlg" style="max-width:520px">
+    <div class="dlg-head"><h2>{S["t_share"]} — {name}</h2><button class="ticon" onClick="{{{{closeS}}}}" aria-label="{S["t_close"]}">{mi("close", 24)}</button></div>
+    <div class="dlg-body" style="gap:0;padding:24px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><div class="cell-muted" style="font-size:13px">{S["nc_dlg_sub"]}</div><span class="tbtn outlined">{mi("fileDownload", 18)}{S["t_download"]}</span></div>
+      <div style="margin-top:16px;width:fit-content;border:1px solid #E0E0E0;border-radius:4px;padding:8px">{qr_svg(code, 136)}</div>
+      <hr style="border:0;border-top:1px solid #E0E0E0;margin:24px 0">
+      <div class="cell-muted" style="font-size:13px">{S["nc_dlg_code"]}</div>
+      <div style="display:flex;gap:16px;align-items:center;margin-top:16px"><span class="field" style="flex:1 1 auto"><span class="lbl">{S["t_code"]}</span><span class="in num" style="letter-spacing:1px">{code}</span></span><span class="tbtn outlined">{mi("contentCopy", 18)}{S["t_copy"]}</span></div>
+    </div>
+    <div class="dlg-foot"><button class="tbtn" onClick="{{{{closeS}}}}">{S["t_close"]}</button></div>
+  </div></div></sc-if>'''
+    body = f'<style>{NF_CSS}</style>' + tnav(S, "cm") + f"""<div class="tmain">
+<div class="tscroll">
+  {nf_head(S, L, "C-Classes")}
+  {nf_tabs(S, 3)}
+  <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><span class="tbtn contained">{mi("add", 18)}{S["nc_add"]}</span></div>
+  <div class="tpaper" style="overflow:visible"><div class="table-scroll" style="overflow:visible"><table class="m"><thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div></div>
+</div>
+{dlgs}
+</div>"""
+    return tpage(S, "C-Classes", S["t_titles"]["nf5"], body, logic=NCC_LOGIC)
+
+def c_join(S, L):
+    """N6 — the student side: scan the class QR (or type the code), confirm the course and class, joined."""
+    code = S["nc_rows"][1][2]
+    p1 = f'''<div class="nc-bar">{S["nc_s_join"]}</div><div class="nc-body">
+      <div style="font-size:14px;color:#616161;text-align:center">{S["nc_s_scan"]}</div>
+      <div class="nc-cam"><div class="fr">{qr_svg(code, 120)}</div></div>
+      <div class="nc-or">{S["nc_s_or"]}</div>
+      <div class="nc-in">{S["nc_s_code"]}</div>
+      <div class="nc-btn" style="margin-top:auto">{S["nc_s_next"]}</div></div>'''
+    kv = "".join(f'<div><span class="k">{k}</span><span class="v">{v}</span></div>' for k, v in ((S["nc_s_course"], S["t_course_name"]), (S["nc_s_class"], S["nc_s_class_v"]), (S["nc_s_teacher"], S["nc_s_teacher_v"])))
+    p2 = f'''<div class="nc-bar">{S["nc_s_join"]}</div><div class="nc-body">
+      <div style="font-size:18px;font-weight:500;margin-top:8px">{S["nc_s_confirm_h"]}</div>
+      <div class="nc-kv">{kv}</div>
+      <div class="nc-btn" style="margin-top:auto">{S["nc_s_do"]}</div><div class="nc-btn ghost" style="margin-top:-8px">{S["nc_s_back"]}</div></div>'''
+    todo_rows = "".join(f'<div class="nc-todo"><span style="font-weight:500">{n}</span><span class="d">{d}</span></div>' for n, d in S["nc_s_todo_rows"])
+    p3 = f'''<div class="nc-bar">{S["nc_s_join"]}</div><div class="nc-body">
+      <div class="nc-ok">{mi("checkCircle", 40)}</div>
+      <div style="font-size:18px;font-weight:500;text-align:center">{S["nc_s_done_h"]}</div>
+      <div style="font-size:14px;color:#616161;text-align:center">{S["t_course_name"]} · {S["nc_s_class_v"]}<br>{S["nc_s_done_p"]}</div>
+      <div style="font-size:13px;font-weight:500;color:#757575;margin-top:8px">{S["nc_s_todo"]}</div>{todo_rows}
+      <div class="nc-btn" style="margin-top:auto">{S["nc_s_open"]}</div></div>'''
+    cols = "".join(f'<div class="nc-col"><span class="nc-step">{t}</span><div class="nc-phone">{p}</div></div>' for t, p in zip(S["nc_steps"], (p1, p2, p3)))
+    body = f'<style>{NC_CSS}</style><div class="nc-stage">{cols}</div>'
+    return tpage(S, "C-Join", S["t_titles"]["nf6"], body)
+
+for _n, _b in (("C-Classes", c_classes), ("C-Join", c_join)):
+    TSCREENS.append(_n); TBUILDERS[_n] = _b
+
 def a_task_card(S, compact=False):
     rows = "".join("<tr>" + "".join(f"<td class=num>{c}</td>" for c in r) + "</tr>" for r in S["a_t_rows"])
     chip = "" if compact else f'<span class="chip neutral" style="height:28px;flex:0 0 auto">{ic("sparkle",14)}{S["a_level_chip"]}</span>'
@@ -8511,6 +8629,8 @@ ttitles.append("N1 · New course flow — a new course: the Syllabus tab is empt
 ttitles.append("N2 · New course flow — Course › Syllabus: the tree inside the course, with start / due / end, completion and average score per row; Edit dates here; dates per class")
 ttitles.append("N3 · New course flow — Add LO from the tree: type picker, the three dates in the dialog, settings")
 ttitles.append("N4 · New course flow — an LO opened from the tree: its dates, counts, and the students with status, score and due date")
+ttitles.append("N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class")
+ttitles.append("N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined")
 for lang, S in (("ja", JA), ("en", EN)):
     for i, screen in enumerate(TSCREENS):
         CUR = screen
@@ -8640,6 +8760,10 @@ TNOTES["t18"] = "N3: Add LO opened from a topic row. One dialog: LO type (click 
 TNOTES["t19"] = "N4: an LO opened from the tree. Its start, due and end; submitted, returned and average score; and the students with class, status, submitted time, score and the due date each one actually has. Friday-class students show the class override; one student shows a personal extension (the ⋮ menu on a row offers 'Change dates for this student'). Use the class buttons to filter. Review / View go to the existing review board (T12). The score column follows the 18 Nov decision to score per criterion; whether students see the score is still open (PRD C11.20)."
 for _i, _k in enumerate(["t16", "t17", "t18", "t19"]):
     notes[_k] = {"x": (15 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}
+TNOTES["t20"] = "N5 (PM, 30 Nov: where does a student join a class, and how does a class relate to an LO). The Class tab of the course. A class is a group of students inside the course; it holds no content. PROPOSAL, NOT YET DECIDED: each class has its own join code and QR, so one scan puts the student in the course and in the class. Click Share QR code on a row for that class's dialog; the ⋮ menu carries rename, move students, add by CSV and delete. HOW A CLASS RELATES TO AN LO: the LO belongs to the course's syllabus, so every student of the course gets every LO; the class only changes the dates (an override per class, N2) and what the teacher filters by (N4, dashboards). Assigning an LO to one class only is not in the first version (19 Nov). This replaces T6's drawing of the Thursday and Friday classes as two separate courses. OPEN: one QR per class (drawn) versus one QR per course with the teacher sorting students afterwards; whether a student may be in two classes of one course; what happens to a student in no class."
+TNOTES["t21"] = "N6: the student side of N5, three steps of the learner app drawn side by side. 1 — scan the QR the teacher shared, or type the join code. 2 — the app names the course, the class and the teacher before anything is saved. 3 — joined; the course's LOs appear in To-do with the dates of that class (the Friday class sees its own due date for the Session 7 report). A student who is already in the course and scans another class's code is moved to that class after a confirmation (not drawn)."
+for _i, _k in enumerate(["t20", "t21"]):
+    notes[_k] = {"x": (19 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}
 PNOTES = {
     "P-Dialog": "AI PRACTICE — the Similar Questions Practice LO (jamessim-source/AIpractice: docs/prototype-plan.md, docs/c10-finalized-logic.md = PRD C10 as decided by the PM on 24 Sep; the clickable prototype on branch `prototype`). Redrawn here on this canvas's production components and fitted into the Kindai course: the practice LO sits in Topic 7-1 beside the AI Feedback LO, linked to the Session 7 lecture slides PDF, so Book Management, Course Management, the dashboards and the student app all show it as one more LO. THIS BOARD: DialogCreateLearningMaterial with the new frontend sub-type chosen (a plain LEARNING_OBJECTIVE with ai_practice=true, like Random Activity or Paper Submission — not a new proto type). Type name decided: Similar Questions Practice LO (JA 類題演習 LO is a placeholder; Random Activity already uses AI演習). General Info as for any LO; Settings = the required リンク元の LO picker, fed by the book's LOs whose 演習の元として利用可 switch is on — one here — with the empty-state copy (turn the switch on a PDF LO first); the note of the fields hidden for this type; the flag + tenant-setting gate. Creation and linking are one save. One eligible LO may be linked by several practice LOs. Confirm → P3. T2's type menu also lists this type (click it).",
     "P-Source": "THE SOURCE LO (C10.3): the Session 7 lecture slides — a Learning Objective with a study-guide PDF, the only supported source type in v1 — on its Settings tab. Production's read-only settings, then the eligibility switch 演習の元として利用可 Available as practice source: shown only for supported types, default off; ON here, and LOCKED with the reason (students already have practice sets) — disabled with the reason, never an error on save. Below it, リンクされている類題演習 LO: the practice LOs pointing at this LO (one), with its set count. T1's tree marks this LO with a small 演習の元 chip.",

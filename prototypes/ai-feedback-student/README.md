@@ -488,3 +488,7 @@ PM comment on T2 ("remove all internal comments"). The helper lines under the th
 ## 30 Nov (4) — T3: evaluation items panel removed
 
 PM comment on T3. The Evaluation items panel is gone; the Content tab is the material and one rubric (generated from the upload, edited by the teacher) used for both pre-submission and returned feedback. PRD v1.25.
+
+## 30 Nov (5) — N5 / N6: classes in a course, and a student joining one
+
+Two new boards after N4. N5 `C-Classes`: the course Class tab, each class with its own join code and QR (Share QR code opens the dialog). N6 `C-Join`: the student app, scan or enter code → confirm course and class → joined. One QR per class is a proposal; open points are in the board notes.
