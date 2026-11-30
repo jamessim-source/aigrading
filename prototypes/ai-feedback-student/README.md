@@ -508,3 +508,7 @@ PM comments on N2: a course has at least one class, and the Class tab is where d
 ## 30 Nov (9) — N5: class default dates, per-LO override
 
 PM comment on N5. The class card is followed by Class default dates (start, due, end). In the per-LO table, LOs on the default show its dates in grey marked Default; LOs with their own dates are marked Custom, with Reset to default in edit mode. PRD v1.29.
+
+## 30 Nov (10) — dates follow Moodle
+
+PM: follow Moodle. Dates belong to the LO again. N2 shows the LO dates with Edit dates and Show dates for; N4 Edit dates opens one dialog with the dates for everyone, a switch per class for a class override, and student overrides; N5 is the list of classes with join codes and a Date overrides count. Supersedes (8) and (9). PRD v1.30.

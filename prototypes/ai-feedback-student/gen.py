@@ -8084,7 +8084,7 @@ NF_JA = dict(
     nf_cards=[("提出済み", "24", "/ 30"), ("返却済み", "18", ""), ("平均点", "14.2", "/ 20")],
     nf_stu_cols=["生徒名", "クラス", "状態", "提出日時", "点数", "期限", ""],
     nf_st={"ret": ("返却済み", "published"), "wait": ("確認待ち", "wait"), "late": ("遅延提出", "wait"), "none": ("未提出", "unpublished")},
-    nf_ext="延長", nf_change="この生徒の日付を変更", nf_view="見る", nf_rev="確認", nf_cls=["木曜", "金曜"],
+    nf_ext="延長", nf_change="この生徒の日付を変更", nf_ed_h="日付を編集", nf_ed_all="全員", nf_ed_cls="クラスごとの個別設定", nf_ed_same="全員と同じ", nf_ed_stu="生徒ごとの個別設定", nf_ed_add="生徒を追加", nf_view="見る", nf_rev="確認", nf_cls=["木曜", "金曜"],
     nf_unpub="非公開", nf_pub="公開中", nf_late="遅延",
 )
 NF_EN = dict(
@@ -8109,7 +8109,7 @@ NF_EN = dict(
     nf_cards=[("Submitted", "24", "/ 30"), ("Returned", "18", ""), ("Avg. score", "14.2", "/ 20")],
     nf_stu_cols=["Student Name", "Class", "Status", "Submitted", "Score", "Due", ""],
     nf_st={"ret": ("Returned", "published"), "wait": ("Waiting for review", "wait"), "late": ("Submitted late", "wait"), "none": ("Not submitted", "unpublished")},
-    nf_ext="Extended", nf_change="Change dates for this student", nf_view="View", nf_rev="Review", nf_cls=["Thu", "Fri"],
+    nf_ext="Extended", nf_change="Change dates for this student", nf_ed_h="Edit dates", nf_ed_all="Everyone", nf_ed_cls="Class overrides", nf_ed_same="Same as everyone", nf_ed_stu="Student overrides", nf_ed_add="Add student", nf_view="View", nf_rev="Review", nf_cls=["Thu", "Fri"],
     nf_unpub="Unpublished", nf_pub="Published", nf_late="Late",
 )
 JA.update(NF_JA); EN.update(NF_EN)
@@ -8152,7 +8152,7 @@ def nf_head(S, L, screen, extra_crumbs=None):
     crumbs = [(S["t_cm"], tfn("T-Courses", L)), (S["t_course_name"], tfn("C-Syllabus", L) if extra_crumbs else None)] + (extra_crumbs or [])
     return course_head(S, L, screen, crumbs, S["t_course_name"], f'<span class="ticon">{mi("more", 24)}</span>')
 
-def nf_tree(S, L, edit=False, dates=False):
+def nf_tree(S, L, edit=False, dates=True):
     """The syllabus as a tree table: chapter → topic → LO, with start / due / end, completion and average score on
     every LO row. In edit mode the three dates are inputs. The Friday class override on one LO is shown through holes."""
     icon = {"lo": "lo", "link": "link", "flash": "flash", "fb": "rateReview", "prac": "spark", "paper": "edit"}
@@ -8223,6 +8223,7 @@ NFS_LOGIC = """state = { edit: false, saved: false, g: 0 };
 def c_syllabus(S, L):
     """N2 — the course's Syllabus tab: the tree with dates and stats on every row, Add chapter / topic / LO in place,
     Edit dates on the same screen, and a selector that shows the dates a class actually has."""
+    seg = "".join(f'<button class="{{{{g{i}}}}}" onClick="{{{{setG{i}}}}}">{t}</button>' for i, t in enumerate(S["nf_groups"]))
     body = f'<style>{NF_CSS}</style>' + tnav(S, "cm") + f"""<div class="tmain">
 <div class="tscroll">
   {nf_head(S, L, "C-Syllabus")}
@@ -8230,13 +8231,26 @@ def c_syllabus(S, L):
   <div style="display:flex;flex-direction:column;gap:16px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
       <h3 style="margin:0;font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px">{S["nf_syl"]}<span class="ticon sm">{mi("edit", 16)}</span></h3>
-      <span class="tbtn contained">{mi("add", 18)}{S["nf_add_ch"]}</span>
+      <sc-if value="{{{{viewing}}}}" hint-placeholder-val="{{{{true}}}}"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="helper" style="margin:0">{S["nf_for"]}</span><div class="tseg" role="group">{seg}</div>
+        <button class="tbtn outlined" onClick="{{{{openEdit}}}}">{mi("calendar", 18)}{S["nf_edit_dates"]}</button>
+        <span class="tbtn contained">{mi("add", 18)}{S["nf_add_ch"]}</span>
+      </div></sc-if>
+      <sc-if value="{{{{editing}}}}" hint-placeholder-val="{{{{false}}}}"><div style="display:flex;align-items:center;gap:12px">
+        <button class="tbtn" onClick="{{{{cancelEdit}}}}">{S["nf_cancel"]}</button><button class="tbtn contained" onClick="{{{{saveEdit}}}}">{S["nf_save"]}</button>
+      </div></sc-if>
     </div>
-    <div class="tpaper" style="overflow:hidden">{nf_tree(S, L)}</div>
+    <sc-if value="{{{{friNote}}}}" hint-placeholder-val="{{{{false}}}}"><div class="alert info">{mi("info", 20, "#2196F3")}<span>{S["nf_ovr_note"]}</span></div></sc-if>
+    <sc-if value="{{{{editing}}}}" hint-placeholder-val="{{{{false}}}}"><p class="helper" style="margin:0">{S["nf_dates_help"]}</p></sc-if>
+    <div class="tpaper" style="overflow:hidden">
+      <sc-if value="{{{{viewing}}}}" hint-placeholder-val="{{{{true}}}}">{nf_tree(S, L)}</sc-if>
+      <sc-if value="{{{{editing}}}}" hint-placeholder-val="{{{{false}}}}">{nf_tree(S, L, edit=True)}</sc-if>
+    </div>
   </div>
 </div>
+<sc-if value="{{{{saved}}}}" hint-placeholder-val="{{{{false}}}}"><div class="snack">{mi("checkCircle", 18, "#fff")}<span style="margin-left:8px">{S["nf_saved"]}</span><button class="ticon sm" style="color:#fff;margin-left:12px" onClick="{{{{hideSaved}}}}" aria-label="close">{mi("close", 16)}</button></div></sc-if>
 </div>"""
-    return tpage(S, "C-Syllabus", S["t_titles"]["nf2"], body)
+    return tpage(S, "C-Syllabus", S["t_titles"]["nf2"], body, logic=NFS_LOGIC)
 
 NFD_LOGIC = """state = { s0: true, s1: true, s2: true, menu: false };
   renderVals() { const v = { menuOpen: this.state.menu, toggleMenu: () => this.setState({ menu: !this.state.menu }) };
@@ -8278,10 +8292,13 @@ def c_addlo(S, L):
 </div>"""
     return tpage(S, "C-AddLO", S["t_titles"]["nf3"], body, logic=NFD_LOGIC)
 
-NFL_LOGIC = """state = { g: 0, m: -1 };
+NFL_LOGIC = """state = { g: 0, m: -1, d: false, o0: false, o1: true };
   renderVals() { const g = this.state.g; const v = { g0: g === 0 ? "on" : "", g1: g === 1 ? "on" : "", g2: g === 2 ? "on" : "",
       setG0: () => this.setState({ g: 0 }), setG1: () => this.setState({ g: 1 }), setG2: () => this.setState({ g: 2 }),
-      thu: g === 2 ? "nf-hide" : "", fri: g === 1 ? "nf-hide" : "" };
+      thu: g === 2 ? "nf-hide" : "", fri: g === 1 ? "nf-hide" : "",
+      dOpen: this.state.d, openD: () => this.setState({ d: true, m: -1 }), closeD: () => this.setState({ d: false }),
+      ow0: this.state.o0 ? "on" : "", ow1: this.state.o1 ? "on" : "", oOn0: this.state.o0, oOn1: this.state.o1, oOff0: !this.state.o0, oOff1: !this.state.o1,
+      to0: () => this.setState({ o0: !this.state.o0 }), to1: () => this.setState({ o1: !this.state.o1 }) };
     for (let i = 0; i < 10; i++) { v["mo" + i] = this.state.m === i; v["tm" + i] = () => this.setState({ m: this.state.m === i ? -1 : i }); }
     return v; }"""
 
@@ -8303,7 +8320,7 @@ def c_lo(S, L):
         chip = f' <span class="tchip wait" style="height:20px;font-size:11px">{S["nf_ext"]}</span>' if dk == "ext" else ""
         act = (f'<a class="tbtn sm outlined" href="{tfn("T-Review", L)}">{S["nf_rev"] if st in ("wait", "late") else S["nf_view"]}</a>' if st != "none" else "")
         menu = (f'<span style="position:relative"><button class="ticon sm" onClick="{{{{tm{i}}}}}" aria-label="More">{mi("more", 18)}</button>'
-                f'<sc-if value="{{{{mo{i}}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tpop" style="right:0;top:32px;min-width:240px"><span class="it">{mi("calendar", 20, "#757575")}{S["nf_change"]}</span></div></sc-if></span>')
+                f'<sc-if value="{{{{mo{i}}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tpop" style="right:0;top:32px;min-width:240px"><span class="it" onClick="{{{{openD}}}}">{mi("calendar", 20, "#757575")}{S["nf_change"]}</span></div></sc-if></span>')
         trs += (f'<tr class="{{{{{"thu" if cls == thu else "fri"}}}}}"><td class="idx num">{i + 1}</td><td><a class="cell-link" href="{tfn("T-DashStudent", L)}">{name}</a></td><td>{cls}</td>'
                 f'<td><span class="tchip {tone}">{lbl}</span></td><td class="num">{nf_date(sub, L) if sub else dd}</td><td class="num">{score or dd}</td>'
                 f'<td><span class="num">{due}</span>{chip}</td><td style="text-align:right;white-space:nowrap">{act}{menu}</td></tr>')
@@ -8312,19 +8329,39 @@ def c_lo(S, L):
     kv = "".join(f'<div><div class="k">{k}</div><div class="v num">{v}</div></div>' for k, v in ((S["nf_d_start"], st_), (S["nf_d_due"], du_), (S["nf_d_end"], en_)))
     cards = "".join(ov_card(ic, tn, l, v, u, "", None, L) for (l, v, u), (ic, tn) in zip(S["nf_cards"], (("checks", "blue"), ("checkCircle", "green"), ("rateReview", ""))))
     seg = "".join(f'<button class="{{{{g{i}}}}}" onClick="{{{{setG{i}}}}}">{t}</button>' for i, t in enumerate(S["nf_groups"]))
+    def _f(k, v):
+        return field(S[k], f"<span class=num>{v}</span>", icon="calendar")
+    g3 = 'display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px'
+    cls_rows = ""
+    for _i, (_c, _du, _en) in enumerate(((S["nc_rows"][0][0], du_, en_), (S["nc_rows"][1][0], nf_date("11/14 23:59", L), nf_date("11/16 23:59", L)))):
+        cls_rows += (f'<div style="display:flex;align-items:center;gap:16px;min-height:56px"><button class="switch {{{{ow{_i}}}}}" onClick="{{{{to{_i}}}}}" style="flex:0 0 200px"><span class="track"></span><span>{_c}</span></button>'
+                     f'<sc-if value="{{{{oOff{_i}}}}}" hint-placeholder-val="{{{{{"true" if _i == 0 else "false"}}}}}"><span class="cell-muted" style="font-size:13px">{S["nf_ed_same"]}</span></sc-if>'
+                     f'<sc-if value="{{{{oOn{_i}}}}}" hint-placeholder-val="{{{{{"false" if _i == 0 else "true"}}}}}"><div style="{g3};flex:1">{_f("nf_d_start", st_)}{_f("nf_d_due", _du)}{_f("nf_d_end", _en)}</div></sc-if></div>')
+    dlg = f'''<sc-if value="{{{{dOpen}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tscrim"><div class="dlg" style="max-width:940px">
+    <div class="dlg-head"><h2>{S["nf_ed_h"]} — {S["nf_lo"]}</h2><button class="ticon" onClick="{{{{closeD}}}}" aria-label="{S["t_close"]}">{mi("close", 24)}</button></div>
+    <div class="dlg-body">
+      <div class="lm-section"><h3 class="sec-head">{S["nf_ed_all"]}</h3><div style="{g3}">{_f("nf_d_start", st_)}{_f("nf_d_due", du_)}{_f("nf_d_end", en_)}</div></div>
+      <div class="lm-section"><h3 class="sec-head">{S["nf_ed_cls"]}</h3><div style="display:flex;flex-direction:column;gap:8px">{cls_rows}</div></div>
+      <div class="lm-section"><h3 class="sec-head">{S["nf_ed_stu"]}</h3>
+        <div style="display:flex;align-items:center;gap:16px"><span style="flex:0 0 200px;font-size:14px">{names[4]}</span><div style="{g3};flex:1">{_f("nf_d_start", st_)}{_f("nf_d_due", d_ext)}{_f("nf_d_end", nf_date("11/19 23:59", L))}</div><span class="ticon sm">{mi("close", 18)}</span></div>
+        <span class="tbtn sm" style="margin-top:12px;align-self:flex-start">{mi("add", 16)}{S["nf_ed_add"]}</span></div>
+    </div>
+    <div class="dlg-foot"><button class="tbtn" onClick="{{{{closeD}}}}">{S["nf_cancel"]}</button><button class="tbtn contained" onClick="{{{{closeD}}}}">{S["nf_save"]}</button></div>
+  </div></div></sc-if>'''
     body = f'<style>{NF_CSS}</style>' + tnav(S, "cm") + f"""<div class="tmain">
 <div class="tscroll">
   {tcrumbs(S, "C-LO", [(S["t_cm"], tfn("T-Courses", L)), (S["t_course_name"], tfn("C-Syllabus", L)), (S["nf_lo_crumb"], tfn("C-Syllabus", L)), (S["nf_lo"], None)])}
   <div class="tphead"><h1 style="display:flex;align-items:center;gap:10px"><span class="lm-type" style="width:32px;height:32px">{mi("rateReview", 18)}</span>{S["nf_lo"]}<span class="tchip type">{S["t_type_fb"]}</span><span class="tchip published">{S["nf_pub"]}</span></h1>
     <div class="acts"><a class="tbtn outlined" href="{tfn("T-Material", L)}">{mi("edit", 18)}{S["nf_edit_lo"]}</a><a class="tbtn contained" href="{tfn("T-List", L)}">{S["nf_review"]}</a></div></div>
   <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="tpaper" style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div class="nf-kv">{kv}</div><span class="tbtn outlined" style="margin-right:20px">{mi("calendar", 18)}{S["nf_edit_dates"]}</span></div>
+    <div class="tpaper" style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div class="nf-kv">{kv}</div><button class="tbtn outlined" style="margin-right:20px" onClick="{{{{openD}}}}">{mi("calendar", 18)}{S["nf_edit_dates"]}</button></div>
     <div class="ov-row" style="margin-bottom:0">{cards}</div>
     <div style="display:flex;align-items:center;gap:12px"><span class="helper" style="margin:0">{S["nf_tabs"][3]}</span><div class="tseg" role="group">{seg}</div></div>
     <div class="tpaper" style="overflow:visible"><div class="table-scroll" style="overflow:visible"><table class="m"><thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div>
       <div class="pagination"><span>{S["t_rows_pp"]} 10</span><span>1-10 / 30</span><span style="display:flex">{tools("expandMore!", "expandMore!")}</span></div></div>
   </div>
 </div>
+{dlg}
 </div>"""
     return tpage(S, "C-LO", S["t_titles"]["nf4"], body, logic=NFL_LOGIC)
 
@@ -8334,7 +8371,7 @@ for _n, _b in (("C-Blank", c_blank), ("C-Syllabus", c_syllabus), ("C-AddLO", c_a
 # ---------- N5 / N6: classes inside a course, and a student joining one (PM, 30 Nov) ----------
 NC_JA = dict(
     nc_t5="BO — コース › クラス", nc_t6="生徒アプリ — クラスに参加",
-    nc_add="クラスを追加", nc_copy_dates="他のクラスから日付をコピー", nc_def_h="クラスの既定の日付", nc_lo_h="LOごとの日付", nc_custom="個別設定", nc_default="既定", nc_reset="既定に戻す", nc_cols=["クラス", "生徒数", "参加コード", "日付", ""], nc_viewdates="日付を表示",
+    nc_add="クラスを追加", nc_copy_dates="他のクラスから日付をコピー", nc_def_h="クラスの既定の日付", nc_lo_h="LOごとの日付", nc_custom="個別設定", nc_default="既定", nc_reset="既定に戻す", nc_cols=["クラス", "生徒数", "参加コード", "日付の個別設定", ""], nc_viewdates="日付を表示",
     nc_rows=[("木曜クラス", "16", "7QK4M2", "なし"), ("金曜クラス", "14", "R8T3VN", "1件のLO")],
     nc_none="クラス未所属", nc_none_n="0", nc_share="QRコードを共有", nc_view="生徒を表示",
     nc_dlg_sub="このQRコードを読み取った生徒は、コースとこのクラスに参加します", nc_dlg_code="QRコードが使えない場合は、このコードを入力します",
@@ -8347,7 +8384,7 @@ NC_JA = dict(
 )
 NC_EN = dict(
     nc_t5="BO — Course › Class", nc_t6="Student app — join a class",
-    nc_add="Add class", nc_copy_dates="Copy dates from another class", nc_def_h="Class default dates", nc_lo_h="Dates per LO", nc_custom="Custom", nc_default="Default", nc_reset="Reset to default", nc_cols=["Class", "Students", "Join code", "Dates", ""], nc_viewdates="View dates",
+    nc_add="Add class", nc_copy_dates="Copy dates from another class", nc_def_h="Class default dates", nc_lo_h="Dates per LO", nc_custom="Custom", nc_default="Default", nc_reset="Reset to default", nc_cols=["Class", "Students", "Join code", "Date overrides", ""], nc_viewdates="View dates",
     nc_rows=[("Thursday class", "16", "7QK4M2", "None"), ("Friday class", "14", "R8T3VN", "1 LO")],
     nc_none="Not in a class", nc_none_n="0", nc_share="Share QR code", nc_view="View students",
     nc_dlg_sub="A student who scans this QR code joins the course and this class", nc_dlg_code="If the QR code cannot be used, students enter this code",
@@ -8380,66 +8417,24 @@ NC_CSS = """
 .nc-todo{border:1px solid #E0E0E0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px}.nc-todo .d{font-size:12px;color:#757575}
 """
 
-NCC_LOGIC = """state = { g: 0, edit: false, saved: false, s: false, m: false };
-  renderVals() { const g = this.state.g, e = this.state.edit; const h = (c) => c ? "" : "nc-hide"; return {
-    g0: g === 0 ? "on" : "", g1: g === 1 ? "on" : "",
-    setG0: () => this.setState({ g: 0, edit: false, m: false }), setG1: () => this.setState({ g: 1, edit: false, m: false }),
-    c0: h(g === 0), c1: h(g === 1), v0: h(g === 0 && !e), v1: h(g === 1 && !e), e0: h(g === 0 && e), e1: h(g === 1 && e),
-    viewing: !e, editing: e, saved: this.state.saved, menu: this.state.m,
-    openEdit: () => this.setState({ edit: true, saved: false, m: false }), cancelEdit: () => this.setState({ edit: false }), saveEdit: () => this.setState({ edit: false, saved: true }), hideSaved: () => this.setState({ saved: false }),
-    s0: this.state.s && g === 0, s1: this.state.s && g === 1, openS: () => this.setState({ s: true, m: false }), closeS: () => this.setState({ s: false }),
-    tm: () => this.setState({ m: !this.state.m }) }; }"""
-
-NC_FRI = {1: ("11/06 09:00", "11/14 23:59", "11/16 23:59")}   # the Friday class runs the Session 7 report a day later
-NC_DEF = [("2026/10/01 09:00", "2027/01/21 23:59", "2027/01/28 23:59"), ("2026/10/02 09:00", "2027/01/22 23:59", "2027/01/29 23:59")]   # class default start / due / end
-
-def nc_def(ci, L):
-    return [v if L == "ja" else v.replace(" ", ", ") for v in NC_DEF[ci]]
-
-def nc_dates(S, L, ci, edit):
-    """The dates of one class: every LO of the syllabus with this class's start, due and end. In edit mode the
-    cells are inputs."""
-    icon = {"lo": "lo", "link": "link", "flash": "flash", "fb": "rateReview", "prac": "spark", "paper": "edit"}
-    dd = '<span class="dd">—</span>'
-    df = nc_def(ci, L)
-    def cell(v, d):
-        if edit:
-            return f'<input class="tinput" style="width:160px;height:34px;padding:0 8px;font-size:13px" value="{v}" placeholder="{d}">'
-        return f'<span class="num">{v}</span>' if v else f'<span class="num" style="color:#9E9E9E">{d}</span>'
-    trs, fbi = "", 0
-    for ch, topics in S["t_av_rows"]:
-        trs += f'<tr class="nf-ch"><td class="nm" colspan="5">{ch}</td></tr>'
-        for tp, los in topics:
-            trs += f'<tr class="nf-tp"><td class="nm" colspan="5">{tp}</td></tr>'
-            for name, kind, start, end, resub in los:
-                if kind == "fb":
-                    base = NF_FB_DATES[fbi % len(NF_FB_DATES)]
-                    st, du, en = (nf_date(x, L) for x in (NC_FRI.get(fbi, base) if ci == 1 else base))
-                    fbi += 1
-                    tag = f'<span class="tchip wait" style="height:20px;font-size:11px">{S["nc_custom"]}</span>' + (f'<span class="tbtn sm" style="margin-left:6px">{S["nc_reset"]}</span>' if edit else "")
-                else:
-                    st, du, en = "", "", ""
-                    tag = f'<span class="cell-muted" style="font-size:12px">{S["nc_default"]}</span>'
-                chip = f'<span class="tchip type" style="margin-left:6px">{S["t_type_fb"]}</span>' if kind == "fb" else ""
-                trs += (f'<tr class="nf-lo"><td class="nm"><span class="name-cell"><span class="lm-type{" ppr" if kind == "paper" else ""}" style="width:22px;height:22px;flex:0 0 22px">{mi(icon[kind], 14)}</span>{name}{chip}</span></td>'
-                        f'<td>{cell(st, df[0])}</td><td>{cell(du, df[1])}</td><td>{cell(en, df[2])}</td><td style="white-space:nowrap">{tag}</td></tr>')
-    head = "".join(f'<th>{c}</th>' for c in S["nf_cols"][:4]) + "<th></th>"
-    return f'<div class="table-scroll"><table class="m nf-tree"><thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div>'
+NCC_LOGIC = """state = { s: -1, m: -1 };
+  renderVals() { const s = this.state.s, m = this.state.m; return {
+    s0: s === 0, s1: s === 1, m0: m === 0, m1: m === 1,
+    open0: () => this.setState({ s: 0, m: -1 }), open1: () => this.setState({ s: 1, m: -1 }), closeS: () => this.setState({ s: -1 }),
+    tm0: () => this.setState({ m: m === 0 ? -1 : 0 }), tm1: () => this.setState({ m: m === 1 ? -1 : 1 }) }; }"""
 
 def c_classes(S, L):
-    """N5 — the course's Class tab: pick a class, see its join code and students, and set its dates. Dates are
-    edited here and nowhere else; a student who joins with the class's code gets these dates."""
-    seg = "".join(f'<button class="{{{{g{i}}}}}" onClick="{{{{setG{i}}}}}">{r[0]}</button>' for i, r in enumerate(S["nc_rows"]))
-    heads, tables, dlgs, defs = "", "", "", ""
+    """N5 — the course's Class tab: the classes (student groups) of the course, each with its own join code and
+    QR; Share QR code opens the dialog for that class."""
+    trs = ""
     for i, (name, n, code, ovr) in enumerate(S["nc_rows"]):
-        heads += (f'<div class="{{{{c{i}}}}}"><div class="nf-kv" style="align-items:center">'
-                  f'<div><div class="k">{S["nc_cols"][0]}</div><div class="v" style="font-weight:500">{name}</div></div>'
-                  f'<div><div class="k">{S["nc_cols"][1]}</div><div class="v num"><a class="cell-link" href="{tfn("C-LO", L)}">{n}</a></div></div>'
-                  f'<div><div class="k">{S["nc_cols"][2]}</div><div class="v num" style="letter-spacing:1px">{code}</div></div></div></div>')
-        _d = nc_def(i, L)
-        defs += (f'<div class="{{{{c{i}}}}}"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:16px 20px 20px">'
-                 + "".join(field(S[k], f"<span class=num>{v}</span>", icon="calendar") for k, v in zip(("nf_d_start", "nf_d_due", "nf_d_end"), _d)) + '</div></div>')
-        tables += f'<div class="{{{{v{i}}}}}">{nc_dates(S, L, i, False)}</div><div class="{{{{e{i}}}}}">{nc_dates(S, L, i, True)}</div>'
+        menu = (f'<span style="position:relative"><button class="ticon sm" onClick="{{{{tm{i}}}}}" aria-label="More">{mi("more", 18)}</button>'
+                f'<sc-if value="{{{{m{i}}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tpop" style="right:0;top:32px;min-width:220px">' + "".join(f'<span class="it">{t}</span>' for t in S["nc_menu"]) + '</div></sc-if></span>')
+        trs += (f'<tr><td style="font-weight:500">{name}</td><td class="num">{n}</td><td class="num" style="letter-spacing:1px">{code}</td><td>' + (f'<a class="cell-link" href="{tfn("C-LO", L)}">{ovr}</a>' if i == 1 else ovr) + f'</td>'
+                f'<td style="text-align:right;white-space:nowrap"><button class="tbtn sm" onClick="{{{{open{i}}}}}">{mi("share", 16)}{S["nc_share"]}</button><a class="tbtn sm" href="{tfn("C-LO", L)}">{S["nc_view"]}</a>{menu}</td></tr>')
+    head = "".join(f'<th>{c}</th>' for c in S["nc_cols"])
+    dlgs = ""
+    for i, (name, n, code, ovr) in enumerate(S["nc_rows"]):
         dlgs += f'''<sc-if value="{{{{s{i}}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tscrim"><div class="dlg" style="max-width:520px">
     <div class="dlg-head"><h2>{S["t_share"]} — {name}</h2><button class="ticon" onClick="{{{{closeS}}}}" aria-label="{S["t_close"]}">{mi("close", 24)}</button></div>
     <div class="dlg-body" style="gap:0;padding:24px">
@@ -8451,27 +8446,14 @@ def c_classes(S, L):
     </div>
     <div class="dlg-foot"><button class="tbtn" onClick="{{{{closeS}}}}">{S["t_close"]}</button></div>
   </div></div></sc-if>'''
-    menu = (f'<span style="position:relative"><button class="ticon" onClick="{{{{tm}}}}" aria-label="More">{mi("more", 22)}</button>'
-            f'<sc-if value="{{{{menu}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tpop" style="right:0;top:40px;min-width:240px">' + "".join(f'<span class="it">{t}</span>' for t in S["nc_menu"]) + '</div></sc-if></span>')
-    body = f'<style>{NF_CSS}.nc-hide{{display:none}}</style>' + tnav(S, "cm") + f"""<div class="tmain">
+    body = f'<style>{NF_CSS}</style>' + tnav(S, "cm") + f"""<div class="tmain">
 <div class="tscroll">
   {nf_head(S, L, "C-Classes")}
   {nf_tabs(S, 3)}
-  <div style="display:flex;flex-direction:column;gap:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div class="tseg" role="group">{seg}</div><span class="tbtn outlined">{mi("add", 18)}{S["nc_add"]}</span></div>
-    <div class="tpaper" style="display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:visible">{heads}
-      <div style="display:flex;align-items:center;gap:8px;margin-right:12px"><button class="tbtn outlined" onClick="{{{{openS}}}}">{mi("share", 18)}{S["nc_share"]}</button>{menu}</div></div>
-    <div class="tpaper"><div class="ph"><h3>{S["nc_def_h"]}</h3></div>{defs}</div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
-      <h3 style="margin:0;font-size:16px;font-weight:500">{S["nc_lo_h"]}</h3>
-      <sc-if value="{{{{viewing}}}}" hint-placeholder-val="{{{{true}}}}"><div style="display:flex;gap:12px"><span class="tbtn">{mi("contentCopy", 18)}{S["nc_copy_dates"]}</span><button class="tbtn contained" onClick="{{{{openEdit}}}}">{mi("calendar", 18)}{S["nf_edit_dates"]}</button></div></sc-if>
-      <sc-if value="{{{{editing}}}}" hint-placeholder-val="{{{{false}}}}"><div style="display:flex;gap:12px"><button class="tbtn" onClick="{{{{cancelEdit}}}}">{S["nf_cancel"]}</button><button class="tbtn contained" onClick="{{{{saveEdit}}}}">{S["nf_save"]}</button></div></sc-if>
-    </div>
-    <div class="tpaper" style="overflow:hidden">{tables}</div>
-  </div>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:12px"><span class="tbtn contained">{mi("add", 18)}{S["nc_add"]}</span></div>
+  <div class="tpaper" style="overflow:visible"><div class="table-scroll" style="overflow:visible"><table class="m"><thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div></div>
 </div>
 {dlgs}
-<sc-if value="{{{{saved}}}}" hint-placeholder-val="{{{{false}}}}"><div class="snack">{mi("checkCircle", 18, "#fff")}<span style="margin-left:8px">{S["nf_saved"]}</span><button class="ticon sm" style="color:#fff;margin-left:12px" onClick="{{{{hideSaved}}}}" aria-label="close">{mi("close", 16)}</button></div></sc-if>
 </div>"""
     return tpage(S, "C-Classes", S["t_titles"]["nf5"], body, logic=NCC_LOGIC)
 
@@ -8671,10 +8653,10 @@ ttitles = ["T1 · Book detail — the tree, Add LO", "T2 · Add Learning Objecti
 ttitles.append("T17 · Bulk import of submissions — the teacher-only mode: ZIP / CSV keyed by the external ID, names dropped, AI check auto-starts (3 Nov)")
 ttitles.append("T18 · AI Tutor question detail — production's page behind the chat history's Created At link: the info rows, one tab per snapped question, AI Response with the Hint / Solution toggle (27 Nov)")
 ttitles.append("N1 · New course flow — a new course: the Syllabus tab is empty, Add syllabus by hand (19 Nov direction)")
-ttitles.append("N2 · New course flow — Course › Syllabus: the tree inside the course, with completion and average score per row")
+ttitles.append("N2 · New course flow — Course › Syllabus: the tree with start / due / end per LO, completion and average score; Edit dates; dates per class")
 ttitles.append("N3 · New course flow — Add LO from the tree: type picker, the three dates in the dialog, settings")
-ttitles.append("N4 · New course flow — an LO opened from the tree: its dates, counts, and the students with status, score and due date")
-ttitles.append("N5 · New course flow — Course › Class: pick a class, its join code, its default dates, and per-LO dates that override them")
+ttitles.append("N4 · New course flow — an LO opened from the tree: its dates with class and student overrides (Edit dates), counts, and the students")
+ttitles.append("N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class")
 ttitles.append("N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined")
 _TT = dict(zip(TSCREENS, ttitles)); _TI = {x: i for i, x in enumerate(TSCREENS)}
 TSCREENS[:] = [x for x in TSCREENS if x not in RETIRED]
@@ -8818,6 +8800,10 @@ TNOTES["t20"] = TNOTES["t20"] + " CHANGED 30 Nov (PM comment): the Date override
 TNOTES["t17"] = TNOTES["t17"] + " CHANGED 30 Nov (PM comments): dates are no longer shown or edited on this tab. Every course has at least one class, and a class's dates are set on the Class tab (N5). The tree keeps completion and average score."
 TNOTES["t20"] = TNOTES["t20"] + " REDRAWN 30 Nov (PM comments: a course has at least one class; use the Class tab for dates): the tab now shows one class at a time. Pick the class at the top; the card gives its student count, join code and Share QR code; below is every LO with this class's start, due and end. Edit dates turns the cells into inputs; Save shows the confirmation. Copy dates from another class is for setting up a second class. The View dates link and the Not in a class row are gone."
 TNOTES["t20"] = TNOTES["t20"] + " ADDED 30 Nov (PM comment: a class has default dates and the LO dates per class can override): the class now has one default start, due and end. Every LO follows it, shown in grey and marked Default, unless the LO has its own dates for this class, shown in black and marked Custom. In Edit dates an empty cell means follow the default; Reset to default clears an LO's own dates. Changing the class default moves every LO that is still on Default."
+_M = " FOLLOW MOODLE (PM, 30 Nov; supersedes today's earlier 'dates on the Class tab' and 'class default dates'): dates belong to the LO. A class can have different dates for one LO (Moodle's group override) and so can one student (user override); a student's own dates win over the class's, which win over the LO's. A class is Moodle's group; its join code is Moodle's group enrolment key."
+TNOTES["t17"] = TNOTES["t17"] + _M + " This tab shows each LO's dates again. Edit dates edits the dates for everyone; Show dates for shows what one class actually has, with a Class chip where it differs."
+TNOTES["t19"] = TNOTES["t19"] + _M + " Click Edit dates (or Change dates for this student in a row's ⋮ menu): one dialog with the dates for everyone, a switch per class to give that class its own dates, and the students who have their own."
+TNOTES["t20"] = TNOTES["t20"] + _M + " This tab is the list of classes again: students, join code, Share QR code, and how many LOs have different dates for the class (the link opens the LO, N4). Kept from earlier today: every course has at least one class, so there is no Not in a class row; Moodle itself allows a course with no groups."
 for _i, _k in enumerate(["t20", "t21"]):
     notes[_k] = {"x": (19 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}
 PNOTES = {
