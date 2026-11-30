@@ -2351,7 +2351,7 @@ TJA = dict(
     t_set_set=[("公開期間と締切", "__course__"), ("再提出", "許可する"),
                ("先生の確認", "あり ・ 返却前に先生が確認する"), ("提出前のAIフィードバック", "許可する ・ 回数制限なし（締切まで）")],
     t_set_h_status="公開状態", t_set_status=[("状態", "__status__"), ("作成", "2026/11/05 14:12 ・ HTN Admin"), ("最終更新", "2026/11/05 14:40 ・ HTN Admin")],
-    t_set_note="設定はLOを追加したダイアログで入力した内容です。「設定を編集」で同じダイアログが入力済みで開きます。公開期間と締切はコースごとにコース管理で設定します。教材・評価項目・観点は「内容」タブにあります。",
+    t_set_note="設定はLOを追加したダイアログで入力した内容です。「設定を編集」で同じダイアログが入力済みで開きます。公開期間と締切はコースごとにコース管理で設定します。教材・観点は「内容」タブにあります。",
     t_set_course_lead="コース管理で設定（コースごと）", t_edit_dates="コース管理で日程を編集",
     t_set_courses=[("地域環境統計学（2026年度）", "2026/11/06 09:00 — 2026/11/13 23:59", "再提出 2026/11/20 23:59 まで"),
                    ("地域環境統計学（2026年度・金曜クラス）", "2026/11/07 09:00 — 2026/11/14 23:59", "再提出 2026/11/21 23:59 まで")],
@@ -2405,14 +2405,14 @@ TJA = dict(
     t_queue_cols=["LO", "コース", "締切", "提出", "確認待ち", "返却済み", ""], t_open="開く", t_f_course="コース", t_filters="フィルター",
     t_queue=[("第7回 演習レポート", "11月13日 23:59", "12 / 30", "12", "9"), ("第7週 週次リフレクション", "11月15日 23:59", "21 / 30", "0", "21"),
              ("第6回 演習レポート", "11月6日 23:59", "30 / 30", "0", "30")],
-    t_s_mat="この課題の教材", t_mat_note="教材をアップロードすると、評価項目の候補とコメントの観点が生成されます。",
+    t_s_mat="この課題の教材", t_mat_note="教材をアップロードすると、コメントの観点が生成されます。",
     t_drop="ファイルをドラッグ＆ドロップ、またはファイルを選ぶ", t_drop_types="PDF ・ Word ・ PNG ・ JPG",
     t_file1="第7回_課題説明.pdf", t_file2="評価基準_2026.docx",
     t_extracted="アップロード時に自動生成済み",
     t_add="追加",
     t_items_h="評価項目", t_items_note="先生が入力した項目が、そのまま1対1でルーブリックの観点になります。AIは項目をまとめたり省いたりしません。",
     t_items=[("Excelスキル", False), ("図表の見やすさ", False), ("統計処理", True), ("解釈", True), ("論理構成", False), ("生成AIリテラシー", False)],
-    t_items_key="重点", t_items_add="項目を追加", t_gen_items="項目からルーブリックを生成", t_rub_ver="6観点 ・ 6項目から生成 ・ バージョン 1", t_items_src="先生の入力",
+    t_items_key="重点", t_items_add="項目を追加", t_gen_items="項目からルーブリックを生成", t_rub_ver="6観点 ・ バージョン 1", t_items_src="先生の入力",
     t_s_level="AIが示す範囲", t_level_help="フィードバックと「AIに質問」の両方に適用されます。テナントの上限は 2 です。",
     t_levels=[("0", "問い返しのみ", "答え・結果・完成した文章は示さず、質問で考えさせる"), ("1", "ヒントと参照先", "どこを見直すか、教材のどこを読むかを示す"), ("2", "別の題材で型を示す", "同じ型の例を別の題材で示す"), ("3", "解説まで", "解き方まで説明する（上限により選べません）")],
     t_set_level=("AIが示す範囲", "1 ・ ヒントと参照先（テナント上限 2）"),
@@ -2447,7 +2447,7 @@ TJA = dict(
     a_levels=["未評価", "1", "2", "3"], a_rate_reason="理由（根拠の発言番号を添える）", a_rate_reason_v="T2 で人口をそろえる必要に自分で気づき、T4 で「まだ言えないこと」を分けて書けた。", a_rate_share="この評価を生徒に表示する", a_rate_save="保存", a_rate_note="未評価は 0 点とは区別して集計されます。評価には基準バージョンと根拠の発言IDが自動で付きます。",
     a_titles={"idea": "問い返し — 最初の考え", "dlg": "問い返し — 対話", "rev": "問い返し — 書き直しとふり返り", "rate": "BO — 問い返しの評価"},
     t_s_crit="コメントの観点（ルーブリック）",
-    t_crit_note="提出物はこの観点に沿って読まれ、各コメントには対応する観点が付きます。",
+    t_crit_note="提出前のAIフィードバックと返却されるフィードバックは、どちらもこの観点に沿います。",
     t_rubric_h="評価基準",
     t_rubric=[("Excelスキル", "関数・数式を用いて相関係数を正しく算出している"), ("図表の見やすさ", "軸ラベル・単位・タイトルのある散布図になっている"),
               ("統計処理", "相関係数と有意性の検定を適切な手順で示している"), ("解釈", "相関と因果を区別して結果を解釈している"),
@@ -2625,7 +2625,7 @@ TEN = dict(
     t_set_set=[("Availability and due date", "__course__"), ("Resubmission", "Allowed"),
                ("Teacher review", "On · the teacher reviews before it is returned"), ("AI feedback before submission", "On · unlimited drafts until the due date")],
     t_set_h_status="Publishing", t_set_status=[("Status", "__status__"), ("Created", "5 Nov 2026, 14:12 · HTN Admin"), ("Last updated", "5 Nov 2026, 14:40 · HTN Admin")],
-    t_set_note="These are the values entered in the Add LO dialog. Edit settings reopens that dialog prefilled. The availability and due dates are set per course in Course Management. The material, the evaluation items and the criteria live on the Content tab.",
+    t_set_note="These are the values entered in the Add LO dialog. Edit settings reopens that dialog prefilled. The availability and due dates are set per course in Course Management. The material and the criteria live on the Content tab.",
     t_set_course_lead="Set in Course Management, per course", t_edit_dates="Edit dates in Course Management",
     t_set_courses=[("Regional & Environmental Statistics (2026)", "2026/11/06, 09:00 — 2026/11/13, 23:59", "resubmission until 2026/11/20, 23:59"),
                    ("Regional & Environmental Statistics (2026 · Friday class)", "2026/11/07, 09:00 — 2026/11/14, 23:59", "resubmission until 2026/11/21, 23:59")],
@@ -2674,14 +2674,14 @@ TEN = dict(
     t_queue_cols=["LO", "Course", "Due", "Submitted", "Waiting for you", "Returned", ""], t_open="Open", t_f_course="Course", t_filters="Filters",
     t_queue=[("Session 7 exercise report", "13 Nov, 23:59", "12 / 30", "12", "9"), ("Week 7 weekly reflection", "15 Nov, 23:59", "21 / 30", "0", "21"),
              ("Session 6 exercise report", "6 Nov, 23:59", "30 / 30", "0", "30")],
-    t_s_mat="Material for this assignment", t_mat_note="Evaluation-item candidates and the comment criteria are generated from what you upload.",
+    t_s_mat="Material for this assignment", t_mat_note="The comment criteria are generated from what you upload.",
     t_drop="Drag and drop a file, or choose one", t_drop_types="PDF · Word · PNG · JPG",
     t_file1="Session7_assignment_brief.pdf", t_file2="Marking_criteria_2026.docx",
     t_extracted="Generated automatically on upload",
     t_add="Add",
     t_items_h="Evaluation items", t_items_note="The items the teacher enters become the rubric's criteria one to one. The AI never merges or drops an item.",
     t_items=[("Excel skills", False), ("Clarity of charts", False), ("Statistical processing", True), ("Interpretation", True), ("Logical structure", False), ("Generative-AI literacy", False)],
-    t_items_key="Key", t_items_add="Add item", t_gen_items="Generate rubric from items", t_rub_ver="6 criteria · from 6 items · version 1", t_items_src="Entered by teacher",
+    t_items_key="Key", t_items_add="Add item", t_gen_items="Generate rubric from items", t_rub_ver="6 criteria · version 1", t_items_src="Entered by teacher",
     t_s_level="AI answer level", t_level_help="Applies to the feedback and to Ask AI. The tenant cap is 2.",
     t_levels=[("0", "Ask back only", "No answers, results or finished text; questions that make the student think"), ("1", "Hints and where to look", "What to re-check and where in the materials to read"), ("2", "A pattern on another topic", "A worked example of the same shape on a different topic"), ("3", "Full explanation", "Explains the method (not selectable under the cap)")],
     t_set_level=("AI answer level", "1 · Hints and where to look (tenant cap 2)"),
@@ -2716,7 +2716,7 @@ TEN = dict(
     a_levels=["Unrated", "1", "2", "3"], a_rate_reason="Reason (cite the turn numbers)", a_rate_reason_v="Noticed in T2 that population must be equalised, and in T4 separated what cannot yet be claimed.", a_rate_share="Share this rating with the student", a_rate_save="Save", a_rate_note="Unrated is aggregated apart from zero. Every rating is stamped with the criteria version and the evidence turn IDs.",
     a_titles={"idea": "Ask-back — first idea", "dlg": "Ask-back — dialogue", "rev": "Ask-back — revision and reflection", "rate": "BO — rating an ask-back task"},
     t_s_crit="Comment criteria (rubric)",
-    t_crit_note="Each submission is read against these criteria, and every comment is tagged with the one it concerns.",
+    t_crit_note="The AI feedback before submission and the returned feedback both follow these criteria.",
     t_rubric_h="Rubric",
     t_rubric=[("Excel skills", "Computes the correlation coefficient correctly with functions and formulas"), ("Clarity of charts", "A scatter plot with labelled axes, units and a title"),
               ("Statistical processing", "Shows the coefficient and the test of significance in the right order"), ("Interpretation", "Interprets the result while distinguishing correlation from causation"),
@@ -3150,8 +3150,6 @@ TMAT_LOGIC = """state = { pub: false };
 
 def t_material(S, L):
     rubric = "".join(f"<li><b>{n}</b> — {d}</li>" for n, d in S["t_rubric"])
-    # Evaluation items (3 Nov; [S35] #1-2, [S31] F6, [S33]): the teacher's own list, kept 1:1 by Generate
-    items_rows = "".join(f'<div class="titem"><span class="no">{i + 1}</span><span>{n}</span>' + (f'<span class="key">{mi("star", 11, "#ED6C02")}{S["t_items_key"]}</span>' if key else "") + f'<span class="src">{S["t_items_src"]}</span><span class="ticon sm">{mi("close", 16)}</span></div>' for i, (n, key) in enumerate(S["t_items"]))
     body = tnav(S) + f'''<div class="tmain">
 <div class="tscroll" style="padding-bottom:20px">
   {lo_head(S, L, "T-Material", 0, pub=False)}
@@ -3168,12 +3166,6 @@ def t_material(S, L):
       </div>
     </div>
     <!-- the 提出の基本条件 paper (structural checks) sat here and was removed (PM, 3 Nov; PRD v1.18): the pre-submission AI feedback is the hint path -->
-    <div class="tpaper">
-      <div class="ph"><h3>{S["t_items_h"]}</h3><span class="tbtn sm">{mi("add", 18)}{S["t_items_add"]}</span></div>
-      <div class="pb" style="padding-top:8px"><p class="helper" style="margin:0 0 6px">{S["t_items_note"]}</p>{items_rows}
-        <div style="display:flex;align-items:center;gap:10px;margin-top:12px"><span class="tbtn contained sm">{mi("spark", 16)}{S["t_gen_items"]}</span></div>
-      </div>
-    </div>
     <div class="tpaper">
       <div class="ph"><h3>{S["t_s_crit"]}</h3><span style="display:flex;gap:4px;align-items:center"><span class="helper num" style="margin:0 8px 0 0">{S["t_rub_ver"]}</span><span class="tbtn sm">{mi("autorenew", 18)}{S["t_regen"]}</span><span class="tbtn sm">{mi("edit", 18)}{S["t_edit_rubric"]}</span></span></div>
       <div class="pb"><p class="helper" style="margin:0 0 12px">{S["t_crit_note"]}</p>
@@ -8508,7 +8500,7 @@ for lang, S in (("ja", JA), ("en", EN)):
 TW, TH, TGAP = 1440, 900, 80
 TROW_Y = {"ja": 5400, "en": 7000}
 ttitles = ["T1 · Book detail — the tree, Add LO", "T2 · Add Learning Objective — AI Feedback type, its settings",
-           "T3 · Created → LO content — material, evaluation items, rubric", "T4 · LO settings tab — what the dialog collected, read-only",
+           "T3 · Created → LO content — material, rubric", "T4 · LO settings tab — what the dialog collected, read-only",
            "T6 · Course Management — the course list, two courses on one book, Add course, Share Access (join by QR)", "T7 · Course detail — Books tab, the book that carries the dates; ⋮ with Share Access; Student tab, Extend due date (V2)", "T8 · Learning Objectives Availability — start, end and resubmission per LO, per course; an LO with no window yet",
            "T9 · Submission Grading — the queue, filtered to AI Feedback", "T11 · The LO's submissions — same table, one LO", "T12 · Review and return — the grading layout",
            "T14 · Group Dashboard — LO Dashboard, AI Feedback in the student × LO matrix", "T15 · Student Dashboard — one student's AI Feedback",
@@ -8583,6 +8575,7 @@ TNOTES["t14"] = "TEACHER-ONLY IMPORT (3 Nov; PRD A2 / C2 — the PM assigned the
 TNOTES["t2"] = TNOTES["t2"] + " REMOVED 30 Nov (PM: keep settings to a minimum, no answer level dial): the AI answer level control is gone from this dialog and from the Settings tab. AI Feedback never gives the answer, in the feedback or in the chat; that is a fixed rule of the feature, not a setting (PRD v1.23, C3)."
 TNOTES["t2"] = TNOTES["t2"] + " CHANGED 30 Nov (PM comments, PRD v1.24): (1) the start, due and end dates are set in this dialog directly; the note pointing to Course Management is gone. (2) The 'How students submit' options are removed: every AI Feedback LO accepts a file, photos or a typed answer, with no per-LO choice."
 TNOTES["t2"] = TNOTES["t2"] + " CLEANED 30 Nov (PM: remove all internal comments): the explanatory text inside the dialog is gone — the lines under the three dates, the resubmission note and the info boxes under Teacher review and AI feedback before submission. The same lines are gone from the Add LO dialog on N3. What each date does: start = students see the LO from then; due = the deadline shown to students, later work is marked late; end = submissions close."
+TNOTES["t3"] = TNOTES["t3"] + " REMOVED 30 Nov (PM: we don't need evaluation items, it is just pre-submission feedback and returned feedback; PRD v1.25): the Evaluation items panel is gone. The page is the material and one rubric, generated from the upload and edited by the teacher; the same rubric drives the AI feedback before submission and the returned feedback."
 for _k, _a in {"t2": " UPDATED 3 Nov (PRD v1.18): 提出前のAIフィードバック is now ON BY DEFAULT — unlimited drafts until the due date, a tenant may cap it, the teacher sees each student's count; the typed limit is 2,000 characters (Env default, Tenant-level). ADDED 3 Nov — AI ANSWER LEVEL (PRD C3; universities memo's 0–3 dial, Okayama, Kindai 10/22): a per-LO setting under Settings — 0 ask back only · 1 hints and where to look (default) · 2 a pattern on another topic · 3 full explanation; the tenant cap (2 here) greys out the levels above it. It applies to the feedback comments and to the Ask AI chat.", "t3": " UPDATED 3 Nov (PRD v1.18): the 提出の基本条件 paper is REMOVED — the PM dropped the structural checks (a page-count rule cannot apply to a workbook); what the teacher wants checked goes into the evaluation items and comes back as a verdict per criterion, and the student's hint path is the pre-submission AI feedback. ADDED 3 Nov — EVALUATION ITEMS (PRD C3 criteria fidelity; Kyushu Sangyo demo #1–3, DLSC F6, Okayama): the teacher's own numbered list, ★ on the key items, between the requirements and the rubric; 'Generate rubric from items' writes exactly one criterion per item in the teacher's order — never merges, drops or adds — and the rubric header now reads '6 criteria · from 6 items · version 1'. Regenerating after adding files replaces the text (the 21 Oct 'Generate ignored the new files' bug is the negative case). Feedback uses this rubric as-is; the learner side never makes its own.", "t4": " UPDATED 3 Nov (PRD v1.18): 提出前のAIフィードバック reads 許可する ・ 回数制限なし / On · unlimited drafts, and 直接入力 carries the 2,000-character limit. ADDED 3 Nov — the Settings tab lists the AI answer level ('1 · Hints and where to look (tenant cap 2)') with the other per-LO settings.", "t6": " ADDED 3 Nov — DUE-DATE VIEW (DLSC F2, Kindai): a second segment beside the status counts — All · Due this week · Overdue — and a Due column at the end of the table, so a teacher who grades in batches against the return date can work the queue in due order without leaving the page.", "tc2": " ADDED 3 Nov — REFERENCE LIBRARY tab (change list P2; Kindai T2 / Q4, DLSC F7, Okayama): the course's textbook (page / line index), lecture PDFs and the faculty's report-writing guide, each with two switches — Grounding (the feedback cites page and line from it) and Quote check (a deterministic, character-level match of quoted passages). One entity, two uses; an LO picks from it. The textbook text needs the publisher's permission first (open).", "t9": " ADDED 3 Nov — VERDICT PER COMMENT (PRD C3 feedback shape): each draft comment carries ✓ Needs work or ― No issue beside its criterion, the same verdict the student sees. CORRECT THE AI (PRD C2 phase 1, 3 Nov; DLSC F5, Okayama, universities memo): Dismiss ▾ on every comment with a reason (not an issue · too strict · wrong criterion · wrong location) greys it and tags it; Add a missed issue at the report head opens passage / criterion / note and appends it as a teacher-added comment; the info panel counts them as pending criteria changes, and Approve changes (v2) is the phase-2 action that makes the rubric version 2 for every generation from then on. Past comments keep their version.", "t12": " ADDED 3 Nov — VERSIONS LINE: under a feedback LO's status the student's latest version, its time, the chat questions and the draft-check count ('v2 · 16 Nov 14:02 · 4 questions · 2 draft checks' — PRD v1.18: the teacher sees how many pre-submission checks each student used), so the teacher sees iterations without the student pressing Complete (Kindai 2-2 A, Kyushu #8, DLSC F3).", "t13": " ADDED 3 Nov — EXPORT SHAPES (PRD C7): the export dialog gains a Shape switch — Chat and feedback · Results per criterion · Usage — the columns line follows the shape, and every file ships with a data dictionary and the period, filters and rubric version stamped (Kindai D, DLSC F8–F9, Okayama, universities memo)."}.items():
     TNOTES[_k] += _a
 MNOTES = {

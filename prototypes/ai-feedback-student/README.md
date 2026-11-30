@@ -484,3 +484,7 @@ PM comments on T2. The Add Learning Objective dialog now carries the start, due 
 ## 30 Nov (3) — internal explanatory text removed from the Add LO dialogs
 
 PM comment on T2 ("remove all internal comments"). The helper lines under the three dates, the resubmission note and the info boxes are gone from the T2 dialog; the date helpers and footer note are gone from N3. The meaning of each date is kept in the T2 board note.
+
+## 30 Nov (4) — T3: evaluation items panel removed
+
+PM comment on T3. The Evaluation items panel is gone; the Content tab is the material and one rubric (generated from the upload, edited by the teacher) used for both pre-submission and returned feedback. PRD v1.25.
