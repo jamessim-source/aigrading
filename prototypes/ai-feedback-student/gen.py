@@ -8807,6 +8807,8 @@ TNOTES["t20"] = TNOTES["t20"] + _M + " This tab is the list of classes again: st
 _R = " RENAMED 30 Nov (PM: follow the study plan's date names): Start date, Target deadline (was Due: the date students are asked to submit by; later work is marked late) and Due date (was End: submissions close). These are the study plan item's own names."
 for _k in ("t17", "t18", "t19"):
     TNOTES[_k] = TNOTES[_k] + _R
+for _k in ("t16", "t17", "t18", "t19"):
+    notes[_k]["text"] = TNOTES[_k]   # pick up the notes appended after the boards were placed
 for _i, _k in enumerate(["t20", "t21"]):
     notes[_k] = {"x": (19 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}
 PNOTES = {
