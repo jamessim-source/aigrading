@@ -2854,7 +2854,12 @@ JA.update(TJA); EN.update(TEN)
 
 TSCREENS = ["T-Book", "T-Dialog", "T-Material", "T-Settings", "T-Courses", "T-Course", "T-CourseBook", "T-Queue", "T-List", "T-Review", "T-DashGroup", "T-DashStudent"]
 
+# Retired 30 Nov (PM): the Book Management / Course Management boards the new course flow (N1-N6) replaces.
+# Links that pointed at them now land on the board that took over.
+RETIRED = {"T-Book": "C-Syllabus", "T-Dialog": "C-AddLO", "T-Courses": "C-Syllabus", "T-Course": "C-Syllabus", "T-CourseBook": "C-Syllabus"}
+
 def tfn(screen, lang):
+    screen = RETIRED.get(screen, screen)
     return f"{screen}.dc.html" if lang == "ja" else f"{screen}-en.dc.html"
 
 def role_toggle(S):
@@ -8631,14 +8636,18 @@ ttitles.append("N3 · New course flow — Add LO from the tree: type picker, the
 ttitles.append("N4 · New course flow — an LO opened from the tree: its dates, counts, and the students with status, score and due date")
 ttitles.append("N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class")
 ttitles.append("N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined")
+_TT = dict(zip(TSCREENS, ttitles)); _TI = {x: i for i, x in enumerate(TSCREENS)}
+TSCREENS[:] = [x for x in TSCREENS if x not in RETIRED]
+ttitles = [_TT[x] for x in TSCREENS]
 for lang, S in (("ja", JA), ("en", EN)):
-    for i, screen in enumerate(TSCREENS):
+    for screen in TSCREENS:
+        i = _TI[screen]
         CUR = screen
         name = tfn(screen, lang)
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(TBUILDERS[screen](S, lang))
         boards[name] = {"x": i * (TW + TGAP), "y": TROW_Y[lang], "w": TW, "h": TH,
-                        "title": ttitles[i] + (" (EN)" if lang == "en" else " (JA)"), "is_interactive": True}
+                        "title": _TT[screen] + (" (EN)" if lang == "en" else " (JA)"), "is_interactive": True}
         order.append(name)
 
 # AI Practice rows (24 Sep): the Similar Questions Practice LO across Back Office, PC and mobile
@@ -8948,6 +8957,8 @@ for screen in ASCREENS:
 notes["title_a"] = {"x": 0, "y": AROW_Y["ja"] - 300, "text": "Ask-back dialogue mode — the Okayama / universities shape of AI Feedback on the same engine: first idea → questions → revised explanation → reflection, and the teacher's rating against versioned criteria · 日本語", "kind": "title1", "maxW": 3 * W + TW + 3 * 80}
 notes["title_a_en"] = {"x": 0, "y": AROW_Y["en"] - 240, "text": "Same in English", "kind": "title1", "maxW": 3 * W + TW + 3 * 80}
 
+for _k in ("t1", "t2", "tc1", "tc2", "tc3"):
+    notes.pop(_k, None)
 canvas = {
     "v": 3,
     "createdOnFiles": {"v": 1, "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},

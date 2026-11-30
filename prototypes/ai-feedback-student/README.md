@@ -492,3 +492,7 @@ PM comment on T3. The Evaluation items panel is gone; the Content tab is the mat
 ## 30 Nov (5) — N5 / N6: classes in a course, and a student joining one
 
 Two new boards after N4. N5 `C-Classes`: the course Class tab, each class with its own join code and QR (Share QR code opens the dialog). N6 `C-Join`: the student app, scan or enter code → confirm course and class → joined. One QR per class is a proposal; open points are in the board notes.
+
+## 30 Nov (6) — T1, T2, T6, T7, T8 retired
+
+PM decision: the Book Management tree (T1), its Add LO dialog (T2), the course list (T6), course detail (T7) and Learning Objectives Availability (T8) are removed; the new course flow N1-N6 replaces them. `RETIRED` in gen.py maps each to the board that took over, so every link that pointed at them now lands on N2 (Syllabus) or N3 (Add LO).

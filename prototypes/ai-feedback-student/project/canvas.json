@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-11-30T07:53:46Z"
+    "at": "2026-11-30T08:14:54Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -282,22 +282,6 @@
       "title": "M12 · Feedback on a draft before submission (3 Nov) (EN)",
       "is_interactive": true
     },
-    "T-Book.dc.html": {
-      "x": 0,
-      "y": 5400,
-      "w": 1440,
-      "h": 900,
-      "title": "T1 · Book detail — the tree, Add LO (JA)",
-      "is_interactive": true
-    },
-    "T-Dialog.dc.html": {
-      "x": 1520,
-      "y": 5400,
-      "w": 1440,
-      "h": 900,
-      "title": "T2 · Add Learning Objective — AI Feedback type, its settings (JA)",
-      "is_interactive": true
-    },
     "T-Material.dc.html": {
       "x": 3040,
       "y": 5400,
@@ -312,30 +296,6 @@
       "w": 1440,
       "h": 900,
       "title": "T4 · LO settings tab — what the dialog collected, read-only (JA)",
-      "is_interactive": true
-    },
-    "T-Courses.dc.html": {
-      "x": 6080,
-      "y": 5400,
-      "w": 1440,
-      "h": 900,
-      "title": "T6 · Course Management — the course list, two courses on one book, Add course, Share Access (join by QR) (JA)",
-      "is_interactive": true
-    },
-    "T-Course.dc.html": {
-      "x": 7600,
-      "y": 5400,
-      "w": 1440,
-      "h": 900,
-      "title": "T7 · Course detail — Books tab, the book that carries the dates; ⋮ with Share Access; Student tab, Extend due date (V2) (JA)",
-      "is_interactive": true
-    },
-    "T-CourseBook.dc.html": {
-      "x": 9120,
-      "y": 5400,
-      "w": 1440,
-      "h": 900,
-      "title": "T8 · Learning Objectives Availability — start, end and resubmission per LO, per course; an LO with no window yet (JA)",
       "is_interactive": true
     },
     "T-Queue.dc.html": {
@@ -450,22 +410,6 @@
       "title": "N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined (JA)",
       "is_interactive": true
     },
-    "T-Book-en.dc.html": {
-      "x": 0,
-      "y": 7000,
-      "w": 1440,
-      "h": 900,
-      "title": "T1 · Book detail — the tree, Add LO (EN)",
-      "is_interactive": true
-    },
-    "T-Dialog-en.dc.html": {
-      "x": 1520,
-      "y": 7000,
-      "w": 1440,
-      "h": 900,
-      "title": "T2 · Add Learning Objective — AI Feedback type, its settings (EN)",
-      "is_interactive": true
-    },
     "T-Material-en.dc.html": {
       "x": 3040,
       "y": 7000,
@@ -480,30 +424,6 @@
       "w": 1440,
       "h": 900,
       "title": "T4 · LO settings tab — what the dialog collected, read-only (EN)",
-      "is_interactive": true
-    },
-    "T-Courses-en.dc.html": {
-      "x": 6080,
-      "y": 7000,
-      "w": 1440,
-      "h": 900,
-      "title": "T6 · Course Management — the course list, two courses on one book, Add course, Share Access (join by QR) (EN)",
-      "is_interactive": true
-    },
-    "T-Course-en.dc.html": {
-      "x": 7600,
-      "y": 7000,
-      "w": 1440,
-      "h": 900,
-      "title": "T7 · Course detail — Books tab, the book that carries the dates; ⋮ with Share Access; Student tab, Extend due date (V2) (EN)",
-      "is_interactive": true
-    },
-    "T-CourseBook-en.dc.html": {
-      "x": 9120,
-      "y": 7000,
-      "w": 1440,
-      "h": 900,
-      "title": "T8 · Learning Objectives Availability — start, end and resubmission per LO, per course; an LO with no window yet (EN)",
       "is_interactive": true
     },
     "T-Queue-en.dc.html": {
@@ -1486,13 +1406,8 @@
     "M-Feedback-en.dc.html",
     "MF-Chat-en.dc.html",
     "M-Draft-en.dc.html",
-    "T-Book.dc.html",
-    "T-Dialog.dc.html",
     "T-Material.dc.html",
     "T-Settings.dc.html",
-    "T-Courses.dc.html",
-    "T-Course.dc.html",
-    "T-CourseBook.dc.html",
     "T-Queue.dc.html",
     "T-List.dc.html",
     "T-Review.dc.html",
@@ -1507,13 +1422,8 @@
     "C-LO.dc.html",
     "C-Classes.dc.html",
     "C-Join.dc.html",
-    "T-Book-en.dc.html",
-    "T-Dialog-en.dc.html",
     "T-Material-en.dc.html",
     "T-Settings-en.dc.html",
-    "T-Courses-en.dc.html",
-    "T-Course-en.dc.html",
-    "T-CourseBook-en.dc.html",
     "T-Queue-en.dc.html",
     "T-List-en.dc.html",
     "T-Review-en.dc.html",
@@ -1816,20 +1726,6 @@
       "maxH": 420,
       "text": "Mobile twin of board 4b: the AI feedback on a DRAFT, before submission (PRD v1.18 C3; trace 3 Nov). Same engine, same rubric and cards as the returned screen, with a 'Draft 2 · not a submission' chip, no teacher note, no ★ and no resubmit; the one action goes back to the assignment to submit. Until 3 Nov the LO's 'Get feedback on this draft' opened the Kindai Excel trial board (X3) — a different assignment, rubric and surface; that link is gone."
     },
-    "t1": {
-      "x": 0,
-      "y": 6360,
-      "w": 640,
-      "maxH": 460,
-      "text": "TEACHER, BACK OFFICE — rebuilt on 19 Sep against the prototype generated from production (school-portal-admin, syllabus squad). This is BookDetail as the code renders it: breadcrumb Book Management / book, the book title with its status chip and Add chapter top-right, chapters as accordions (blue left edge when open, N Topic(s), ↑ ↓ ⋮), topics as accordions inside them, and each learning material as a row with its type tile, the name as a link, the AI Tutor sparkle where that is on, and its publish chip. The nav follows the live LMS 2.0 tenant the PM screenshotted, which carries more squads than the syllabus one. Nothing here is new; + Add LO is where the new type enters →"
-    },
-    "t2": {
-      "x": 1520,
-      "y": 6360,
-      "w": 640,
-      "maxH": 460,
-      "text": "DialogCreateLearningMaterial, unchanged in shape: one 900-px dialog, General Info then Settings, Cancel / Confirm. Production chooses the fields by LO type (getVisibleFieldsByLMType) — Learning Objective gets Manual Grading, Practice Mode, AI Tutor…; this is the AI Feedback branch. General Info: type, LO name, External LO ID, the description the student sees. Settings (PM, 19 Sep, then 22 Sep): the dates are GONE from this dialog — the start date, the due date and the resubmission deadline belong to the course (PM, 22 Sep: the submission start and due date are managed on the Course Management page; the book is linked to the course; the course's window gates submissions), so the 公開期間と締切 block is now a pointer to Course Management › Books › Learning Objectives Availability (T8), where one book assigned to two courses runs on two schedules; 再提出を許可する stays as the switch alone, its deadline set with the other dates on the course; 提出方法 — which of file / photos / typed the LO accepts, the 500-character limit riding with typed; 先生の確認 — the teacher-in-the-loop switch; off, a neutral notice says feedback goes out automatically after the due date. Click the type field to see where AI Feedback sits among the six existing types; the switches and checkboxes work. The type is chosen here once: after creation it cannot be changed (PM, 20 Sep) — the edit dialog on T4 shows it as a fixed field. Confirm → AI FEEDBACK BEFORE SUBMISSION (PM, 29 Sep: add a toggle to allow AI feedback before submission, a setting on the feedback LO): a fourth Settings block, 提出前のAIフィードバック — a switch, default OFF; on, the helper says the student gets AI feedback on a draft and can revise before submitting, that it is not teacher-reviewed and does not count as a submission. Click it. The student-side flow it enables is not drawn yet. REMOVED 30 Nov (PM: keep settings to a minimum, no answer level dial): the AI answer level control is gone from this dialog and from the Settings tab. AI Feedback never gives the answer, in the feedback or in the chat; that is a fixed rule of the feature, not a setting (PRD v1.23, C3). CHANGED 30 Nov (PM comments, PRD v1.24): (1) the start, due and end dates are set in this dialog directly; the note pointing to Course Management is gone. (2) The 'How students submit' options are removed: every AI Feedback LO accepts a file, photos or a typed answer, with no per-LO choice. CLEANED 30 Nov (PM: remove all internal comments): the explanatory text inside the dialog is gone — the lines under the three dates, the resubmission note and the info boxes under Teacher review and AI feedback before submission. The same lines are gone from the Add LO dialog on N3. What each date does: start = students see the LO from then; due = the deadline shown to students, later work is marked late; end = submissions close. UPDATED 3 Nov (PRD v1.18): 提出前のAIフィードバック is now ON BY DEFAULT — unlimited drafts until the due date, a tenant may cap it, the teacher sees each student's count; the typed limit is 2,000 characters (Env default, Tenant-level). ADDED 3 Nov — AI ANSWER LEVEL (PRD C3; universities memo's 0–3 dial, Okayama, Kindai 10/22): a per-LO setting under Settings — 0 ask back only · 1 hints and where to look (default) · 2 a pattern on another topic · 3 full explanation; the tenant cap (2 here) greys out the levels above it. It applies to the feedback comments and to the Ask AI chat."
-    },
     "t3": {
       "x": 3040,
       "y": 6360,
@@ -1843,27 +1739,6 @@
       "w": 640,
       "maxH": 460,
       "text": "The LO's SETTINGS tab (PM, 20 Sep: 'add the settings page'). Production shows an LO's settings as what its Add LO dialog collected, read-only, and Edit settings reopens that dialog (DialogCreateLearningMaterial in edit mode) prefilled — so this tab holds exactly T2's fields and nothing new: 基本情報 General Info (type, LO name, External LO ID, the description the student sees), 設定 Settings (公開期間と締切 — no longer a pair of dates but the per-course windows read from Course Management, one line per course this book is assigned to, with コース管理で日程を編集 opening T8 — PM 22 Sep; 再提出 as the switch alone; 提出方法 with the 500-character limit on typed; 先生の確認), and 公開状態 — the Published / Unpublished chip with created and updated stamps. 設定を編集 on each card and top-right opens the same dialog in EDIT mode over this page (click it — it works): prefilled, titled 学習目標を編集, with the LO type shown as a locked read-only field because the type cannot be changed after creation (PM, 20 Sep); everything else is editable, and 保存 closes it. Not here, deliberately: the material, the 提出の基本条件 and the rubric — those are content and stay on the 内容 tab (T3). The two tabs link to each other; 公開する works on this tab too. The course side (T7) shows the same values read-only with ブック管理で編集, which lands back here. 提出前のAIフィードバック (PM, 29 Sep) is listed with the other settings — 許可しない / Off for this LO — and is edited in the same dialog. UPDATED 3 Nov (PRD v1.18): 提出前のAIフィードバック reads 許可する ・ 回数制限なし / On · unlimited drafts, and 直接入力 carries the 2,000-character limit. ADDED 3 Nov — the Settings tab lists the AI answer level ('1 · Hints and where to look (tenant cap 2)') with the other per-LO settings."
-    },
-    "tc1": {
-      "x": 6080,
-      "y": 6360,
-      "w": 640,
-      "maxH": 460,
-      "text": "COURSE MANAGEMENT (PM, 22 Sep: the submission start and due date are managed on the Course Management page; the book is linked to the course; the course's window gates student submissions). This is CourseList as the syllabus squad renders it (CourseList.tsx / CourseTable.tsx): the page title, the keyword search, コースの追加 Add course, and the table — Course Name with its avatar (a link into the course), Teaching Method (個別 Individual / 集団 Group), Course Type, Subject. Two courses carry the statistics book: the Thursday class and a Friday class. Both link the same book (T1), both list the same LOs, and each sets its own dates on T8 — that is the 'multiple schedule management' the move to the course buys, and why the LO dialog (T2) and the LO settings tab (T4) no longer carry dates. Nothing on this board is new for AI Feedback; the AI Feedback LO is just one more learning objective whose window the course sets. JOIN BY QR CODE (comment, 23 Sep: add a way for students to join the class by QR code, the function the AI Tutor page already has): the share icon at the end of each course row is the AI Tutor class list's (ClassListTable.tsx: MIconButtonBase + ShareIcon → AIClassShare), and it opens production's アクセスを共有 Share Access dialog as it is — the QR code the student scans to join (QRCode.toCanvas of the class code, error correction H; here a real QR of the code 7QK4M2) with ダウンロード Download, then コード Code, the same code typed instead, with コピー Copy and its snackbar. Scanning it enrols the student in the course, so the course's LOs — the AI Feedback LO among them — appear on their course tab from each LO's start date (T8). Click the share icon — it works; T7 has the same dialog behind its Share Access button. ADD COURSE (comment, 23 Sep: the add-course UX flow, from production): コースの追加 Add course opens DialogUpsertCourse — a full-screen dialog (MDialogCustom fullScreen) with the form on one paper (CourseForm), the fields in production's order: the course icon (AvatarInputHF, 112px, the camera button), a dashed divider, コース名 Course Name (required), 拠点 Location (SelectLocationInputHF — chips; a location tree dialog behind it), コース指導法種別 Teaching Method (required; 個別 Individual / 集団 Group; changing it later asks for confirmation), コースタイプ Course Type, 科目 Subject, 教材 Book (multiple; production also shows an AI学習 Adaptive switch when that feature setting is on — left out here, PM 23 Sep). It is drawn filled in: a third class of the statistics course, linking the same book — 保存 Save adds it to the list (highlighted, 1-5 / 5) with production's 正常に作成されました snackbar (commonMessage.createdSuccess); キャンセル Cancel closes. The book is linked at creation, or later from ⋮ › Assign Books on T7; the course's dates then follow on T8. Nothing here is new for AI Feedback. Click the first course →"
-    },
-    "tc2": {
-      "x": 7600,
-      "y": 6360,
-      "w": 640,
-      "maxH": 460,
-      "text": "CourseDetail (CourseDetail.tsx), landing on its Books tab as production does when the course-book setting is on: breadcrumb コース管理 / course, the course name with its ⋮ (Edit, Assign Books), the tabs 教材 Books · 学習計画 Study Plan · レッスン Lesson · 生徒 Student · クラス Class · 設定 Settings, then the Books tab's own head and the book table (production also shows an info alert here, courseBook.infoMessage, about setting availability dates per book — removed, PM 23 Sep) (CourseBookListTable: one column, Book Name, a link). This is where the book gets linked to the course (Assign Books under ⋮, AssignBooksDialog) — the link the PM's decision rests on. the ⋮ opens production's menu — 編集する Edit, 教材を割り当てる Assign Books — with アクセスを共有 Share Access added as its third item (PM, 23 Sep: in the 3-dot menu, not a button); it opens the AI Tutor class page's QR dialog (AIClassShare.tsx) for this course: the student scans the QR or types the code to join, and sees the course's LOs from their start dates. THE STUDENT TAB (comment, 23 Sep: add the student list here — who joined by code or was added manually). Click 生徒 Student — it works: production's StudentTab.tsx as it is — 生徒情報 Student Info with its 変更 Action menu (assign to class, assign study plans, …), the student-name search with the 学年度 / クラス / 学校 / 拠点 filter chips, and StudentsListTable's columns: Student Name (a link to the student's dashboard, T15), Academic Year, Location, Enrollment Date (yyyy/LL/dd - yyyy/LL/dd, the student's course period), Class, School, Study Plan — production's columns, nothing added. A 参加方法 Joined via column (QR code / code entered / added manually) was drawn and dropped: for AI Feedback nothing downstream depends on how a student got in (PM, 23 Sep: no separate column required). Seven students, five of whom joined by QR or code on the first two Thursdays; the last one has no class yet. NO STUDY PLAN COLUMN (24 Sep: the dates on T8 auto-create the course's study plan in the back end and every enrolled student — QR-joined ones included — is on it, so there is nothing to assign and nothing to show a university tenant; production's Study Plan column is hidden here). EXTEND DUE DATE, A V2 PROPOSAL (24 Sep: per-student extension is common in higher education — Canvas, Moodle — and lives at the study plan's student level, never in the course's dates): the calendar icon at the end of each row opens 期限の延長 for that student — the course's AI Feedback LOs with their window, and one editable end date for this student, the first drawn a week later; the course's dates on T8 do not move. 保存 Save closes it with a snackbar and marks the row 締切延長あり. Click the icon on any row — it works. Click the book → ADDED 3 Nov — REFERENCE LIBRARY tab (change list P2; Kindai T2 / Q4, DLSC F7, Okayama): the course's textbook (page / line index), lecture PDFs and the faculty's report-writing guide, each with two switches — Grounding (the feedback cites page and line from it) and Quote check (a deterministic, character-level match of quoted passages). One entity, two uses; an LO picks from it. The textbook text needs the publisher's permission first (open)."
-    },
-    "tc3": {
-      "x": 9120,
-      "y": 6360,
-      "w": 640,
-      "maxH": 460,
-      "text": "LEARNING OBJECTIVES AVAILABILITY (CourseBookDetail.tsx → CourseBookDetailContent → LOAvailabilityTable), production's page for exactly this: per course, per book, the start and end date of every LO in the book, in one table — Chapter Name, Topic Name, LO Name (with its type icon), Start Date, End Date — with chapter and topic cells merged over their rows, 編集 Edit Date switching every date cell to an input (yyyy/mm/dd, hh:mm) and the actions to キャンセル / 保存, and インポート/エクスポート for CSV (useImportCSVLOAvailability / useExportCSVLOAvailability). Save posts BulkUpdateLOAvailability and shows the success snackbar (click 編集, then 保存 — both work). WHAT THE AI FEEDBACK LOs GET HERE: nothing new in kind — their window is a Start Date and an End Date like any LO's, and the End Date is the due date: the LO shows on the student's course tab from the start date and is not clickable before it; it enters the To-do on the start date; submission and replacement run until the end date; the teacher reviews after it; a late submission is refused unless this end date is extended here (PM, 22 Sep). ONE ADDED COLUMN, A PROPOSAL: 再提出締切 Resubmission Due, shown only for LOs whose 再提出を許可する switch is on (T2/T4) — the PM left 'where the resubmission date lives' open when dates moved to the course, and this is the one place all the LO's dates can sit together; it is drawn to be decided, not decided. DATA SOURCE (PM, 24 Sep: start and end dates should be based on the study plan backend): the Start Date and End Date here are the course's study plan items' available_from / available_to — the same rows Study Plan Management edits — not a separate availability table. Save writes them to the study plan; a change made in 学習計画管理 Study Plan Management shows here, and the student's course tab, To-do and the dashboards all read the same dates. The proposed Resubmission Due would be one more study-plan-item field. AN LO WITH NO WINDOW YET: the last row, 第9回 演習レポート（追加）, was added to the book after the dates were set — its Start and End are empty and a warning line says it is shown to students from publish until dates are entered; in edit mode its inputs are empty. The alert at the top says this book is assigned to two courses, that availability is set per course, and that the dates are the study plan's; the Friday class has its own copy of this page with later dates (T4 lists both). Production's Chapter/Topic/LO values here match T1's tree and T13's dashboard rows; the dates match the student's course tab (screen 1: 第7回 11月6日 公開, 第8回 11月20日から) and the Topic Dashboard's 開始 / 締切 line."
     },
     "t6": {
       "x": 10640,
