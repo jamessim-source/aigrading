@@ -504,3 +504,7 @@ PM comment on N3. The Add LO dialog keeps three switches: teacher review, AI fee
 ## 30 Nov (8) — dates move to the Class tab
 
 PM comments on N2: a course has at least one class, and the Class tab is where dates are set. N5 now shows one class at a time (join code, Share QR code, and every LO with that class's start, due and end; Edit dates; Copy dates from another class). N2 and the tree behind N3 no longer show or edit dates. PRD v1.28.
+
+## 30 Nov (9) — N5: class default dates, per-LO override
+
+PM comment on N5. The class card is followed by Class default dates (start, due, end). In the per-LO table, LOs on the default show its dates in grey marked Default; LOs with their own dates are marked Custom, with Reset to default in edit mode. PRD v1.29.

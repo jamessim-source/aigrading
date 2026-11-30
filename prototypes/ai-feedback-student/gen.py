@@ -8334,7 +8334,7 @@ for _n, _b in (("C-Blank", c_blank), ("C-Syllabus", c_syllabus), ("C-AddLO", c_a
 # ---------- N5 / N6: classes inside a course, and a student joining one (PM, 30 Nov) ----------
 NC_JA = dict(
     nc_t5="BO — コース › クラス", nc_t6="生徒アプリ — クラスに参加",
-    nc_add="クラスを追加", nc_copy_dates="他のクラスから日付をコピー", nc_cols=["クラス", "生徒数", "参加コード", "日付", ""], nc_viewdates="日付を表示",
+    nc_add="クラスを追加", nc_copy_dates="他のクラスから日付をコピー", nc_def_h="クラスの既定の日付", nc_lo_h="LOごとの日付", nc_custom="個別設定", nc_default="既定", nc_reset="既定に戻す", nc_cols=["クラス", "生徒数", "参加コード", "日付", ""], nc_viewdates="日付を表示",
     nc_rows=[("木曜クラス", "16", "7QK4M2", "なし"), ("金曜クラス", "14", "R8T3VN", "1件のLO")],
     nc_none="クラス未所属", nc_none_n="0", nc_share="QRコードを共有", nc_view="生徒を表示",
     nc_dlg_sub="このQRコードを読み取った生徒は、コースとこのクラスに参加します", nc_dlg_code="QRコードが使えない場合は、このコードを入力します",
@@ -8347,7 +8347,7 @@ NC_JA = dict(
 )
 NC_EN = dict(
     nc_t5="BO — Course › Class", nc_t6="Student app — join a class",
-    nc_add="Add class", nc_copy_dates="Copy dates from another class", nc_cols=["Class", "Students", "Join code", "Dates", ""], nc_viewdates="View dates",
+    nc_add="Add class", nc_copy_dates="Copy dates from another class", nc_def_h="Class default dates", nc_lo_h="Dates per LO", nc_custom="Custom", nc_default="Default", nc_reset="Reset to default", nc_cols=["Class", "Students", "Join code", "Dates", ""], nc_viewdates="View dates",
     nc_rows=[("Thursday class", "16", "7QK4M2", "None"), ("Friday class", "14", "R8T3VN", "1 LO")],
     nc_none="Not in a class", nc_none_n="0", nc_share="Share QR code", nc_view="View students",
     nc_dlg_sub="A student who scans this QR code joins the course and this class", nc_dlg_code="If the QR code cannot be used, students enter this code",
@@ -8391,44 +8391,54 @@ NCC_LOGIC = """state = { g: 0, edit: false, saved: false, s: false, m: false };
     tm: () => this.setState({ m: !this.state.m }) }; }"""
 
 NC_FRI = {1: ("11/06 09:00", "11/14 23:59", "11/16 23:59")}   # the Friday class runs the Session 7 report a day later
+NC_DEF = [("2026/10/01 09:00", "2027/01/21 23:59", "2027/01/28 23:59"), ("2026/10/02 09:00", "2027/01/22 23:59", "2027/01/29 23:59")]   # class default start / due / end
+
+def nc_def(ci, L):
+    return [v if L == "ja" else v.replace(" ", ", ") for v in NC_DEF[ci]]
 
 def nc_dates(S, L, ci, edit):
     """The dates of one class: every LO of the syllabus with this class's start, due and end. In edit mode the
     cells are inputs."""
     icon = {"lo": "lo", "link": "link", "flash": "flash", "fb": "rateReview", "prac": "spark", "paper": "edit"}
     dd = '<span class="dd">—</span>'
-    def cell(v):
+    df = nc_def(ci, L)
+    def cell(v, d):
         if edit:
-            return f'<input class="tinput" style="width:160px;height:34px;padding:0 8px;font-size:13px" value="{v}" placeholder="{S["t_av_ph"]}">'
-        return f'<span class="num">{v}</span>' if v else dd
+            return f'<input class="tinput" style="width:160px;height:34px;padding:0 8px;font-size:13px" value="{v}" placeholder="{d}">'
+        return f'<span class="num">{v}</span>' if v else f'<span class="num" style="color:#9E9E9E">{d}</span>'
     trs, fbi = "", 0
     for ch, topics in S["t_av_rows"]:
-        trs += f'<tr class="nf-ch"><td class="nm" colspan="4">{ch}</td></tr>'
+        trs += f'<tr class="nf-ch"><td class="nm" colspan="5">{ch}</td></tr>'
         for tp, los in topics:
-            trs += f'<tr class="nf-tp"><td class="nm" colspan="4">{tp}</td></tr>'
+            trs += f'<tr class="nf-tp"><td class="nm" colspan="5">{tp}</td></tr>'
             for name, kind, start, end, resub in los:
                 if kind == "fb":
                     base = NF_FB_DATES[fbi % len(NF_FB_DATES)]
                     st, du, en = (nf_date(x, L) for x in (NC_FRI.get(fbi, base) if ci == 1 else base))
                     fbi += 1
+                    tag = f'<span class="tchip wait" style="height:20px;font-size:11px">{S["nc_custom"]}</span>' + (f'<span class="tbtn sm" style="margin-left:6px">{S["nc_reset"]}</span>' if edit else "")
                 else:
-                    st, du, en = start, "", ""
+                    st, du, en = "", "", ""
+                    tag = f'<span class="cell-muted" style="font-size:12px">{S["nc_default"]}</span>'
                 chip = f'<span class="tchip type" style="margin-left:6px">{S["t_type_fb"]}</span>' if kind == "fb" else ""
                 trs += (f'<tr class="nf-lo"><td class="nm"><span class="name-cell"><span class="lm-type{" ppr" if kind == "paper" else ""}" style="width:22px;height:22px;flex:0 0 22px">{mi(icon[kind], 14)}</span>{name}{chip}</span></td>'
-                        f'<td>{cell(st)}</td><td>{cell(du)}</td><td>{cell(en)}</td></tr>')
-    head = "".join(f'<th>{c}</th>' for c in S["nf_cols"][:4])
+                        f'<td>{cell(st, df[0])}</td><td>{cell(du, df[1])}</td><td>{cell(en, df[2])}</td><td style="white-space:nowrap">{tag}</td></tr>')
+    head = "".join(f'<th>{c}</th>' for c in S["nf_cols"][:4]) + "<th></th>"
     return f'<div class="table-scroll"><table class="m nf-tree"><thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 def c_classes(S, L):
     """N5 — the course's Class tab: pick a class, see its join code and students, and set its dates. Dates are
     edited here and nowhere else; a student who joins with the class's code gets these dates."""
     seg = "".join(f'<button class="{{{{g{i}}}}}" onClick="{{{{setG{i}}}}}">{r[0]}</button>' for i, r in enumerate(S["nc_rows"]))
-    heads, tables, dlgs = "", "", ""
+    heads, tables, dlgs, defs = "", "", "", ""
     for i, (name, n, code, ovr) in enumerate(S["nc_rows"]):
         heads += (f'<div class="{{{{c{i}}}}}"><div class="nf-kv" style="align-items:center">'
                   f'<div><div class="k">{S["nc_cols"][0]}</div><div class="v" style="font-weight:500">{name}</div></div>'
                   f'<div><div class="k">{S["nc_cols"][1]}</div><div class="v num"><a class="cell-link" href="{tfn("C-LO", L)}">{n}</a></div></div>'
                   f'<div><div class="k">{S["nc_cols"][2]}</div><div class="v num" style="letter-spacing:1px">{code}</div></div></div></div>')
+        _d = nc_def(i, L)
+        defs += (f'<div class="{{{{c{i}}}}}"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:16px 20px 20px">'
+                 + "".join(field(S[k], f"<span class=num>{v}</span>", icon="calendar") for k, v in zip(("nf_d_start", "nf_d_due", "nf_d_end"), _d)) + '</div></div>')
         tables += f'<div class="{{{{v{i}}}}}">{nc_dates(S, L, i, False)}</div><div class="{{{{e{i}}}}}">{nc_dates(S, L, i, True)}</div>'
         dlgs += f'''<sc-if value="{{{{s{i}}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tscrim"><div class="dlg" style="max-width:520px">
     <div class="dlg-head"><h2>{S["t_share"]} — {name}</h2><button class="ticon" onClick="{{{{closeS}}}}" aria-label="{S["t_close"]}">{mi("close", 24)}</button></div>
@@ -8451,8 +8461,9 @@ def c_classes(S, L):
     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px"><div class="tseg" role="group">{seg}</div><span class="tbtn outlined">{mi("add", 18)}{S["nc_add"]}</span></div>
     <div class="tpaper" style="display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:visible">{heads}
       <div style="display:flex;align-items:center;gap:8px;margin-right:12px"><button class="tbtn outlined" onClick="{{{{openS}}}}">{mi("share", 18)}{S["nc_share"]}</button>{menu}</div></div>
+    <div class="tpaper"><div class="ph"><h3>{S["nc_def_h"]}</h3></div>{defs}</div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
-      <h3 style="margin:0;font-size:16px;font-weight:500">{S["nf_dlg_dates"]}</h3>
+      <h3 style="margin:0;font-size:16px;font-weight:500">{S["nc_lo_h"]}</h3>
       <sc-if value="{{{{viewing}}}}" hint-placeholder-val="{{{{true}}}}"><div style="display:flex;gap:12px"><span class="tbtn">{mi("contentCopy", 18)}{S["nc_copy_dates"]}</span><button class="tbtn contained" onClick="{{{{openEdit}}}}">{mi("calendar", 18)}{S["nf_edit_dates"]}</button></div></sc-if>
       <sc-if value="{{{{editing}}}}" hint-placeholder-val="{{{{false}}}}"><div style="display:flex;gap:12px"><button class="tbtn" onClick="{{{{cancelEdit}}}}">{S["nf_cancel"]}</button><button class="tbtn contained" onClick="{{{{saveEdit}}}}">{S["nf_save"]}</button></div></sc-if>
     </div>
@@ -8663,7 +8674,7 @@ ttitles.append("N1 · New course flow — a new course: the Syllabus tab is empt
 ttitles.append("N2 · New course flow — Course › Syllabus: the tree inside the course, with completion and average score per row")
 ttitles.append("N3 · New course flow — Add LO from the tree: type picker, the three dates in the dialog, settings")
 ttitles.append("N4 · New course flow — an LO opened from the tree: its dates, counts, and the students with status, score and due date")
-ttitles.append("N5 · New course flow — Course › Class: pick a class, its join code and QR, and its dates (Edit dates here)")
+ttitles.append("N5 · New course flow — Course › Class: pick a class, its join code, its default dates, and per-LO dates that override them")
 ttitles.append("N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined")
 _TT = dict(zip(TSCREENS, ttitles)); _TI = {x: i for i, x in enumerate(TSCREENS)}
 TSCREENS[:] = [x for x in TSCREENS if x not in RETIRED]
@@ -8806,6 +8817,7 @@ TNOTES["t21"] = TNOTES["t21"] + " DECIDED 30 Nov (PM): the dates the student see
 TNOTES["t20"] = TNOTES["t20"] + " CHANGED 30 Nov (PM comment): the Date overrides column is now Dates with a View dates link, which opens the Syllabus tab (N2) showing that class's dates."
 TNOTES["t17"] = TNOTES["t17"] + " CHANGED 30 Nov (PM comments): dates are no longer shown or edited on this tab. Every course has at least one class, and a class's dates are set on the Class tab (N5). The tree keeps completion and average score."
 TNOTES["t20"] = TNOTES["t20"] + " REDRAWN 30 Nov (PM comments: a course has at least one class; use the Class tab for dates): the tab now shows one class at a time. Pick the class at the top; the card gives its student count, join code and Share QR code; below is every LO with this class's start, due and end. Edit dates turns the cells into inputs; Save shows the confirmation. Copy dates from another class is for setting up a second class. The View dates link and the Not in a class row are gone."
+TNOTES["t20"] = TNOTES["t20"] + " ADDED 30 Nov (PM comment: a class has default dates and the LO dates per class can override): the class now has one default start, due and end. Every LO follows it, shown in grey and marked Default, unless the LO has its own dates for this class, shown in black and marked Custom. In Edit dates an empty cell means follow the default; Reset to default clears an LO's own dates. Changing the class default moves every LO that is still on Default."
 for _i, _k in enumerate(["t20", "t21"]):
     notes[_k] = {"x": (19 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}
 PNOTES = {
