@@ -512,3 +512,7 @@ PM comment on N5. The class card is followed by Class default dates (start, due,
 ## 30 Nov (10) — dates follow Moodle
 
 PM: follow Moodle. Dates belong to the LO again. N2 shows the LO dates with Edit dates and Show dates for; N4 Edit dates opens one dialog with the dates for everyone, a switch per class for a class override, and student overrides; N5 is the list of classes with join codes and a Date overrides count. Supersedes (8) and (9). PRD v1.30.
+
+## 30 Nov (11) — date names follow the study plan
+
+Start date · Target deadline · Due date (were Start · Due · End) on N2, N3, N4 and the dialogs. PRD v1.31 rewrites the body (C1, C2, C3, C5, C6, C7, C11.22, C12, D) to the 30 Nov date and class model.

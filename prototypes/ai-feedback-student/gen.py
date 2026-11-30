@@ -2351,7 +2351,7 @@ TJA = dict(
     t_set_set=[("公開期間と締切", "__course__"), ("再提出", "許可する"),
                ("先生の確認", "あり ・ 返却前に先生が確認する"), ("提出前のAIフィードバック", "許可する ・ 回数制限なし（締切まで）")],
     t_set_h_status="公開状態", t_set_status=[("状態", "__status__"), ("作成", "2026/11/05 14:12 ・ HTN Admin"), ("最終更新", "2026/11/05 14:40 ・ HTN Admin")],
-    t_set_note="設定はLOを追加したダイアログで入力した内容です。「設定を編集」で同じダイアログが入力済みで開きます。公開期間と締切はコースごとにコース管理で設定します。教材・観点は「内容」タブにあります。",
+    t_set_note="設定はLOを追加したダイアログで入力した内容です。「設定を編集」で同じダイアログが入力済みで開きます。日付はコース内でLOに設定します。教材・観点は「内容」タブにあります。",
     t_set_course_lead="コース管理で設定（コースごと）", t_edit_dates="コース管理で日程を編集",
     t_set_courses=[("地域環境統計学（2026年度）", "2026/11/06 09:00 — 2026/11/13 23:59", "再提出 2026/11/20 23:59 まで"),
                    ("地域環境統計学（2026年度・金曜クラス）", "2026/11/07 09:00 — 2026/11/14 23:59", "再提出 2026/11/21 23:59 まで")],
@@ -2625,7 +2625,7 @@ TEN = dict(
     t_set_set=[("Availability and due date", "__course__"), ("Resubmission", "Allowed"),
                ("Teacher review", "On · the teacher reviews before it is returned"), ("AI feedback before submission", "On · unlimited drafts until the due date")],
     t_set_h_status="Publishing", t_set_status=[("Status", "__status__"), ("Created", "5 Nov 2026, 14:12 · HTN Admin"), ("Last updated", "5 Nov 2026, 14:40 · HTN Admin")],
-    t_set_note="These are the values entered in the Add LO dialog. Edit settings reopens that dialog prefilled. The availability and due dates are set per course in Course Management. The material and the criteria live on the Content tab.",
+    t_set_note="These are the values entered in the Add LO dialog. Edit settings reopens that dialog prefilled. The dates are set on the LO, in the course. The material and the criteria live on the Content tab.",
     t_set_course_lead="Set in Course Management, per course", t_edit_dates="Edit dates in Course Management",
     t_set_courses=[("Regional & Environmental Statistics (2026)", "2026/11/06, 09:00 — 2026/11/13, 23:59", "resubmission until 2026/11/20, 23:59"),
                    ("Regional & Environmental Statistics (2026 · Friday class)", "2026/11/07, 09:00 — 2026/11/14, 23:59", "resubmission until 2026/11/21, 23:59")],
@@ -8069,12 +8069,12 @@ NF_JA = dict(
     nf_add_syl="シラバスを追加", nf_link_syl="既存のシラバスをひも付ける",
     nf_syl="地域・環境統計学 シラバス（2026）", nf_add_ch="章を追加", nf_add_tp="トピックを追加", nf_add_lo="LOを追加", nf_edit_dates="日付を編集", nf_save="保存", nf_cancel="キャンセル",
     nf_for="日付の表示対象", nf_groups=["全員", "木曜クラス", "金曜クラス"], nf_ovr="クラス別", nf_ovr_note="金曜クラスは、第7回 演習レポートの期限と終了日を1日後ろにしています。",
-    nf_cols=["章 / トピック / LO", "開始日", "期限", "終了日", "完了", "平均点"],
-    nf_dates_help="開始日：生徒に表示される日。期限：生徒に示す締切（これ以降の提出は「遅延」）。終了日：提出を締め切る日。",
+    nf_cols=["章 / トピック / LO", "開始日", "目標期限", "終了日", "完了", "平均点"],
+    nf_dates_help="開始日：生徒に表示される日。目標期限：生徒に示す目安の締切（これ以降の提出は「遅延」）。終了日：提出を締め切る日。",
     nf_saved="日付を保存しました",
     nf_dlg_h="LOの追加", nf_dlg_general="基本情報", nf_dlg_type="LOタイプ", nf_dlg_name="LO名", nf_dlg_name_v="第8回 演習レポート", nf_dlg_desc="説明（生徒に表示）", nf_dlg_desc_v="回帰分析の結果をまとめ、傾きと決定係数の意味を説明してください。",
     nf_dlg_where="追加先", nf_dlg_where_v="第8回 回帰分析 › 8-1 単回帰分析",
-    nf_dlg_dates="日付", nf_d_start="開始日", nf_d_due="期限", nf_d_end="終了日",
+    nf_dlg_dates="日付", nf_d_start="開始日", nf_d_due="目標期限", nf_d_end="終了日",
     nf_d_start_h="この日から生徒に表示されます", nf_d_due_h="生徒に示す締切です。これ以降の提出は「遅延」と表示されます", nf_d_end_h="この日時で提出を締め切ります。空欄の場合、期限後も提出を受け付けます",
     nf_d_start_v="2026/11/13 09:00", nf_d_due_v="2026/11/20 23:59", nf_d_end_v="2026/11/22 23:59",
     nf_dlg_settings="設定", nf_sw=["先生の確認（返却前に先生が確認する）", "提出前のAIフィードバック", "採点（観点ごとの点数）"],
@@ -8082,7 +8082,7 @@ NF_JA = dict(
     nf_types=["PDF", "動画", "クイズ", "AIフィードバック", "類題演習"],
     nf_lo="第7回 演習レポート", nf_lo_crumb="シラバス", nf_edit_lo="LOを編集", nf_review="提出物を確認",
     nf_cards=[("提出済み", "24", "/ 30"), ("返却済み", "18", ""), ("平均点", "14.2", "/ 20")],
-    nf_stu_cols=["生徒名", "クラス", "状態", "提出日時", "点数", "期限", ""],
+    nf_stu_cols=["生徒名", "クラス", "状態", "提出日時", "点数", "目標期限", ""],
     nf_st={"ret": ("返却済み", "published"), "wait": ("確認待ち", "wait"), "late": ("遅延提出", "wait"), "none": ("未提出", "unpublished")},
     nf_ext="延長", nf_change="この生徒の日付を変更", nf_ed_h="日付を編集", nf_ed_all="全員", nf_ed_cls="クラスごとの個別設定", nf_ed_same="全員と同じ", nf_ed_stu="生徒ごとの個別設定", nf_ed_add="生徒を追加", nf_view="見る", nf_rev="確認", nf_cls=["木曜", "金曜"],
     nf_unpub="非公開", nf_pub="公開中", nf_late="遅延",
@@ -8094,12 +8094,12 @@ NF_EN = dict(
     nf_add_syl="Add syllabus", nf_link_syl="Link an existing syllabus",
     nf_syl="Regional & Environmental Statistics — Syllabus (2026)", nf_add_ch="Add chapter", nf_add_tp="Add topic", nf_add_lo="Add LO", nf_edit_dates="Edit dates", nf_save="Save", nf_cancel="Cancel",
     nf_for="Show dates for", nf_groups=["Everyone", "Thursday class", "Friday class"], nf_ovr="Class override", nf_ovr_note="The Friday class has the due and end dates of the Session 7 exercise report set one day later.",
-    nf_cols=["Chapter / Topic / LO", "Start", "Due", "End", "Completed", "Avg. score"],
-    nf_dates_help="Start: when students see the LO. Due: the deadline shown to students; later submissions are marked late. End: when submissions close.",
+    nf_cols=["Chapter / Topic / LO", "Start date", "Target deadline", "Due date", "Completed", "Avg. score"],
+    nf_dates_help="Start date: when students see the LO. Target deadline: the date students are asked to submit by; later submissions are marked late. Due date: when submissions close.",
     nf_saved="Dates saved",
     nf_dlg_h="Add LO", nf_dlg_general="General Info", nf_dlg_type="LO Type", nf_dlg_name="LO Name", nf_dlg_name_v="Session 8 exercise report", nf_dlg_desc="Description (shown to students)", nf_dlg_desc_v="Write up your regression analysis and explain what the slope and the coefficient of determination mean.",
     nf_dlg_where="Add to", nf_dlg_where_v="Session 8 · Regression analysis › 8-1 · Simple regression",
-    nf_dlg_dates="Dates", nf_d_start="Start", nf_d_due="Due", nf_d_end="End",
+    nf_dlg_dates="Dates", nf_d_start="Start date", nf_d_due="Target deadline", nf_d_end="Due date",
     nf_d_start_h="Students see the LO from this date", nf_d_due_h="The deadline shown to students. Later submissions are marked late", nf_d_end_h="Submissions close at this time. Leave blank to keep accepting late work",
     nf_d_start_v="2026/11/13, 09:00", nf_d_due_v="2026/11/20, 23:59", nf_d_end_v="2026/11/22, 23:59",
     nf_dlg_settings="Settings", nf_sw=["Teacher review (the teacher checks before it is returned)", "AI feedback before submission", "Scoring (a score per criterion)"],
@@ -8107,7 +8107,7 @@ NF_EN = dict(
     nf_types=["PDF", "Video", "Quiz", "AI Feedback", "Similar questions practice"],
     nf_lo="Session 7 exercise report", nf_lo_crumb="Syllabus", nf_edit_lo="Edit LO", nf_review="Review submissions",
     nf_cards=[("Submitted", "24", "/ 30"), ("Returned", "18", ""), ("Avg. score", "14.2", "/ 20")],
-    nf_stu_cols=["Student Name", "Class", "Status", "Submitted", "Score", "Due", ""],
+    nf_stu_cols=["Student Name", "Class", "Status", "Submitted", "Score", "Target deadline", ""],
     nf_st={"ret": ("Returned", "published"), "wait": ("Waiting for review", "wait"), "late": ("Submitted late", "wait"), "none": ("Not submitted", "unpublished")},
     nf_ext="Extended", nf_change="Change dates for this student", nf_ed_h="Edit dates", nf_ed_all="Everyone", nf_ed_cls="Class overrides", nf_ed_same="Same as everyone", nf_ed_stu="Student overrides", nf_ed_add="Add student", nf_view="View", nf_rev="Review", nf_cls=["Thu", "Fri"],
     nf_unpub="Unpublished", nf_pub="Published", nf_late="Late",
@@ -8804,6 +8804,9 @@ _M = " FOLLOW MOODLE (PM, 30 Nov; supersedes today's earlier 'dates on the Class
 TNOTES["t17"] = TNOTES["t17"] + _M + " This tab shows each LO's dates again. Edit dates edits the dates for everyone; Show dates for shows what one class actually has, with a Class chip where it differs."
 TNOTES["t19"] = TNOTES["t19"] + _M + " Click Edit dates (or Change dates for this student in a row's ⋮ menu): one dialog with the dates for everyone, a switch per class to give that class its own dates, and the students who have their own."
 TNOTES["t20"] = TNOTES["t20"] + _M + " This tab is the list of classes again: students, join code, Share QR code, and how many LOs have different dates for the class (the link opens the LO, N4). Kept from earlier today: every course has at least one class, so there is no Not in a class row; Moodle itself allows a course with no groups."
+_R = " RENAMED 30 Nov (PM: follow the study plan's date names): Start date, Target deadline (was Due: the date students are asked to submit by; later work is marked late) and Due date (was End: submissions close). These are the study plan item's own names."
+for _k in ("t17", "t18", "t19"):
+    TNOTES[_k] = TNOTES[_k] + _R
 for _i, _k in enumerate(["t20", "t21"]):
     notes[_k] = {"x": (19 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}
 PNOTES = {
