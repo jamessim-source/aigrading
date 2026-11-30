@@ -480,3 +480,7 @@ PM: *keep settings to a minimal, i do not think we need an answer level dial.* T
 ## 30 Nov (2) — T2: dates in the dialog, submission-method options removed
 
 PM comments on T2. The Add Learning Objective dialog now carries the start, due and end dates directly (the note pointing to Course Management is gone; the resubmission helper reads "until the end date"). The "How students submit" checkboxes and the matching Settings rows are removed: every AI Feedback LO accepts file, photos and typed answer. PRD v1.24.
+
+## 30 Nov (3) — internal explanatory text removed from the Add LO dialogs
+
+PM comment on T2 ("remove all internal comments"). The helper lines under the three dates, the resubmission note and the info boxes are gone from the T2 dialog; the date helpers and footer note are gone from N3. The meaning of each date is kept in the T2 board note.
