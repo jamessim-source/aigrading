@@ -908,12 +908,6 @@ body{background:#fff}</style>
             <sc-if value="{{rvOff}}" hint-placeholder-val="{{false}}"><div class="alert info"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2196F3" aria-hidden="true" style="flex-shrink:0;display:block"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.58-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg><span>Feedback is returned to students automatically after the due date, without a review step.</span></div></sc-if>
           </div>
           <div class="setting">
-            <!-- AI answer level (3 Nov; [S34] dial 0-3, [S33], [S28] 10/22): per LO, default 1, the tenant caps it -->
-            <span class="setting-label" style="font-weight:500">AI answer level</span>
-            <div class="lvl"><button class="{{l0}}" onClick="{{sl0}}"><span class="ln">0</span><span>Ask back only<small>No answers, results or finished text; questions that make the student think</small></span></button><button class="{{l1}}" onClick="{{sl1}}"><span class="ln">1</span><span>Hints and where to look<small>What to re-check and where in the materials to read</small></span></button><button class="{{l2}}" onClick="{{sl2}}"><span class="ln">2</span><span>A pattern on another topic<small>A worked example of the same shape on a different topic</small></span></button><button class="{{l3}} dis" onClick="{{sl3}}"><span class="ln">3</span><span>Full explanation<small>Explains the method (not selectable under the cap)</small></span></button></div>
-            <span class="helper" style="margin:0">Applies to the feedback and to Ask AI. The tenant cap is 2.</span>
-          </div>
-          <div class="setting">
             <!-- AI feedback before submission (PM, 29 Sep; default ON since 3 Nov, PRD v1.18): a per-LO switch -->
             <span class="setting-label" style="font-weight:500">AI feedback before submission</span>
             <button class="switch {{pr}}" onClick="{{togglePr}}"><span class="track"></span><span>Students can get AI feedback before they submit</span></button>

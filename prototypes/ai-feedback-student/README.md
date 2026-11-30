@@ -471,3 +471,8 @@ PM comment on T16. The feedback snaps, the two assignments and the three threads
 ## 27 Nov (8): new course flow, boards N1 to N4
 
 PM: *redraw the new course flow* (Weekly AI Direction Discussion, 19 Nov). Four new boards at the end of the teacher row: `C-Blank` (empty Syllabus tab, manual Add syllabus), `C-Syllabus` (the tree inside the course with start / due / end, completion and average score per row; Edit dates in place; dates per class), `C-AddLO` (Add LO from the tree with the type picker and the three dates) and `C-LO` (an LO opened from the tree: dates, counts, students with status, score and due date, per-student extension). They replace the flow on T1, T6, T7 and T8, which are kept for reference until the review. Open points of 19 Nov are listed in the board notes.
+
+
+## 30 Nov: AI answer level removed
+
+PM: *keep settings to a minimal, i do not think we need an answer level dial.* The 0 to 3 control is gone from the Add LO dialog (T2) and the Settings tab (T4). The chat boards (9, M11) show "Hints only, no answers" in place of a level, and the ask-back chip reads "Ask-back only". AI Feedback never gives the answer; it is a fixed rule, not a setting (PRD v1.23).

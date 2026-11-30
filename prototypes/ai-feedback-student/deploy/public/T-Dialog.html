@@ -908,12 +908,6 @@ body{background:#fff}</style>
             <sc-if value="{{rvOff}}" hint-placeholder-val="{{false}}"><div class="alert info"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2196F3" aria-hidden="true" style="flex-shrink:0;display:block"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.58-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg><span>締切のあと、先生の確認なしに自動で返却されます。</span></div></sc-if>
           </div>
           <div class="setting">
-            <!-- AI answer level (3 Nov; [S34] dial 0-3, [S33], [S28] 10/22): per LO, default 1, the tenant caps it -->
-            <span class="setting-label" style="font-weight:500">AIが示す範囲</span>
-            <div class="lvl"><button class="{{l0}}" onClick="{{sl0}}"><span class="ln">0</span><span>問い返しのみ<small>答え・結果・完成した文章は示さず、質問で考えさせる</small></span></button><button class="{{l1}}" onClick="{{sl1}}"><span class="ln">1</span><span>ヒントと参照先<small>どこを見直すか、教材のどこを読むかを示す</small></span></button><button class="{{l2}}" onClick="{{sl2}}"><span class="ln">2</span><span>別の題材で型を示す<small>同じ型の例を別の題材で示す</small></span></button><button class="{{l3}} dis" onClick="{{sl3}}"><span class="ln">3</span><span>解説まで<small>解き方まで説明する（上限により選べません）</small></span></button></div>
-            <span class="helper" style="margin:0">フィードバックと「AIに質問」の両方に適用されます。テナントの上限は 2 です。</span>
-          </div>
-          <div class="setting">
             <!-- AI feedback before submission (PM, 29 Sep; default ON since 3 Nov, PRD v1.18): a per-LO switch -->
             <span class="setting-label" style="font-weight:500">提出前のAIフィードバック</span>
             <button class="switch {{pr}}" onClick="{{togglePr}}"><span class="track"></span><span>提出前にAIフィードバックを受けられるようにする</span></button>
