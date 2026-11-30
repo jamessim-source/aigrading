@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-11-30T09:18:29Z"
+    "at": "2026-11-30T09:24:39Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -375,7 +375,7 @@
       "y": 5400,
       "w": 1440,
       "h": 900,
-      "title": "N2 · New course flow — Course › Syllabus: the tree inside the course, with start / due / end, completion and average score per row; Edit dates here; dates per class (JA)",
+      "title": "N2 · New course flow — Course › Syllabus: the tree inside the course, with completion and average score per row (JA)",
       "is_interactive": true
     },
     "C-AddLO.dc.html": {
@@ -399,7 +399,7 @@
       "y": 5400,
       "w": 1440,
       "h": 900,
-      "title": "N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class (JA)",
+      "title": "N5 · New course flow — Course › Class: pick a class, its join code and QR, and its dates (Edit dates here) (JA)",
       "is_interactive": true
     },
     "C-Join.dc.html": {
@@ -503,7 +503,7 @@
       "y": 7000,
       "w": 1440,
       "h": 900,
-      "title": "N2 · New course flow — Course › Syllabus: the tree inside the course, with start / due / end, completion and average score per row; Edit dates here; dates per class (EN)",
+      "title": "N2 · New course flow — Course › Syllabus: the tree inside the course, with completion and average score per row (EN)",
       "is_interactive": true
     },
     "C-AddLO-en.dc.html": {
@@ -527,7 +527,7 @@
       "y": 7000,
       "w": 1440,
       "h": 900,
-      "title": "N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class (EN)",
+      "title": "N5 · New course flow — Course › Class: pick a class, its join code and QR, and its dates (Edit dates here) (EN)",
       "is_interactive": true
     },
     "C-Join-en.dc.html": {
@@ -1829,7 +1829,7 @@
       "y": 6360,
       "w": 640,
       "maxH": 460,
-      "text": "N5 (PM, 30 Nov: where does a student join a class, and how does a class relate to an LO). The Class tab of the course. A class is a group of students inside the course; it holds no content. PROPOSAL, NOT YET DECIDED: each class has its own join code and QR, so one scan puts the student in the course and in the class. Click Share QR code on a row for that class's dialog; the ⋮ menu carries rename, move students, add by CSV and delete. HOW A CLASS RELATES TO AN LO: the LO belongs to the course's syllabus, so every student of the course gets every LO; the class only changes the dates (an override per class, N2) and what the teacher filters by (N4, dashboards). Assigning an LO to one class only is not in the first version (19 Nov). This replaces T6's drawing of the Thursday and Friday classes as two separate courses. OPEN: one QR per class (drawn) versus one QR per course with the teacher sorting students afterwards; whether a student may be in two classes of one course; what happens to a student in no class. DECIDED 30 Nov (PM): the join code is one-to-one with the class, and a student who joins with it inherits that class's dates. So the first open point is closed: one code per class, not one per course. Proposed mapping to the study plan (to confirm with Carlo and Diem): each class is its own study plan in the course; joining with the code assigns the student to that plan, and the student's items take the plan's dates, which is how study plan assignment already works. A class's dates are then that plan's dates, not an override stored somewhere else. CHANGED 30 Nov (PM comment): the Date overrides column is now Dates with a View dates link, which opens the Syllabus tab (N2) showing that class's dates."
+      "text": "N5 (PM, 30 Nov: where does a student join a class, and how does a class relate to an LO). The Class tab of the course. A class is a group of students inside the course; it holds no content. PROPOSAL, NOT YET DECIDED: each class has its own join code and QR, so one scan puts the student in the course and in the class. Click Share QR code on a row for that class's dialog; the ⋮ menu carries rename, move students, add by CSV and delete. HOW A CLASS RELATES TO AN LO: the LO belongs to the course's syllabus, so every student of the course gets every LO; the class only changes the dates (an override per class, N2) and what the teacher filters by (N4, dashboards). Assigning an LO to one class only is not in the first version (19 Nov). This replaces T6's drawing of the Thursday and Friday classes as two separate courses. OPEN: one QR per class (drawn) versus one QR per course with the teacher sorting students afterwards; whether a student may be in two classes of one course; what happens to a student in no class. DECIDED 30 Nov (PM): the join code is one-to-one with the class, and a student who joins with it inherits that class's dates. So the first open point is closed: one code per class, not one per course. Proposed mapping to the study plan (to confirm with Carlo and Diem): each class is its own study plan in the course; joining with the code assigns the student to that plan, and the student's items take the plan's dates, which is how study plan assignment already works. A class's dates are then that plan's dates, not an override stored somewhere else. CHANGED 30 Nov (PM comment): the Date overrides column is now Dates with a View dates link, which opens the Syllabus tab (N2) showing that class's dates. REDRAWN 30 Nov (PM comments: a course has at least one class; use the Class tab for dates): the tab now shows one class at a time. Pick the class at the top; the card gives its student count, join code and Share QR code; below is every LO with this class's start, due and end. Edit dates turns the cells into inputs; Save shows the confirmation. Copy dates from another class is for setting up a second class. The View dates link and the Not in a class row are gone."
     },
     "t21": {
       "x": 30400,

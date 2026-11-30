@@ -500,3 +500,7 @@ PM decision: the Book Management tree (T1), its Add LO dialog (T2), the course l
 ## 30 Nov (7) — N3: Accept resubmission switch removed
 
 PM comment on N3. The Add LO dialog keeps three switches: teacher review, AI feedback before submission, scoring.
+
+## 30 Nov (8) — dates move to the Class tab
+
+PM comments on N2: a course has at least one class, and the Class tab is where dates are set. N5 now shows one class at a time (join code, Share QR code, and every LO with that class's start, due and end; Edit dates; Copy dates from another class). N2 and the tree behind N3 no longer show or edit dates. PRD v1.28.
