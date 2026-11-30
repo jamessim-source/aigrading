@@ -8348,7 +8348,7 @@ for _n, _b in (("C-Blank", c_blank), ("C-Syllabus", c_syllabus), ("C-AddLO", c_a
 # ---------- N5 / N6: classes inside a course, and a student joining one (PM, 30 Nov) ----------
 NC_JA = dict(
     nc_t5="BO — コース › クラス", nc_t6="生徒アプリ — クラスに参加",
-    nc_add="クラスを追加", nc_cols=["クラス", "生徒数", "参加コード", "日付の個別設定", ""],
+    nc_add="クラスを追加", nc_cols=["クラス", "生徒数", "参加コード", "日付", ""], nc_viewdates="日付を表示",
     nc_rows=[("木曜クラス", "16", "7QK4M2", "なし"), ("金曜クラス", "14", "R8T3VN", "1件のLO")],
     nc_none="クラス未所属", nc_none_n="0", nc_share="QRコードを共有", nc_view="生徒を表示",
     nc_dlg_sub="このQRコードを読み取った生徒は、コースとこのクラスに参加します", nc_dlg_code="QRコードが使えない場合は、このコードを入力します",
@@ -8361,7 +8361,7 @@ NC_JA = dict(
 )
 NC_EN = dict(
     nc_t5="BO — Course › Class", nc_t6="Student app — join a class",
-    nc_add="Add class", nc_cols=["Class", "Students", "Join code", "Date overrides", ""],
+    nc_add="Add class", nc_cols=["Class", "Students", "Join code", "Dates", ""], nc_viewdates="View dates",
     nc_rows=[("Thursday class", "16", "7QK4M2", "None"), ("Friday class", "14", "R8T3VN", "1 LO")],
     nc_none="Not in a class", nc_none_n="0", nc_share="Share QR code", nc_view="View students",
     nc_dlg_sub="A student who scans this QR code joins the course and this class", nc_dlg_code="If the QR code cannot be used, students enter this code",
@@ -8407,7 +8407,7 @@ def c_classes(S, L):
     for i, (name, n, code, ovr) in enumerate(S["nc_rows"]):
         menu = (f'<span style="position:relative"><button class="ticon sm" onClick="{{{{tm{i}}}}}" aria-label="More">{mi("more", 18)}</button>'
                 f'<sc-if value="{{{{m{i}}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tpop" style="right:0;top:32px;min-width:220px">' + "".join(f'<span class="it">{t}</span>' for t in S["nc_menu"]) + '</div></sc-if></span>')
-        trs += (f'<tr><td style="font-weight:500">{name}</td><td class="num">{n}</td><td class="num" style="letter-spacing:1px">{code}</td><td>{ovr}</td>'
+        trs += (f'<tr><td style="font-weight:500">{name}</td><td class="num">{n}</td><td class="num" style="letter-spacing:1px">{code}</td><td><a class="cell-link" href="{tfn("C-Syllabus", L)}">{S["nc_viewdates"]}</a></td>'
                 f'<td style="text-align:right;white-space:nowrap"><button class="tbtn sm" onClick="{{{{open{i}}}}}">{mi("share", 16)}{S["nc_share"]}</button><a class="tbtn sm" href="{tfn("C-LO", L)}">{S["nc_view"]}</a>{menu}</td></tr>')
     trs += f'<tr><td class="cell-muted">{S["nc_none"]}</td><td class="num cell-muted">{S["nc_none_n"]}</td><td><span class="dd">—</span></td><td><span class="dd">—</span></td><td></td></tr>'
     head = "".join(f'<th>{c}</th>' for c in S["nc_cols"])
@@ -8774,6 +8774,7 @@ TNOTES["t20"] = "N5 (PM, 30 Nov: where does a student join a class, and how does
 TNOTES["t21"] = "N6: the student side of N5, three steps of the learner app drawn side by side. 1 — scan the QR the teacher shared, or type the join code. 2 — the app names the course, the class and the teacher before anything is saved. 3 — joined; the course's LOs appear in To-do with the dates of that class (the Friday class sees its own due date for the Session 7 report). A student who is already in the course and scans another class's code is moved to that class after a confirmation (not drawn)."
 TNOTES["t20"] = TNOTES["t20"] + " DECIDED 30 Nov (PM): the join code is one-to-one with the class, and a student who joins with it inherits that class's dates. So the first open point is closed: one code per class, not one per course. Proposed mapping to the study plan (to confirm with Carlo and Diem): each class is its own study plan in the course; joining with the code assigns the student to that plan, and the student's items take the plan's dates, which is how study plan assignment already works. A class's dates are then that plan's dates, not an override stored somewhere else."
 TNOTES["t21"] = TNOTES["t21"] + " DECIDED 30 Nov (PM): the dates the student sees after joining are the dates of the class the code belongs to (step 3 shows the Friday class's due date)."
+TNOTES["t20"] = TNOTES["t20"] + " CHANGED 30 Nov (PM comment): the Date overrides column is now Dates with a View dates link, which opens the Syllabus tab (N2) showing that class's dates."
 for _i, _k in enumerate(["t20", "t21"]):
     notes[_k] = {"x": (19 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}
 PNOTES = {
