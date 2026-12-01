@@ -2316,7 +2316,7 @@ THELMET = ('<helmet><link rel="preconnect" href="https://fonts.googleapis.com">'
 TJA = dict(
     t_lang="ja", t_org="LMS 2.0",
     t_nav=["ダッシュボード", "AIチューター", "生徒", "コース", "教材", "レッスン", "カレンダー", "お知らせ", "スタッフ"],
-    t_nav_sub=["ブック管理", "学習計画の統計", "コンテンツバンク"],
+    t_nav_sub=["シラバス", "学習計画の統計", "コンテンツバンク"],
     t_user="HTN Admin（LMS 2.0）", t_user_sub="LMS 2.0 ・ 集団（+6）・ 東京", t_testing="FOR TESTING",
     t_bm="ブック管理", t_book="地域環境統計学 テキスト（2026年度）", t_pub="公開中", t_unpub="未公開",
     t_topics="トピック", t_add_chapter="チャプターを追加", t_add_topic="トピックを追加", t_add_lo="LOを追加",
@@ -2594,7 +2594,7 @@ TJA = dict(
 TEN = dict(
     t_lang="en", t_org="LMS 2.0",
     t_nav=["Dashboard", "AI Tutor", "Student", "Course", "Learning Material", "Lesson", "Calendar", "Notification", "Staff"],
-    t_nav_sub=["Book", "Study Plan Stats", "Content Bank"],
+    t_nav_sub=["Syllabus", "Study Plan Stats", "Content Bank"],
     t_user="HTN Admin (LMS 2.0)", t_user_sub="LMS 2.0 · Group (+6) · Tokyo", t_testing="FOR TESTING",
     t_bm="Book Management", t_book="Regional & Environmental Statistics — Textbook (2026)", t_pub="Published", t_unpub="Unpublished",
     t_topics="Topic(s)", t_add_chapter="Add chapter", t_add_topic="Add topic", t_add_lo="Add LO",

@@ -516,3 +516,7 @@ PM: follow Moodle. Dates belong to the LO again. N2 shows the LO dates with Edit
 ## 30 Nov (11) — date names follow the study plan
 
 Start date · Target deadline · Due date (were Start · Due · End) on N2, N3, N4 and the dialogs. PRD v1.31 rewrites the body (C1, C2, C3, C5, C6, C7, C11.22, C12, D) to the 30 Nov date and class model.
+
+## 1 Dec — sidebar: Book renamed Syllabus
+
+PM comment on N2. The Learning Material sidebar item reads Syllabus (JA シラバス) on every Back Office board.
