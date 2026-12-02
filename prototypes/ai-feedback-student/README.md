@@ -520,3 +520,7 @@ Start date · Target deadline · Due date (were Start · Due · End) on N2, N3, 
 ## 1 Dec — sidebar: Book renamed Syllabus
 
 PM comment on N2. The Learning Material sidebar item reads Syllabus (JA シラバス) on every Back Office board.
+
+## 2 Dec — H1: hierarchy of dates
+
+New board `H-Dates` after N6: production today (course Start/End; LO availability in the book flow or study plan items in the study plan flow; student items) beside the proposal for AI Feedback (course; LO; class override; student override), the resolution order, and the open points from Carlo Israel's review of 1 Dec.

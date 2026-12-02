@@ -8485,6 +8485,107 @@ def c_join(S, L):
 for _n, _b in (("C-Classes", c_classes), ("C-Join", c_join)):
     TSCREENS.append(_n); TBUILDERS[_n] = _b
 
+# ---------- H1: the hierarchy of dates, today and proposed (PM, 2 Dec; Slack thread with Carlo Israel, 1 Dec) ----------
+HD_EN = dict(
+    hd_t="Hierarchy of dates — today and proposed",
+    hd_h="Hierarchy of dates", hd_sub="What exists in the LMS today, and what AI Feedback adds. A higher level always limits the levels below it.",
+    hd_today="Today (production)", hd_prop="Proposed for AI Feedback",
+    hd_lv=["Course", "LO", "Class", "Student"],
+    hd_tag_live="Live", hd_tag_new="New", hd_tag_spec="Specified, not built", hd_tag_none="No dates",
+    hd_today_rows=[
+        ("Course", "Start date · End date", "The course and every LO in it are hidden outside this window. It wins over every date below.", "JPREP: the year is split into terms; the dates control what is studied in each term.", "live"),
+        ("LO — book flow", "LO availability: Start · End, per course per book", "When each LO of the book is available in that course. A book reused by another course has its own set.", "Jukus, group teaching. Not used together with study plans.", "live"),
+        ("LO — study plan flow", "Study plan item: Start Date · Due Date", "The To-Do period of the item. Target Deadline, a soft date between the two, is specified but not built.", "Remote schools. Not used together with LO availability.", "live"),
+        ("Class", "—", "A class exists but carries no dates. Few partners use classes (Renseikai is one).", "", "none"),
+        ("Student", "Student study plan item: Start Date · Due Date", "Each student's own copy of the item's dates, taken on assignment and editable per student.", "Personal schedules and extensions in remote schools.", "live"),
+    ],
+    hd_prop_rows=[
+        ("Course", "Start date · End date", "Unchanged. The outer window: nothing below it can open earlier or close later.", "live"),
+        ("LO", "Start date · Target deadline · Due date", "The dates for everyone in the course. Works for partners who do not use classes.", "new"),
+        ("Class", "Override per LO", "A class may have different dates for one LO. The join code puts the student in the class, so they get these dates on joining.", "new"),
+        ("Student", "Override per LO", "One student's own dates for one LO, for extensions.", "new"),
+    ],
+    hd_win_h="Which date a student gets",
+    hd_win=["1 · Is today inside the course's Start–End? If not, the student sees nothing.", "2 · The student's own dates for the LO, if any", "3 · else their class's dates for the LO, if any", "4 · else the LO's dates"],
+    hd_open_h="Open, from Carlo's review",
+    hd_open=["A book that already exists, or is used by several courses: where do its LO dates live?", "Remote schools are excluded first; API and CSV impact to check.", "Only Content Manager can create content today; professors may need a new role.", "How the per-row stats differ from the Dashboard.", "Three CSVs today: course, book structure, course–book link."],
+    hd_use="Use",
+)
+HD_JA = dict(
+    hd_t="日付の階層 — 現状と提案",
+    hd_h="日付の階層", hd_sub="現在のLMSにあるものと、AIフィードバックで追加するもの。上の階層は、下の階層を常に制限します。",
+    hd_today="現状（本番）", hd_prop="AIフィードバックの提案",
+    hd_lv=["コース", "LO", "クラス", "生徒"],
+    hd_tag_live="稼働中", hd_tag_new="新規", hd_tag_spec="仕様のみ・未実装", hd_tag_none="日付なし",
+    hd_today_rows=[
+        ("コース", "開始日 ・ 終了日", "この期間の外では、コースとその中のすべてのLOが非表示になります。下のどの日付よりも優先されます。", "JPREP：年度を学期に分け、学期ごとに学習する内容を日付で制御。", "live"),
+        ("LO — ブックフロー", "LOの公開期間：開始日 ・ 終了日（コース×ブックごと）", "そのコースでブックの各LOが利用できる期間。別のコースで同じブックを使う場合は、別の設定になります。", "塾の集団指導。学習計画とは併用しません。", "live"),
+        ("LO — 学習計画フロー", "学習計画項目：開始日 ・ 終了日", "項目のTo-Do期間。その間に置く目標期限は仕様のみで未実装です。", "通信制高校。LOの公開期間とは併用しません。", "live"),
+        ("クラス", "—", "クラスは存在しますが日付を持ちません。クラスを使うパートナーは少数です（練成会など）。", "", "none"),
+        ("生徒", "生徒の学習計画項目：開始日 ・ 終了日", "項目の日付の生徒ごとのコピー。割り当て時に引き継ぎ、生徒ごとに編集できます。", "通信制高校での個別の日程と延長。", "live"),
+    ],
+    hd_prop_rows=[
+        ("コース", "開始日 ・ 終了日", "変更なし。外枠の期間で、下の階層はこれより早く開くことも遅く閉じることもできません。", "live"),
+        ("LO", "開始日 ・ 目標期限 ・ 終了日", "コースの全員に適用される日付。クラスを使わないパートナーでも使えます。", "new"),
+        ("クラス", "LOごとの個別設定", "クラスは特定のLOについて別の日付を持てます。参加コードで生徒はクラスに入り、参加時にこの日付になります。", "new"),
+        ("生徒", "LOごとの個別設定", "特定のLOについての生徒個人の日付（延長用）。", "new"),
+    ],
+    hd_win_h="生徒に適用される日付",
+    hd_win=["1 ・ 今日はコースの開始日〜終了日の中か。外なら生徒には何も表示されません。", "2 ・ そのLOについて生徒個人の日付があればそれ", "3 ・ なければ、所属クラスのそのLOの日付", "4 ・ なければ、LOの日付"],
+    hd_open_h="未決事項（Carloのレビューより）",
+    hd_open=["既存のブック、または複数コースで使うブック：LOの日付をどこに持つか。", "まず通信制高校は対象外。APIとCSVへの影響を確認。", "現在コンテンツ作成はコンテンツ管理者のみ。教員には新しいロールが必要かもしれません。", "行ごとの統計とダッシュボードの違い。", "現在CSVは3種類：コース、ブック構成、コースとブックの紐付け。"],
+    hd_use="用途",
+)
+JA.update(HD_JA); EN.update(HD_EN)
+JA["t_titles"]["hd1"] = HD_JA["hd_t"]; EN["t_titles"]["hd1"] = HD_EN["hd_t"]
+
+HD_CSS = """
+.hdx{padding:28px 36px;background:#FAFAFA;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;font-size:13px;color:#212121}
+.hdx h1{margin:0;font-size:22px;font-weight:500}.hdx .sub{color:#616161;font-size:13px;margin-top:2px}
+.hd-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;flex:1;min-height:0}
+.hd-col{display:flex;flex-direction:column;gap:0}
+.hd-col>h2{margin:0 0 10px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
+.hd-box{background:#fff;border:1px solid #E0E0E0;border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:start}
+.hd-box.new{border-color:#2196F3;background:#F5FAFF}.hd-box.none{background:#F5F5F5;border-style:dashed}
+.hd-box .lv{font-weight:500;font-size:14px}.hd-box .dt{font-weight:500}.hd-box .d{color:#424242;line-height:1.45}.hd-box .u{color:#757575;line-height:1.45}
+.hd-arrow{height:16px;display:flex;justify-content:flex-start;padding-left:70px;color:#9E9E9E;font-size:14px;line-height:16px}
+.hd-tag{display:inline-flex;height:18px;padding:0 7px;border-radius:9px;font-size:10.5px;font-weight:500;align-items:center;margin-top:3px;width:fit-content}
+.hd-tag.live{background:#E8F5E9;color:#2E7D32}.hd-tag.new{background:#E3F2FD;color:#0B79D0}.hd-tag.none{background:#EEEEEE;color:#616161}
+.hd-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hd-note{background:#fff;border:1px solid #E0E0E0;border-radius:8px;padding:10px 14px}.hd-note h3{margin:0 0 6px;font-size:13px;font-weight:500}
+.hd-note ol,.hd-note ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:3px;line-height:1.4;color:#424242;font-size:12.5px}
+.hd-note ul li:before{content:"• ";color:#9E9E9E}
+"""
+
+def h_dates(S, L):
+    """H1 — one board that charts where dates live: production today (course; LO availability in the book flow or
+    study plan items in the study plan flow; student items) beside the proposal for AI Feedback (course; LO; class
+    override; student override), the order in which a student's date is resolved, and Carlo's open points."""
+    tag = {"live": S["hd_tag_live"], "new": S["hd_tag_new"], "none": S["hd_tag_none"]}
+    def box(lv, dt, d, u, k):
+        use = f'<span></span><span class="u">{S["hd_use"]}: {u}</span>' if u else ""
+        return (f'<div class="hd-box {k}"><span><span class="lv">{lv}</span><br><span class="hd-tag {k}">{tag[k]}</span></span>'
+                f'<span><span class="dt">{dt}</span><br><span class="d">{d}</span></span>{use}</div>')
+    arrow = '<div class="hd-arrow">▼</div>'
+    t = S["hd_today_rows"]
+    today = (box(*t[0]) + arrow + f'<div class="hd-pair">{box(*t[1])}{box(*t[2])}</div>' + arrow + box(*t[3]) + arrow + box(*t[4]))
+    prop = arrow.join(box(lv, dt, d, "", k) for lv, dt, d, k in S["hd_prop_rows"])
+    win = "".join(f"<li>{x}</li>" for x in S["hd_win"])
+    opn = "".join(f"<li>{x}</li>" for x in S["hd_open"])
+    body = f'''<style>{HD_CSS}</style><div class="hdx">
+  <div><h1>{S["hd_h"]}</h1><div class="sub">{S["hd_sub"]}</div></div>
+  <div class="hd-cols">
+    <div class="hd-col"><h2>{S["hd_today"]}</h2>{today}</div>
+    <div class="hd-col"><h2>{S["hd_prop"]}</h2>{prop}
+      <div class="hd-note" style="margin-top:14px"><h3>{S["hd_win_h"]}</h3><ol>{win}</ol></div>
+      <div class="hd-note" style="margin-top:10px"><h3>{S["hd_open_h"]}</h3><ul>{opn}</ul></div>
+    </div>
+  </div>
+</div>'''
+    return tpage(S, "H-Dates", S["t_titles"]["hd1"], body)
+
+TSCREENS.append("H-Dates"); TBUILDERS["H-Dates"] = h_dates
+
 def a_task_card(S, compact=False):
     rows = "".join("<tr>" + "".join(f"<td class=num>{c}</td>" for c in r) + "</tr>" for r in S["a_t_rows"])
     chip = "" if compact else f'<span class="chip neutral" style="height:28px;flex:0 0 auto">{ic("sparkle",14)}{S["a_level_chip"]}</span>'
@@ -8658,6 +8759,7 @@ ttitles.append("N3 · New course flow — Add LO from the tree: type picker, the
 ttitles.append("N4 · New course flow — an LO opened from the tree: its dates with class and student overrides (Edit dates), counts, and the students")
 ttitles.append("N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class")
 ttitles.append("N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined")
+ttitles.append("H1 · Hierarchy of dates — course, LO, class and student: what exists today and what AI Feedback adds")
 _TT = dict(zip(TSCREENS, ttitles)); _TI = {x: i for i, x in enumerate(TSCREENS)}
 TSCREENS[:] = [x for x in TSCREENS if x not in RETIRED]
 ttitles = [_TT[x] for x in TSCREENS]
@@ -8811,6 +8913,8 @@ for _k in ("t16", "t17", "t18", "t19"):
     notes[_k]["text"] = TNOTES[_k]   # pick up the notes appended after the boards were placed
 for _i, _k in enumerate(["t20", "t21"]):
     notes[_k] = {"x": (19 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}
+TNOTES["t22"] = "H1 (PM, 2 Dec: chart the hierarchy of dates). SOURCES: Carlo Israel's review and answers in Slack on 1 Dec (course-level Start and End exist today and hide the course and its LOs outside the window — JPREP's terms; LO availability is exclusive to the book flow, set per course per book, used by jukus for group teaching, and does not interact with study plans; few partners use classes, Renseikai is one); the study plan PRDs read on 30 Nov (item Start Date and Due Date, Target Deadline specified but not built, a per-student copy); and the PM's decisions of 30 Nov (dates on the LO, class and student overrides, join code per class). The right-hand column is a proposal: it has not been reviewed by Carlo or Diem. NOT SETTLED BY THE CHART: whether AI Feedback's LO dates are stored as LO availability, as study plan items, or as something new; Carlo's point that dates at class level are more flexible but some partners have no classes is answered here by keeping the LO's dates as the default for everyone."
+notes["t22"] = {"x": 21 * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES["t22"]}
 PNOTES = {
     "P-Dialog": "AI PRACTICE — the Similar Questions Practice LO (jamessim-source/AIpractice: docs/prototype-plan.md, docs/c10-finalized-logic.md = PRD C10 as decided by the PM on 24 Sep; the clickable prototype on branch `prototype`). Redrawn here on this canvas's production components and fitted into the Kindai course: the practice LO sits in Topic 7-1 beside the AI Feedback LO, linked to the Session 7 lecture slides PDF, so Book Management, Course Management, the dashboards and the student app all show it as one more LO. THIS BOARD: DialogCreateLearningMaterial with the new frontend sub-type chosen (a plain LEARNING_OBJECTIVE with ai_practice=true, like Random Activity or Paper Submission — not a new proto type). Type name decided: Similar Questions Practice LO (JA 類題演習 LO is a placeholder; Random Activity already uses AI演習). General Info as for any LO; Settings = the required リンク元の LO picker, fed by the book's LOs whose 演習の元として利用可 switch is on — one here — with the empty-state copy (turn the switch on a PDF LO first); the note of the fields hidden for this type; the flag + tenant-setting gate. Creation and linking are one save. One eligible LO may be linked by several practice LOs. Confirm → P3. T2's type menu also lists this type (click it).",
     "P-Source": "THE SOURCE LO (C10.3): the Session 7 lecture slides — a Learning Objective with a study-guide PDF, the only supported source type in v1 — on its Settings tab. Production's read-only settings, then the eligibility switch 演習の元として利用可 Available as practice source: shown only for supported types, default off; ON here, and LOCKED with the reason (students already have practice sets) — disabled with the reason, never an error on save. Below it, リンクされている類題演習 LO: the practice LOs pointing at this LO (one), with its set count. T1's tree marks this LO with a small 演習の元 chip.",

@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-01T06:29:23Z"
+    "at": "2026-12-02T06:10:20Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -410,6 +410,14 @@
       "title": "N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined (JA)",
       "is_interactive": true
     },
+    "H-Dates.dc.html": {
+      "x": 31920,
+      "y": 5400,
+      "w": 1440,
+      "h": 900,
+      "title": "H1 · Hierarchy of dates — course, LO, class and student: what exists today and what AI Feedback adds (JA)",
+      "is_interactive": true
+    },
     "T-Material-en.dc.html": {
       "x": 3040,
       "y": 7000,
@@ -536,6 +544,14 @@
       "w": 1440,
       "h": 900,
       "title": "N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined (EN)",
+      "is_interactive": true
+    },
+    "H-Dates-en.dc.html": {
+      "x": 31920,
+      "y": 7000,
+      "w": 1440,
+      "h": 900,
+      "title": "H1 · Hierarchy of dates — course, LO, class and student: what exists today and what AI Feedback adds (EN)",
       "is_interactive": true
     },
     "P-Dialog.dc.html": {
@@ -1422,6 +1438,7 @@
     "C-LO.dc.html",
     "C-Classes.dc.html",
     "C-Join.dc.html",
+    "H-Dates.dc.html",
     "T-Material-en.dc.html",
     "T-Settings-en.dc.html",
     "T-Queue-en.dc.html",
@@ -1438,6 +1455,7 @@
     "C-LO-en.dc.html",
     "C-Classes-en.dc.html",
     "C-Join-en.dc.html",
+    "H-Dates-en.dc.html",
     "P-Dialog.dc.html",
     "P-Source.dc.html",
     "P-Detail.dc.html",
@@ -1837,6 +1855,13 @@
       "w": 640,
       "maxH": 460,
       "text": "N6: the student side of N5, three steps of the learner app drawn side by side. 1 — scan the QR the teacher shared, or type the join code. 2 — the app names the course, the class and the teacher before anything is saved. 3 — joined; the course's LOs appear in To-do with the dates of that class (the Friday class sees its own due date for the Session 7 report). A student who is already in the course and scans another class's code is moved to that class after a confirmation (not drawn). DECIDED 30 Nov (PM): the dates the student sees after joining are the dates of the class the code belongs to (step 3 shows the Friday class's due date)."
+    },
+    "t22": {
+      "x": 31920,
+      "y": 6360,
+      "w": 640,
+      "maxH": 460,
+      "text": "H1 (PM, 2 Dec: chart the hierarchy of dates). SOURCES: Carlo Israel's review and answers in Slack on 1 Dec (course-level Start and End exist today and hide the course and its LOs outside the window — JPREP's terms; LO availability is exclusive to the book flow, set per course per book, used by jukus for group teaching, and does not interact with study plans; few partners use classes, Renseikai is one); the study plan PRDs read on 30 Nov (item Start Date and Due Date, Target Deadline specified but not built, a per-student copy); and the PM's decisions of 30 Nov (dates on the LO, class and student overrides, join code per class). The right-hand column is a proposal: it has not been reviewed by Carlo or Diem. NOT SETTLED BY THE CHART: whether AI Feedback's LO dates are stored as LO availability, as study plan items, or as something new; Carlo's point that dates at class level are more flexible but some partners have no classes is answered here by keeping the LO's dates as the default for everyone."
     },
     "p_P-Dialog": {
       "x": 0,
