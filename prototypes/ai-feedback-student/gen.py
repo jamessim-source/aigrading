@@ -8509,6 +8509,19 @@ HD_EN = dict(
     hd_win=["1 · The course's Start–End comes first: only inside it does the student see the course and its LOs.", "2 · The student's own dates for the LO, if any", "3 · else their class's dates for the LO, if any", "4 · else the LO's dates"],
     hd_open_h="Open, from Carlo's review",
     hd_open=["API and CSV integration: confirm nothing existing changes.", "Only Content Manager can create content today; professors may need a new role.", "How the per-row stats differ from the Dashboard.", "Three CSVs today: course, book structure, course–book link."],
+    hd_cmp_h="For comparison", hd_cmp=[("Moodle", [
+        ("Course", "Course start date · Course end date", "The end date does not block access; it marks the course as past. Enrolment methods have their own start, end and duration."),
+        ("Assignment", "Allow submissions from · Due date · Cut-off date", "Opens, soft deadline, hard close. Work between Due and Cut-off is accepted and marked late. Restrict access dates control visibility separately."),
+        ("Group", "Group override per assignment", "A group has no dates of its own. An override gives one group different dates for one assignment. A group enrolment key places the student in the group."),
+        ("Student", "User override · Grant extension", "One student's own dates for one assignment, or a one-click extension past the cut-off."),
+        ], "User, then group, then the assignment's dates. The course's dates do not gate them."),
+      ("Canvas", [
+        ("Term and course", "Term start · end, Course start · end", "Term dates sit above the course. An option restricts student participation to the course dates; otherwise they do not block."),
+        ("Assignment", "Available from · Due · Until", "Opens, soft deadline, hard close. Work between Due and Until is accepted and marked late. Publish state and module unlock dates control visibility separately."),
+        ("Section", "Assign to a section", "A section is the unit a student is enrolled into. The assignment can be assigned to one section with its own three dates, or only to some sections."),
+        ("Student", "Assign to a student", "The assignment can be assigned to one student with their own three dates."),
+        ], "Student, then section, then Everyone. Course and term dates gate only if participation is restricted to them.")],
+    hd_wins="Which date wins",
     hd_use="Use",
 )
 HD_JA = dict(
@@ -8534,6 +8547,19 @@ HD_JA = dict(
     hd_win=["1 ・ まずコースの開始日〜終了日：この期間内だけ、生徒にコースとLOが表示されます。", "2 ・ そのLOについて生徒個人の日付があればそれ", "3 ・ なければ、所属クラスのそのLOの日付", "4 ・ なければ、LOの日付"],
     hd_open_h="未決事項（Carloのレビューより）",
     hd_open=["APIとCSV連携：既存の動作が変わらないことを確認。", "現在コンテンツ作成はコンテンツ管理者のみ。教員には新しいロールが必要かもしれません。", "行ごとの統計とダッシュボードの違い。", "現在CSVは3種類：コース、ブック構成、コースとブックの紐付け。"],
+    hd_cmp_h="比較", hd_cmp=[("Moodle", [
+        ("コース", "コース開始日 ・ コース終了日", "終了日はアクセスを制限せず、コースを「過去」として扱うだけです。登録方法ごとに開始・終了・期間を持ちます。"),
+        ("課題", "提出開始日時 ・ 提出期限 ・ 遮断日時", "開始、目安の締切、最終締切。期限から遮断日時までの提出は受け付け、遅延と表示します。表示の制御は利用制限の日付で別に行います。"),
+        ("グループ", "課題ごとのグループオーバーライド", "グループ自体は日付を持ちません。オーバーライドで、ある課題についてグループだけ別の日付にできます。グループ登録キーで生徒はそのグループに入ります。"),
+        ("学生", "ユーザオーバーライド ・ 延長の許可", "ある課題についての学生個人の日付、または遮断日時を超える延長をワンクリックで許可。"),
+        ], "ユーザ、グループ、課題の日付の順。コースの日付はこれらを制限しません。"),
+      ("Canvas", [
+        ("学期とコース", "学期の開始・終了、コースの開始・終了", "学期の日付がコースの上にあります。受講生の参加をコース日付内に制限する設定があり、設定しなければ制限しません。"),
+        ("課題", "利用可能開始 ・ 期限 ・ 利用可能終了", "開始、目安の締切、最終締切。期限から終了までの提出は受け付け、遅延と表示します。表示の制御は公開状態とモジュールの解除日で別に行います。"),
+        ("セクション", "セクションに割り当て", "セクションは学生が登録される単位です。課題を特定のセクションに、そのセクション用の3つの日付で割り当てられます。一部のセクションだけに割り当てることもできます。"),
+        ("学生", "学生に割り当て", "課題を学生個人に、その学生用の3つの日付で割り当てられます。"),
+        ], "学生、セクション、全員の順。コースと学期の日付は、参加を制限した場合のみ適用されます。")],
+    hd_wins="優先される日付",
     hd_use="用途",
 )
 JA.update(HD_JA); EN.update(HD_EN)
@@ -8542,7 +8568,10 @@ JA["t_titles"]["hd1"] = HD_JA["hd_t"]; EN["t_titles"]["hd1"] = HD_EN["hd_t"]
 HD_CSS = """
 .hdx{padding:28px 36px;background:#FAFAFA;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;font-size:13px;color:#212121}
 .hdx h1{margin:0;font-size:22px;font-weight:500}.hdx .sub{color:#616161;font-size:13px;margin-top:2px}
-.hd-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;flex:1;min-height:0}
+.hd-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.hd-cmp{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.hdx h2.sec{margin:14px 0 0;font-size:17px;font-weight:500;padding-top:18px;border-top:1px solid #E0E0E0}
+.hd-box.ext{grid-template-columns:120px 1fr}
 .hd-col{display:flex;flex-direction:column;gap:0}
 .hd-col>h2{margin:0 0 10px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
 .hd-box{background:#fff;border:1px solid #E0E0E0;border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:start}
@@ -8572,6 +8601,10 @@ def h_dates(S, L):
     prop = arrow.join(box(lv, dt, d, "", k) for lv, dt, d, k in S["hd_prop_rows"])
     win = "".join(f"<li>{x}</li>" for x in S["hd_win"])
     opn = "".join(f"<li>{x}</li>" for x in S["hd_open"])
+    cmp_cols = ""
+    for name, rows, wins in S["hd_cmp"]:
+        boxes = arrow.join(f'<div class="hd-box ext"><span class="lv">{lv}</span><span><span class="dt">{dt}</span><br><span class="d">{d}</span></span></div>' for lv, dt, d in rows)
+        cmp_cols += f'<div class="hd-col"><h2>{name}</h2>{boxes}<div class="hd-note" style="margin-top:14px"><h3>{S["hd_wins"]}</h3><ol><li>{wins}</li></ol></div></div>'
     body = f'''<style>{HD_CSS}</style><div class="hdx">
   <div><h1>{S["hd_h"]}</h1><div class="sub">{S["hd_sub"]}</div></div>
   <div class="hd-cols">
@@ -8580,8 +8613,12 @@ def h_dates(S, L):
       <div class="hd-note" style="margin-top:14px"><h3>{S["hd_win_h"]}</h3><ol>{win}</ol></div>
     </div>
   </div>
+  <h2 class="sec">{S["hd_cmp_h"]}</h2>
+  <div class="hd-cmp">{cmp_cols}</div>
 </div>'''
-    return tpage(S, "H-Dates", S["t_titles"]["hd1"], body)
+    return tpage(S, "H-Dates", S["t_titles"]["hd1"], body).replace("height: 900px;", f"height: {H_DATES_H}px;").replace('"height":900', f'"height":{H_DATES_H}')
+
+H_DATES_H = 1400
 
 TSCREENS.append("H-Dates"); TBUILDERS["H-Dates"] = h_dates
 
@@ -8758,7 +8795,7 @@ ttitles.append("N3 · New course flow — Add LO from the tree: type picker, the
 ttitles.append("N4 · New course flow — an LO opened from the tree: its dates with class and student overrides (Edit dates), counts, and the students")
 ttitles.append("N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class")
 ttitles.append("N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined")
-ttitles.append("H1 · Hierarchy of dates — course, LO, class and student: what exists today and what AI Feedback adds")
+ttitles.append("H1 · Hierarchy of dates — today, proposed for AI Feedback, and Moodle and Canvas for comparison")
 _TT = dict(zip(TSCREENS, ttitles)); _TI = {x: i for i, x in enumerate(TSCREENS)}
 TSCREENS[:] = [x for x in TSCREENS if x not in RETIRED]
 ttitles = [_TT[x] for x in TSCREENS]
@@ -8769,7 +8806,7 @@ for lang, S in (("ja", JA), ("en", EN)):
         name = tfn(screen, lang)
         with open(os.path.join(ROOT, name), "w", encoding="utf-8") as f:
             f.write(TBUILDERS[screen](S, lang))
-        boards[name] = {"x": i * (TW + TGAP), "y": TROW_Y[lang], "w": TW, "h": TH,
+        boards[name] = {"x": i * (TW + TGAP), "y": TROW_Y[lang], "w": TW, "h": H_DATES_H if screen == "H-Dates" else TH,
                         "title": _TT[screen] + (" (EN)" if lang == "en" else " (JA)"), "is_interactive": True}
         order.append(name)
 
@@ -8918,7 +8955,8 @@ TNOTES["t22"] = TNOTES["t22"] + " CORRECTED 2 Dec (PM comment): the two existing
 TNOTES["t22"] = TNOTES["t22"] + " CORRECTED 2 Dec (PM comment): Target Deadline is already in production on the study plan item; the Confluence page read on 30 Nov still showed it as Ready for Development."
 TNOTES["t22"] = TNOTES["t22"] + " DECIDED 2 Dec (PM comment): nothing is overridden for existing clients; the new hierarchy works on top of the existing ones. So remote schools and jukus keep their study plan and LO availability behaviour unchanged, and the exclusion of remote schools is no longer an open point; what remains is to confirm the API and CSV integrations are untouched."
 TNOTES["t22"] = TNOTES["t22"] + " REMOVED 2 Dec (PM comment): the Open, from Carlo's review panel is off the board. The four points it held are kept here: confirm the API and CSV integrations are untouched; only Content Manager can create content today, so professors may need a new role; how the per-row stats differ from the Dashboard; three CSVs exist today (course, book structure, course–book link)."
-notes["t22"] = {"x": 21 * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES["t22"]}
+TNOTES["t22"] = TNOTES["t22"] + " ADDED 2 Dec (PM comment): Moodle's and Canvas's date hierarchies below the two columns, for comparison. They are written from product knowledge of Moodle 4.x / 5.x and Canvas, not re-checked against their documentation on the day; confirm before quoting them to a client. The main differences from the proposal: in both products Due is the soft date (ours is the hard one, following the study plan's names); their course dates do not hide the course by default; both control visibility separately from the submission window; Canvas can assign an assignment to only some sections."
+notes["t22"] = {"x": 22 * (TW + TGAP), "y": TROW_Y["ja"], "w": TNW, "maxH": 460, "text": TNOTES["t22"]}
 PNOTES = {
     "P-Dialog": "AI PRACTICE — the Similar Questions Practice LO (jamessim-source/AIpractice: docs/prototype-plan.md, docs/c10-finalized-logic.md = PRD C10 as decided by the PM on 24 Sep; the clickable prototype on branch `prototype`). Redrawn here on this canvas's production components and fitted into the Kindai course: the practice LO sits in Topic 7-1 beside the AI Feedback LO, linked to the Session 7 lecture slides PDF, so Book Management, Course Management, the dashboards and the student app all show it as one more LO. THIS BOARD: DialogCreateLearningMaterial with the new frontend sub-type chosen (a plain LEARNING_OBJECTIVE with ai_practice=true, like Random Activity or Paper Submission — not a new proto type). Type name decided: Similar Questions Practice LO (JA 類題演習 LO is a placeholder; Random Activity already uses AI演習). General Info as for any LO; Settings = the required リンク元の LO picker, fed by the book's LOs whose 演習の元として利用可 switch is on — one here — with the empty-state copy (turn the switch on a PDF LO first); the note of the fields hidden for this type; the flag + tenant-setting gate. Creation and linking are one save. One eligible LO may be linked by several practice LOs. Confirm → P3. T2's type menu also lists this type (click it).",
     "P-Source": "THE SOURCE LO (C10.3): the Session 7 lecture slides — a Learning Objective with a study-guide PDF, the only supported source type in v1 — on its Settings tab. Production's read-only settings, then the eligibility switch 演習の元として利用可 Available as practice source: shown only for supported types, default off; ON here, and LOCKED with the reason (students already have practice sets) — disabled with the reason, never an error on save. Below it, リンクされている類題演習 LO: the practice LOs pointing at this LO (one), with its set count. T1's tree marks this LO with a small 演習の元 chip.",

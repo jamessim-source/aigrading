@@ -815,11 +815,14 @@ table.m table.inner tbody tr.det .tp-ins>svg{margin-top:2px}
 .mkb{width:32px;height:32px;border-radius:4px;border:1px solid #E0E0E0;background:#fff;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#757575;font-family:inherit}
 .mkb.o.on{background:rgba(76,175,80,.16);border-color:#4CAF50;color:#2E7D32}.mkb.t.on{background:#FFF3E0;border-color:#FFB74D;color:#C77700}.mkb.x.on{background:#FEEBEE;border-color:#E57373;color:#C62828}
 </style></helmet>
-<div class="troot" style="width: 1440px; height: 900px;">
+<div class="troot" style="width: 1440px; height: 1400px;">
 <style>
 .hdx{padding:28px 36px;background:#FAFAFA;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;font-size:13px;color:#212121}
 .hdx h1{margin:0;font-size:22px;font-weight:500}.hdx .sub{color:#616161;font-size:13px;margin-top:2px}
-.hd-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;flex:1;min-height:0}
+.hd-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.hd-cmp{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.hdx h2.sec{margin:14px 0 0;font-size:17px;font-weight:500;padding-top:18px;border-top:1px solid #E0E0E0}
+.hd-box.ext{grid-template-columns:120px 1fr}
 .hd-col{display:flex;flex-direction:column;gap:0}
 .hd-col>h2{margin:0 0 10px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
 .hd-box{background:#fff;border:1px solid #E0E0E0;border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:start}
@@ -840,10 +843,12 @@ table.m table.inner tbody tr.det .tp-ins>svg{margin-top:2px}
       <div class="hd-note" style="margin-top:14px"><h3>Which date a student gets</h3><ol><li>1 · The course's Start–End comes first: only inside it does the student see the course and its LOs.</li><li>2 · The student's own dates for the LO, if any</li><li>3 · else their class's dates for the LO, if any</li><li>4 · else the LO's dates</li></ol></div>
     </div>
   </div>
+  <h2 class="sec">For comparison</h2>
+  <div class="hd-cmp"><div class="hd-col"><h2>Moodle</h2><div class="hd-box ext"><span class="lv">Course</span><span><span class="dt">Course start date · Course end date</span><br><span class="d">The end date does not block access; it marks the course as past. Enrolment methods have their own start, end and duration.</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">Assignment</span><span><span class="dt">Allow submissions from · Due date · Cut-off date</span><br><span class="d">Opens, soft deadline, hard close. Work between Due and Cut-off is accepted and marked late. Restrict access dates control visibility separately.</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">Group</span><span><span class="dt">Group override per assignment</span><br><span class="d">A group has no dates of its own. An override gives one group different dates for one assignment. A group enrolment key places the student in the group.</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">Student</span><span><span class="dt">User override · Grant extension</span><br><span class="d">One student's own dates for one assignment, or a one-click extension past the cut-off.</span></span></div><div class="hd-note" style="margin-top:14px"><h3>Which date wins</h3><ol><li>User, then group, then the assignment's dates. The course's dates do not gate them.</li></ol></div></div><div class="hd-col"><h2>Canvas</h2><div class="hd-box ext"><span class="lv">Term and course</span><span><span class="dt">Term start · end, Course start · end</span><br><span class="d">Term dates sit above the course. An option restricts student participation to the course dates; otherwise they do not block.</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">Assignment</span><span><span class="dt">Available from · Due · Until</span><br><span class="d">Opens, soft deadline, hard close. Work between Due and Until is accepted and marked late. Publish state and module unlock dates control visibility separately.</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">Section</span><span><span class="dt">Assign to a section</span><br><span class="d">A section is the unit a student is enrolled into. The assignment can be assigned to one section with its own three dates, or only to some sections.</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">Student</span><span><span class="dt">Assign to a student</span><br><span class="d">The assignment can be assigned to one student with their own three dates.</span></span></div><div class="hd-note" style="margin-top:14px"><h3>Which date wins</h3><ol><li>Student, then section, then Everyone. Course and term dates gate only if participation is restricted to them.</li></ol></div></div></div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
 class Component extends DCLogic {
   renderVals(){ return {}; }
 }

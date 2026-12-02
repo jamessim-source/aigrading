@@ -815,11 +815,14 @@ table.m table.inner tbody tr.det .tp-ins>svg{margin-top:2px}
 .mkb{width:32px;height:32px;border-radius:4px;border:1px solid #E0E0E0;background:#fff;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:#757575;font-family:inherit}
 .mkb.o.on{background:rgba(76,175,80,.16);border-color:#4CAF50;color:#2E7D32}.mkb.t.on{background:#FFF3E0;border-color:#FFB74D;color:#C77700}.mkb.x.on{background:#FEEBEE;border-color:#E57373;color:#C62828}
 </style></helmet>
-<div class="troot" style="width: 1440px; height: 900px;">
+<div class="troot" style="width: 1440px; height: 1400px;">
 <style>
 .hdx{padding:28px 36px;background:#FAFAFA;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;font-size:13px;color:#212121}
 .hdx h1{margin:0;font-size:22px;font-weight:500}.hdx .sub{color:#616161;font-size:13px;margin-top:2px}
-.hd-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;flex:1;min-height:0}
+.hd-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.hd-cmp{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.hdx h2.sec{margin:14px 0 0;font-size:17px;font-weight:500;padding-top:18px;border-top:1px solid #E0E0E0}
+.hd-box.ext{grid-template-columns:120px 1fr}
 .hd-col{display:flex;flex-direction:column;gap:0}
 .hd-col>h2{margin:0 0 10px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
 .hd-box{background:#fff;border:1px solid #E0E0E0;border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:start}
@@ -840,10 +843,12 @@ table.m table.inner tbody tr.det .tp-ins>svg{margin-top:2px}
       <div class="hd-note" style="margin-top:14px"><h3>生徒に適用される日付</h3><ol><li>1 ・ まずコースの開始日〜終了日：この期間内だけ、生徒にコースとLOが表示されます。</li><li>2 ・ そのLOについて生徒個人の日付があればそれ</li><li>3 ・ なければ、所属クラスのそのLOの日付</li><li>4 ・ なければ、LOの日付</li></ol></div>
     </div>
   </div>
+  <h2 class="sec">比較</h2>
+  <div class="hd-cmp"><div class="hd-col"><h2>Moodle</h2><div class="hd-box ext"><span class="lv">コース</span><span><span class="dt">コース開始日 ・ コース終了日</span><br><span class="d">終了日はアクセスを制限せず、コースを「過去」として扱うだけです。登録方法ごとに開始・終了・期間を持ちます。</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">課題</span><span><span class="dt">提出開始日時 ・ 提出期限 ・ 遮断日時</span><br><span class="d">開始、目安の締切、最終締切。期限から遮断日時までの提出は受け付け、遅延と表示します。表示の制御は利用制限の日付で別に行います。</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">グループ</span><span><span class="dt">課題ごとのグループオーバーライド</span><br><span class="d">グループ自体は日付を持ちません。オーバーライドで、ある課題についてグループだけ別の日付にできます。グループ登録キーで生徒はそのグループに入ります。</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">学生</span><span><span class="dt">ユーザオーバーライド ・ 延長の許可</span><br><span class="d">ある課題についての学生個人の日付、または遮断日時を超える延長をワンクリックで許可。</span></span></div><div class="hd-note" style="margin-top:14px"><h3>優先される日付</h3><ol><li>ユーザ、グループ、課題の日付の順。コースの日付はこれらを制限しません。</li></ol></div></div><div class="hd-col"><h2>Canvas</h2><div class="hd-box ext"><span class="lv">学期とコース</span><span><span class="dt">学期の開始・終了、コースの開始・終了</span><br><span class="d">学期の日付がコースの上にあります。受講生の参加をコース日付内に制限する設定があり、設定しなければ制限しません。</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">課題</span><span><span class="dt">利用可能開始 ・ 期限 ・ 利用可能終了</span><br><span class="d">開始、目安の締切、最終締切。期限から終了までの提出は受け付け、遅延と表示します。表示の制御は公開状態とモジュールの解除日で別に行います。</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">セクション</span><span><span class="dt">セクションに割り当て</span><br><span class="d">セクションは学生が登録される単位です。課題を特定のセクションに、そのセクション用の3つの日付で割り当てられます。一部のセクションだけに割り当てることもできます。</span></span></div><div class="hd-arrow">▼</div><div class="hd-box ext"><span class="lv">学生</span><span><span class="dt">学生に割り当て</span><br><span class="d">課題を学生個人に、その学生用の3つの日付で割り当てられます。</span></span></div><div class="hd-note" style="margin-top:14px"><h3>優先される日付</h3><ol><li>学生、セクション、全員の順。コースと学期の日付は、参加を制限した場合のみ適用されます。</li></ol></div></div></div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
 class Component extends DCLogic {
   renderVals(){ return {}; }
 }
