@@ -8494,14 +8494,14 @@ HD_EN = dict(
     hd_tag_live="Live", hd_tag_new="New", hd_tag_spec="Specified, not built", hd_tag_none="No dates",
     hd_today_rows=[
         ("Course", "Start date · End date", "The course and every LO in it are hidden outside this window. It wins over every date below.", "JPREP: the year is split into terms; the dates control what is studied in each term.", "live"),
-        ("LO — book flow", "LO availability: Start · End, per course per book", "When each LO of the book is available in that course. A book reused by another course has its own set.", "Jukus, group teaching. Not used together with study plans.", "live"),
-        ("LO — study plan flow", "Study plan item: Start Date · Due Date", "The To-Do period of the item. Target Deadline, a soft date between the two, is specified but not built.", "Remote schools. Not used together with LO availability.", "live"),
+        ("LO — book flow", "LO availability: Start · End, per course per book", "Shows or hides the LO for students in this date range; nothing more. A book reused by another course has its own set.", "Jukus, group teaching. Not used together with study plans.", "live"),
+        ("LO — study plan flow", "Study plan item: Start Date · Due Date", "The period in which the student can open and submit the LO. Outside it the LO is still visible in the app but cannot be opened or submitted. Target Deadline, a soft date between the two, is specified but not built.", "Remote schools. Not used together with LO availability.", "live"),
         ("Class", "—", "A class exists but carries no dates. Few partners use classes (Renseikai is one).", "", "none"),
         ("Student", "Student study plan item: Start Date · Due Date", "Each student's own copy of the item's dates, taken on assignment and editable per student.", "Personal schedules and extensions in remote schools.", "live"),
     ],
     hd_prop_rows=[
         ("Course", "Start date · End date", "Unchanged. The outer window: nothing below it can open earlier or close later.", "live"),
-        ("LO", "Start date · Target deadline · Due date", "The dates for everyone in the course, set per course per book as LO availability is today: a book added to or reused by another course has its own set there. Works for partners who do not use classes.", "new"),
+        ("LO", "Start date · Target deadline · Due date", "The dates for everyone in the course, set per course per book: a reused book has its own set in each course. Start date shows the LO (what LO availability does today); Due date closes opening and submitting (what the study plan item does today). Works for partners who do not use classes.", "new"),
         ("Class", "Override per LO", "A class may have different dates for one LO. The join code puts the student in the class, so they get these dates on joining.", "new"),
         ("Student", "Override per LO", "One student's own dates for one LO, for extensions.", "new"),
     ],
@@ -8519,14 +8519,14 @@ HD_JA = dict(
     hd_tag_live="稼働中", hd_tag_new="新規", hd_tag_spec="仕様のみ・未実装", hd_tag_none="日付なし",
     hd_today_rows=[
         ("コース", "開始日 ・ 終了日", "この期間の外では、コースとその中のすべてのLOが非表示になります。下のどの日付よりも優先されます。", "JPREP：年度を学期に分け、学期ごとに学習する内容を日付で制御。", "live"),
-        ("LO — ブックフロー", "LOの公開期間：開始日 ・ 終了日（コース×ブックごと）", "そのコースでブックの各LOが利用できる期間。別のコースで同じブックを使う場合は、別の設定になります。", "塾の集団指導。学習計画とは併用しません。", "live"),
-        ("LO — 学習計画フロー", "学習計画項目：開始日 ・ 終了日", "項目のTo-Do期間。その間に置く目標期限は仕様のみで未実装です。", "通信制高校。LOの公開期間とは併用しません。", "live"),
+        ("LO — ブックフロー", "LOの公開期間：開始日 ・ 終了日（コース×ブックごと）", "この期間だけ生徒にLOを表示します（表示・非表示のみ）。別のコースで同じブックを使う場合は、別の設定になります。", "塾の集団指導。学習計画とは併用しません。", "live"),
+        ("LO — 学習計画フロー", "学習計画項目：開始日 ・ 終了日", "生徒がLOを開いて提出できる期間。期間外でもアプリにLOは表示されますが、開くことも提出することもできません。その間に置く目標期限は仕様のみで未実装です。", "通信制高校。LOの公開期間とは併用しません。", "live"),
         ("クラス", "—", "クラスは存在しますが日付を持ちません。クラスを使うパートナーは少数です（練成会など）。", "", "none"),
         ("生徒", "生徒の学習計画項目：開始日 ・ 終了日", "項目の日付の生徒ごとのコピー。割り当て時に引き継ぎ、生徒ごとに編集できます。", "通信制高校での個別の日程と延長。", "live"),
     ],
     hd_prop_rows=[
         ("コース", "開始日 ・ 終了日", "変更なし。外枠の期間で、下の階層はこれより早く開くことも遅く閉じることもできません。", "live"),
-        ("LO", "開始日 ・ 目標期限 ・ 終了日", "コースの全員に適用される日付。現在のLOの公開期間と同じく、コース×ブックごとに設定します。別のコースに追加・再利用したブックは、そのコースで別の設定になります。クラスを使わないパートナーでも使えます。", "new"),
+        ("LO", "開始日 ・ 目標期限 ・ 終了日", "コースの全員に適用される日付。コース×ブックごとに設定し、再利用したブックはコースごとに別の設定になります。開始日でLOを表示（現在のLOの公開期間の動作）、終了日で開く・提出するを締め切ります（現在の学習計画項目の動作）。クラスを使わないパートナーでも使えます。", "new"),
         ("クラス", "LOごとの個別設定", "クラスは特定のLOについて別の日付を持てます。参加コードで生徒はクラスに入り、参加時にこの日付になります。", "new"),
         ("生徒", "LOごとの個別設定", "特定のLOについての生徒個人の日付（延長用）。", "new"),
     ],
@@ -8915,6 +8915,7 @@ for _i, _k in enumerate(["t20", "t21"]):
     notes[_k] = {"x": (19 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}
 TNOTES["t22"] = "H1 (PM, 2 Dec: chart the hierarchy of dates). SOURCES: Carlo Israel's review and answers in Slack on 1 Dec (course-level Start and End exist today and hide the course and its LOs outside the window — JPREP's terms; LO availability is exclusive to the book flow, set per course per book, used by jukus for group teaching, and does not interact with study plans; few partners use classes, Renseikai is one); the study plan PRDs read on 30 Nov (item Start Date and Due Date, Target Deadline specified but not built, a per-student copy); and the PM's decisions of 30 Nov (dates on the LO, class and student overrides, join code per class). The right-hand column is a proposal: it has not been reviewed by Carlo or Diem. NOT SETTLED BY THE CHART: whether AI Feedback's LO dates are stored as LO availability, as study plan items, or as something new; Carlo's point that dates at class level are more flexible but some partners have no classes is answered here by keeping the LO's dates as the default for everyone."
 TNOTES["t22"] = TNOTES["t22"] + " UPDATED 2 Dec (PM comment): LO availability dates are set per course per book, so the question of a book that already exists or is used by several courses is closed — each course has its own set of LO dates. It is removed from the open list and stated in the LO box."
+TNOTES["t22"] = TNOTES["t22"] + " CORRECTED 2 Dec (PM comment): the two existing LO-level dates do different jobs. LO availability only shows or hides the LO in a date range. Study plan item dates are when the student can open and submit; outside them the LO is still visible but cannot be opened or submitted. AI Feedback needs both behaviours: Start date as visibility, Due date as the close."
 notes["t22"] = {"x": 21 * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES["t22"]}
 PNOTES = {
     "P-Dialog": "AI PRACTICE — the Similar Questions Practice LO (jamessim-source/AIpractice: docs/prototype-plan.md, docs/c10-finalized-logic.md = PRD C10 as decided by the PM on 24 Sep; the clickable prototype on branch `prototype`). Redrawn here on this canvas's production components and fitted into the Kindai course: the practice LO sits in Topic 7-1 beside the AI Feedback LO, linked to the Session 7 lecture slides PDF, so Book Management, Course Management, the dashboards and the student app all show it as one more LO. THIS BOARD: DialogCreateLearningMaterial with the new frontend sub-type chosen (a plain LEARNING_OBJECTIVE with ai_practice=true, like Random Activity or Paper Submission — not a new proto type). Type name decided: Similar Questions Practice LO (JA 類題演習 LO is a placeholder; Random Activity already uses AI演習). General Info as for any LO; Settings = the required リンク元の LO picker, fed by the book's LOs whose 演習の元として利用可 switch is on — one here — with the empty-state copy (turn the switch on a PDF LO first); the note of the fields hidden for this type; the flag + tenant-setting gate. Creation and linking are one save. One eligible LO may be linked by several practice LOs. Confirm → P3. T2's type menu also lists this type (click it).",
