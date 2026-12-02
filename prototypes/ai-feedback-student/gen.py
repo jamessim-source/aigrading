@@ -8489,7 +8489,7 @@ for _n, _b in (("C-Classes", c_classes), ("C-Join", c_join)):
 HD_EN = dict(
     hd_t="Hierarchy of dates — today and proposed",
     hd_h="Hierarchy of dates", hd_sub="What exists in the LMS today, and what AI Feedback adds. A higher level always limits the levels below it.",
-    hd_today="Today (production)", hd_prop="Proposed for AI Feedback",
+    hd_today="Today (production)", hd_prop="Proposed for AI Feedback", hd_add="Added on top: nothing changes for existing clients. Their course dates, LO availability and study plan dates keep working as they do today.",
     hd_lv=["Course", "LO", "Class", "Student"],
     hd_tag_live="Live", hd_tag_new="New", hd_tag_spec="Specified, not built", hd_tag_none="No dates",
     hd_today_rows=[
@@ -8508,13 +8508,13 @@ HD_EN = dict(
     hd_win_h="Which date a student gets",
     hd_win=["1 · The course's Start–End comes first: only inside it does the student see the course and its LOs.", "2 · The student's own dates for the LO, if any", "3 · else their class's dates for the LO, if any", "4 · else the LO's dates"],
     hd_open_h="Open, from Carlo's review",
-    hd_open=["Remote schools are excluded first; API and CSV impact to check.", "Only Content Manager can create content today; professors may need a new role.", "How the per-row stats differ from the Dashboard.", "Three CSVs today: course, book structure, course–book link."],
+    hd_open=["API and CSV integration: confirm nothing existing changes.", "Only Content Manager can create content today; professors may need a new role.", "How the per-row stats differ from the Dashboard.", "Three CSVs today: course, book structure, course–book link."],
     hd_use="Use",
 )
 HD_JA = dict(
     hd_t="日付の階層 — 現状と提案",
     hd_h="日付の階層", hd_sub="現在のLMSにあるものと、AIフィードバックで追加するもの。上の階層は、下の階層を常に制限します。",
-    hd_today="現状（本番）", hd_prop="AIフィードバックの提案",
+    hd_today="現状（本番）", hd_prop="AIフィードバックの提案", hd_add="既存の仕組みの上に追加します。既存のお客様の動作は何も変わりません。コースの日付、LOの公開期間、学習計画の日付は現在のまま動作します。",
     hd_lv=["コース", "LO", "クラス", "生徒"],
     hd_tag_live="稼働中", hd_tag_new="新規", hd_tag_spec="仕様のみ・未実装", hd_tag_none="日付なし",
     hd_today_rows=[
@@ -8533,7 +8533,7 @@ HD_JA = dict(
     hd_win_h="生徒に適用される日付",
     hd_win=["1 ・ まずコースの開始日〜終了日：この期間内だけ、生徒にコースとLOが表示されます。", "2 ・ そのLOについて生徒個人の日付があればそれ", "3 ・ なければ、所属クラスのそのLOの日付", "4 ・ なければ、LOの日付"],
     hd_open_h="未決事項（Carloのレビューより）",
-    hd_open=["まず通信制高校は対象外。APIとCSVへの影響を確認。", "現在コンテンツ作成はコンテンツ管理者のみ。教員には新しいロールが必要かもしれません。", "行ごとの統計とダッシュボードの違い。", "現在CSVは3種類：コース、ブック構成、コースとブックの紐付け。"],
+    hd_open=["APIとCSV連携：既存の動作が変わらないことを確認。", "現在コンテンツ作成はコンテンツ管理者のみ。教員には新しいロールが必要かもしれません。", "行ごとの統計とダッシュボードの違い。", "現在CSVは3種類：コース、ブック構成、コースとブックの紐付け。"],
     hd_use="用途",
 )
 JA.update(HD_JA); EN.update(HD_EN)
@@ -8576,7 +8576,7 @@ def h_dates(S, L):
   <div><h1>{S["hd_h"]}</h1><div class="sub">{S["hd_sub"]}</div></div>
   <div class="hd-cols">
     <div class="hd-col"><h2>{S["hd_today"]}</h2>{today}</div>
-    <div class="hd-col"><h2>{S["hd_prop"]}</h2>{prop}
+    <div class="hd-col"><h2>{S["hd_prop"]}</h2><div class="hd-note" style="margin-bottom:10px;border-color:#2196F3;color:#0B79D0;font-weight:500">{S["hd_add"]}</div>{prop}
       <div class="hd-note" style="margin-top:14px"><h3>{S["hd_win_h"]}</h3><ol>{win}</ol></div>
       <div class="hd-note" style="margin-top:10px"><h3>{S["hd_open_h"]}</h3><ul>{opn}</ul></div>
     </div>
@@ -8917,6 +8917,7 @@ TNOTES["t22"] = "H1 (PM, 2 Dec: chart the hierarchy of dates). SOURCES: Carlo Is
 TNOTES["t22"] = TNOTES["t22"] + " UPDATED 2 Dec (PM comment): LO availability dates are set per course per book, so the question of a book that already exists or is used by several courses is closed — each course has its own set of LO dates. It is removed from the open list and stated in the LO box."
 TNOTES["t22"] = TNOTES["t22"] + " CORRECTED 2 Dec (PM comment): the two existing LO-level dates do different jobs. LO availability only shows or hides the LO in a date range. Study plan item dates are when the student can open and submit; outside them the LO is still visible but cannot be opened or submitted. AI Feedback needs both behaviours: Start date as visibility, Due date as the close."
 TNOTES["t22"] = TNOTES["t22"] + " CORRECTED 2 Dec (PM comment): Target Deadline is already in production on the study plan item; the Confluence page read on 30 Nov still showed it as Ready for Development."
+TNOTES["t22"] = TNOTES["t22"] + " DECIDED 2 Dec (PM comment): nothing is overridden for existing clients; the new hierarchy works on top of the existing ones. So remote schools and jukus keep their study plan and LO availability behaviour unchanged, and the exclusion of remote schools is no longer an open point; what remains is to confirm the API and CSV integrations are untouched."
 notes["t22"] = {"x": 21 * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES["t22"]}
 PNOTES = {
     "P-Dialog": "AI PRACTICE — the Similar Questions Practice LO (jamessim-source/AIpractice: docs/prototype-plan.md, docs/c10-finalized-logic.md = PRD C10 as decided by the PM on 24 Sep; the clickable prototype on branch `prototype`). Redrawn here on this canvas's production components and fitted into the Kindai course: the practice LO sits in Topic 7-1 beside the AI Feedback LO, linked to the Session 7 lecture slides PDF, so Book Management, Course Management, the dashboards and the student app all show it as one more LO. THIS BOARD: DialogCreateLearningMaterial with the new frontend sub-type chosen (a plain LEARNING_OBJECTIVE with ai_practice=true, like Random Activity or Paper Submission — not a new proto type). Type name decided: Similar Questions Practice LO (JA 類題演習 LO is a placeholder; Random Activity already uses AI演習). General Info as for any LO; Settings = the required リンク元の LO picker, fed by the book's LOs whose 演習の元として利用可 switch is on — one here — with the empty-state copy (turn the switch on a PDF LO first); the note of the fields hidden for this type; the flag + tenant-setting gate. Creation and linking are one save. One eligible LO may be linked by several practice LOs. Confirm → P3. T2's type menu also lists this type (click it).",
