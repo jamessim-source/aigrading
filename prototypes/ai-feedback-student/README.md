@@ -524,3 +524,7 @@ PM comment on N2. The Learning Material sidebar item reads Syllabus (JA シラ�
 ## 2 Dec — H1: hierarchy of dates
 
 New board `H-Dates` after N6: production today (course Start/End; LO availability in the book flow or study plan items in the study plan flow; student items) beside the proposal for AI Feedback (course; LO; class override; student override), the resolution order, and the open points from Carlo Israel's review of 1 Dec.
+
+## 2 Dec — Course period on N1–N5
+
+The course Start–End (the top of the date hierarchy on H1) is shown beside the course title on N1, N2, N3 and N5, and beside the LO dates on N4. PRD v1.35.

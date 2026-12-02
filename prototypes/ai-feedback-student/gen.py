@@ -8074,7 +8074,7 @@ NF_JA = dict(
     nf_saved="日付を保存しました",
     nf_dlg_h="LOの追加", nf_dlg_general="基本情報", nf_dlg_type="LOタイプ", nf_dlg_name="LO名", nf_dlg_name_v="第8回 演習レポート", nf_dlg_desc="説明（生徒に表示）", nf_dlg_desc_v="回帰分析の結果をまとめ、傾きと決定係数の意味を説明してください。",
     nf_dlg_where="追加先", nf_dlg_where_v="第8回 回帰分析 › 8-1 単回帰分析",
-    nf_dlg_dates="日付", nf_d_start="開始日", nf_d_due="目標期限", nf_d_end="終了日",
+    nf_course_period="コース期間", nf_course_period_v="2026/10/01 – 2027/01/29", nf_dlg_dates="日付", nf_d_start="開始日", nf_d_due="目標期限", nf_d_end="終了日",
     nf_d_start_h="この日から生徒に表示されます", nf_d_due_h="生徒に示す締切です。これ以降の提出は「遅延」と表示されます", nf_d_end_h="この日時で提出を締め切ります。空欄の場合、期限後も提出を受け付けます",
     nf_d_start_v="2026/11/13 09:00", nf_d_due_v="2026/11/20 23:59", nf_d_end_v="2026/11/22 23:59",
     nf_dlg_settings="設定", nf_sw=["先生の確認（返却前に先生が確認する）", "提出前のAIフィードバック", "採点（観点ごとの点数）"],
@@ -8099,7 +8099,7 @@ NF_EN = dict(
     nf_saved="Dates saved",
     nf_dlg_h="Add LO", nf_dlg_general="General Info", nf_dlg_type="LO Type", nf_dlg_name="LO Name", nf_dlg_name_v="Session 8 exercise report", nf_dlg_desc="Description (shown to students)", nf_dlg_desc_v="Write up your regression analysis and explain what the slope and the coefficient of determination mean.",
     nf_dlg_where="Add to", nf_dlg_where_v="Session 8 · Regression analysis › 8-1 · Simple regression",
-    nf_dlg_dates="Dates", nf_d_start="Start date", nf_d_due="Target deadline", nf_d_end="Due date",
+    nf_course_period="Course period", nf_course_period_v="2026/10/01 – 2027/01/29", nf_dlg_dates="Dates", nf_d_start="Start date", nf_d_due="Target deadline", nf_d_end="Due date",
     nf_d_start_h="Students see the LO from this date", nf_d_due_h="The deadline shown to students. Later submissions are marked late", nf_d_end_h="Submissions close at this time. Leave blank to keep accepting late work",
     nf_d_start_v="2026/11/13, 09:00", nf_d_due_v="2026/11/20, 23:59", nf_d_end_v="2026/11/22, 23:59",
     nf_dlg_settings="Settings", nf_sw=["Teacher review (the teacher checks before it is returned)", "AI feedback before submission", "Scoring (a score per criterion)"],
@@ -8150,7 +8150,9 @@ def nf_tabs(S, on=0):
 
 def nf_head(S, L, screen, extra_crumbs=None):
     crumbs = [(S["t_cm"], tfn("T-Courses", L)), (S["t_course_name"], tfn("C-Syllabus", L) if extra_crumbs else None)] + (extra_crumbs or [])
-    return course_head(S, L, screen, crumbs, S["t_course_name"], f'<span class="ticon">{mi("more", 24)}</span>')
+    period = (f'<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#616161;margin-right:8px">{mi("calendar", 18, "#757575")}'
+              f'{S["nf_course_period"]}<b class="num" style="color:#212121;font-weight:500">{S["nf_course_period_v"]}</b><span class="ticon sm">{mi("edit", 16)}</span></span>')
+    return course_head(S, L, screen, crumbs, S["t_course_name"], period + f'<span class="ticon">{mi("more", 24)}</span>')
 
 def nf_tree(S, L, edit=False, dates=True):
     """The syllabus as a tree table: chapter → topic → LO, with start / due / end, completion and average score on
@@ -8326,7 +8328,7 @@ def c_lo(S, L):
                 f'<td><span class="num">{due}</span>{chip}</td><td style="text-align:right;white-space:nowrap">{act}{menu}</td></tr>')
     head = '<th class="idx">#</th>' + "".join(f'<th>{c}</th>' for c in S["nf_stu_cols"])
     st_, du_, en_ = (nf_date(x, L) for x in NF_FB_DATES[1])
-    kv = "".join(f'<div><div class="k">{k}</div><div class="v num">{v}</div></div>' for k, v in ((S["nf_d_start"], st_), (S["nf_d_due"], du_), (S["nf_d_end"], en_)))
+    kv = "".join(f'<div><div class="k">{k}</div><div class="v num">{v}</div></div>' for k, v in ((S["nf_d_start"], st_), (S["nf_d_due"], du_), (S["nf_d_end"], en_), (S["nf_course_period"], S["nf_course_period_v"])))
     cards = "".join(ov_card(ic, tn, l, v, u, "", None, L) for (l, v, u), (ic, tn) in zip(S["nf_cards"], (("checks", "blue"), ("checkCircle", "green"), ("rateReview", ""))))
     seg = "".join(f'<button class="{{{{g{i}}}}}" onClick="{{{{setG{i}}}}}">{t}</button>' for i, t in enumerate(S["nf_groups"]))
     def _f(k, v):
@@ -8945,6 +8947,9 @@ TNOTES["t20"] = TNOTES["t20"] + _M + " This tab is the list of classes again: st
 _R = " RENAMED 30 Nov (PM: follow the study plan's date names): Start date, Target deadline (was Due: the date students are asked to submit by; later work is marked late) and Due date (was End: submissions close). These are the study plan item's own names."
 for _k in ("t17", "t18", "t19"):
     TNOTES[_k] = TNOTES[_k] + _R
+_C = " ADDED 2 Dec (PM: update the boards to the proposed hierarchy, H1): the course's own Start–End is shown as Course period beside the course title on N1, N2, N3 and N5, with an edit icon, and beside the LO's dates on N4. It is the outer window: the course and its LOs are hidden from students outside it, and an LO's dates cannot open earlier or close later. The levels below it were already drawn: the LO's dates (N2, N3), class and student overrides (N4), a join code per class (N5)."
+for _k in ("t16", "t17", "t19"):
+    TNOTES[_k] = TNOTES[_k] + _C
 for _k in ("t16", "t17", "t18", "t19"):
     notes[_k]["text"] = TNOTES[_k]   # pick up the notes appended after the boards were placed
 for _i, _k in enumerate(["t20", "t21"]):
