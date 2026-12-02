@@ -8074,7 +8074,7 @@ NF_JA = dict(
     nf_saved="日付を保存しました",
     nf_dlg_h="LOの追加", nf_dlg_general="基本情報", nf_dlg_type="LOタイプ", nf_dlg_name="LO名", nf_dlg_name_v="第8回 演習レポート", nf_dlg_desc="説明（生徒に表示）", nf_dlg_desc_v="回帰分析の結果をまとめ、傾きと決定係数の意味を説明してください。",
     nf_dlg_where="追加先", nf_dlg_where_v="第8回 回帰分析 › 8-1 単回帰分析",
-    nf_course_period="コース期間", nf_course_period_v="2026/10/01 – 2027/01/29", nf_dlg_dates="日付", nf_d_start="開始日", nf_d_due="目標期限", nf_d_end="終了日",
+    nf_course_period="コース期間", nf_course_period_v="2026/10/01 – 2027/01/29", nf_cp_start="開始日", nf_cp_end="終了日", nf_cp_sv="2026/10/01", nf_cp_ev="2027/01/29", nf_dlg_dates="日付", nf_d_start="開始日", nf_d_due="目標期限", nf_d_end="終了日",
     nf_d_start_h="この日から生徒に表示されます", nf_d_due_h="生徒に示す締切です。これ以降の提出は「遅延」と表示されます", nf_d_end_h="この日時で提出を締め切ります。空欄の場合、期限後も提出を受け付けます",
     nf_d_start_v="2026/11/13 09:00", nf_d_due_v="2026/11/20 23:59", nf_d_end_v="2026/11/22 23:59",
     nf_dlg_settings="設定", nf_sw=["先生の確認（返却前に先生が確認する）", "提出前のAIフィードバック", "採点（観点ごとの点数）"],
@@ -8099,7 +8099,7 @@ NF_EN = dict(
     nf_saved="Dates saved",
     nf_dlg_h="Add LO", nf_dlg_general="General Info", nf_dlg_type="LO Type", nf_dlg_name="LO Name", nf_dlg_name_v="Session 8 exercise report", nf_dlg_desc="Description (shown to students)", nf_dlg_desc_v="Write up your regression analysis and explain what the slope and the coefficient of determination mean.",
     nf_dlg_where="Add to", nf_dlg_where_v="Session 8 · Regression analysis › 8-1 · Simple regression",
-    nf_course_period="Course period", nf_course_period_v="2026/10/01 – 2027/01/29", nf_dlg_dates="Dates", nf_d_start="Start date", nf_d_due="Target deadline", nf_d_end="Due date",
+    nf_course_period="Course period", nf_course_period_v="2026/10/01 – 2027/01/29", nf_cp_start="Start date", nf_cp_end="End date", nf_cp_sv="2026/10/01", nf_cp_ev="2027/01/29", nf_dlg_dates="Dates", nf_d_start="Start date", nf_d_due="Target deadline", nf_d_end="Due date",
     nf_d_start_h="Students see the LO from this date", nf_d_due_h="The deadline shown to students. Later submissions are marked late", nf_d_end_h="Submissions close at this time. Leave blank to keep accepting late work",
     nf_d_start_v="2026/11/13, 09:00", nf_d_due_v="2026/11/20, 23:59", nf_d_end_v="2026/11/22, 23:59",
     nf_dlg_settings="Settings", nf_sw=["Teacher review (the teacher checks before it is returned)", "AI feedback before submission", "Scoring (a score per criterion)"],
@@ -8148,10 +8148,11 @@ def nf_date(v, L):
 def nf_tabs(S, on=0):
     return '<div class="tabs">' + "".join(f'<span class="tab{" on" if i == on else ""}">{t}</span>' for i, t in enumerate(S["nf_tabs"])) + '</div>'
 
-def nf_head(S, L, screen, extra_crumbs=None):
+def nf_head(S, L, screen, extra_crumbs=None, period_click=False):
     crumbs = [(S["t_cm"], tfn("T-Courses", L)), (S["t_course_name"], tfn("C-Syllabus", L) if extra_crumbs else None)] + (extra_crumbs or [])
     period = (f'<span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#616161;margin-right:8px">{mi("calendar", 18, "#757575")}'
-              f'{S["nf_course_period"]}<b class="num" style="color:#212121;font-weight:500">{S["nf_course_period_v"]}</b><span class="ticon sm">{mi("edit", 16)}</span></span>')
+              f'{S["nf_course_period"]}<b class="num" style="color:#212121;font-weight:500">{S["nf_course_period_v"]}</b>'
+              + (f'<button class="ticon sm" onClick="{{{{openC}}}}" aria-label="{S["nf_course_period"]}">{mi("edit", 16)}</button>' if period_click else f'<span class="ticon sm">{mi("edit", 16)}</span>') + '</span>')
     return course_head(S, L, screen, crumbs, S["t_course_name"], period + f'<span class="ticon">{mi("more", 24)}</span>')
 
 def nf_tree(S, L, edit=False, dates=True):
@@ -8214,9 +8215,10 @@ def c_blank(S, L):
 </div>"""
     return tpage(S, "C-Blank", S["t_titles"]["nf1"], body)
 
-NFS_LOGIC = """state = { edit: false, saved: false, g: 0 };
+NFS_LOGIC = """state = { edit: false, saved: false, g: 0, c: false };
   renderVals() { const g = this.state.g; return {
     editing: this.state.edit, viewing: !this.state.edit, saved: this.state.saved,
+    cOpen: this.state.c, openC: () => this.setState({ c: true }), closeC: () => this.setState({ c: false }), saveC: () => this.setState({ c: false, saved: true }),
     openEdit: () => this.setState({ edit: true, saved: false }), cancelEdit: () => this.setState({ edit: false }), saveEdit: () => this.setState({ edit: false, saved: true }), hideSaved: () => this.setState({ saved: false }),
     g0: g === 0 ? "on" : "", g1: g === 1 ? "on" : "", g2: g === 2 ? "on" : "",
     setG0: () => this.setState({ g: 0 }), setG1: () => this.setState({ g: 1 }), setG2: () => this.setState({ g: 2 }),
@@ -8228,7 +8230,7 @@ def c_syllabus(S, L):
     seg = "".join(f'<button class="{{{{g{i}}}}}" onClick="{{{{setG{i}}}}}">{t}</button>' for i, t in enumerate(S["nf_groups"]))
     body = f'<style>{NF_CSS}</style>' + tnav(S, "cm") + f"""<div class="tmain">
 <div class="tscroll">
-  {nf_head(S, L, "C-Syllabus")}
+  {nf_head(S, L, "C-Syllabus", period_click=True)}
   {nf_tabs(S)}
   <div style="display:flex;flex-direction:column;gap:16px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
@@ -8251,6 +8253,11 @@ def c_syllabus(S, L):
   </div>
 </div>
 <sc-if value="{{{{saved}}}}" hint-placeholder-val="{{{{false}}}}"><div class="snack">{mi("checkCircle", 18, "#fff")}<span style="margin-left:8px">{S["nf_saved"]}</span><button class="ticon sm" style="color:#fff;margin-left:12px" onClick="{{{{hideSaved}}}}" aria-label="close">{mi("close", 16)}</button></div></sc-if>
+<sc-if value="{{{{cOpen}}}}" hint-placeholder-val="{{{{false}}}}"><div class="tscrim"><div class="dlg" style="max-width:560px">
+    <div class="dlg-head"><h2>{S["nf_course_period"]}</h2><button class="ticon" onClick="{{{{closeC}}}}" aria-label="{S["t_close"]}">{mi("close", 24)}</button></div>
+    <div class="dlg-body"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">{field(S["nf_cp_start"], f'<span class=num>{S["nf_cp_sv"]}</span>', required=True, icon="calendar")}{field(S["nf_cp_end"], f'<span class=num>{S["nf_cp_ev"]}</span>', required=True, icon="calendar")}</div></div>
+    <div class="dlg-foot"><button class="tbtn" onClick="{{{{closeC}}}}">{S["nf_cancel"]}</button><button class="tbtn contained" onClick="{{{{saveC}}}}">{S["nf_save"]}</button></div>
+  </div></div></sc-if>
 </div>"""
     return tpage(S, "C-Syllabus", S["t_titles"]["nf2"], body, logic=NFS_LOGIC)
 
@@ -8950,6 +8957,7 @@ for _k in ("t17", "t18", "t19"):
 _C = " ADDED 2 Dec (PM: update the boards to the proposed hierarchy, H1): the course's own Start–End is shown as Course period beside the course title on N1, N2, N3 and N5, with an edit icon, and beside the LO's dates on N4. It is the outer window: the course and its LOs are hidden from students outside it, and an LO's dates cannot open earlier or close later. The levels below it were already drawn: the LO's dates (N2, N3), class and student overrides (N4), a join code per class (N5)."
 for _k in ("t16", "t17", "t19"):
     TNOTES[_k] = TNOTES[_k] + _C
+TNOTES["t17"] = TNOTES["t17"] + " The edit icon beside Course period on this board opens the dialog that sets the course's Start and End date."
 for _k in ("t16", "t17", "t18", "t19"):
     notes[_k]["text"] = TNOTES[_k]   # pick up the notes appended after the boards were placed
 for _i, _k in enumerate(["t20", "t21"]):
