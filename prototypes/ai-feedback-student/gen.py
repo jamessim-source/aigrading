@@ -8515,7 +8515,7 @@ HD_EN = dict(
         ("Student", "Override per LO", "One student's own dates for one LO, for extensions.", "new"),
     ],
     hd_win_h="Which date a student gets",
-    hd_win=["1 · The course's Start–End comes first: only inside it does the student see the course and its LOs.", "2 · The student's own dates for the LO, if any", "3 · else their class's dates for the LO, if any", "4 · else the LO's dates"],
+    hd_win=["1 · The course's Start–End comes first: only inside it does the student see the course and its LOs.", "2 · The student's own dates for the LO, if any", "3 · else their class's dates for the LO, if any", "4 · else the LO's dates", "5 · If the LO also has LO availability or study plan dates, both apply and the stricter one wins."],
     hd_open_h="Open, from Carlo's review",
     hd_open=["API and CSV integration: confirm nothing existing changes.", "Only Content Manager can create content today; professors may need a new role.", "How the per-row stats differ from the Dashboard.", "Three CSVs today: course, book structure, course–book link."],
     hd_cmp_h="For comparison", hd_cmp=[("Moodle", [
@@ -8553,7 +8553,7 @@ HD_JA = dict(
         ("生徒", "LOごとの個別設定", "特定のLOについての生徒個人の日付（延長用）。", "new"),
     ],
     hd_win_h="生徒に適用される日付",
-    hd_win=["1 ・ まずコースの開始日〜終了日：この期間内だけ、生徒にコースとLOが表示されます。", "2 ・ そのLOについて生徒個人の日付があればそれ", "3 ・ なければ、所属クラスのそのLOの日付", "4 ・ なければ、LOの日付"],
+    hd_win=["1 ・ まずコースの開始日〜終了日：この期間内だけ、生徒にコースとLOが表示されます。", "2 ・ そのLOについて生徒個人の日付があればそれ", "3 ・ なければ、所属クラスのそのLOの日付", "4 ・ なければ、LOの日付", "5 ・ LOにLOの公開期間や学習計画の日付もある場合は、両方が適用され、より厳しい方が優先されます。"],
     hd_open_h="未決事項（Carloのレビューより）",
     hd_open=["APIとCSV連携：既存の動作が変わらないことを確認。", "現在コンテンツ作成はコンテンツ管理者のみ。教員には新しいロールが必要かもしれません。", "行ごとの統計とダッシュボードの違い。", "現在CSVは3種類：コース、ブック構成、コースとブックの紐付け。"],
     hd_cmp_h="比較", hd_cmp=[("Moodle", [
@@ -8969,6 +8969,7 @@ TNOTES["t22"] = TNOTES["t22"] + " CORRECTED 2 Dec (PM comment): Target Deadline 
 TNOTES["t22"] = TNOTES["t22"] + " DECIDED 2 Dec (PM comment): nothing is overridden for existing clients; the new hierarchy works on top of the existing ones. So remote schools and jukus keep their study plan and LO availability behaviour unchanged, and the exclusion of remote schools is no longer an open point; what remains is to confirm the API and CSV integrations are untouched."
 TNOTES["t22"] = TNOTES["t22"] + " REMOVED 2 Dec (PM comment): the Open, from Carlo's review panel is off the board. The four points it held are kept here: confirm the API and CSV integrations are untouched; only Content Manager can create content today, so professors may need a new role; how the per-row stats differ from the Dashboard; three CSVs exist today (course, book structure, course–book link)."
 TNOTES["t22"] = TNOTES["t22"] + " ADDED 2 Dec (PM comment): Moodle's and Canvas's date hierarchies below the two columns, for comparison. They are written from product knowledge of Moodle 4.x / 5.x and Canvas, not re-checked against their documentation on the day; confirm before quoting them to a client. The main differences from the proposal: in both products Due is the soft date (ours is the hard one, following the study plan's names); their course dates do not hide the course by default; both control visibility separately from the submission window; Canvas can assign an assignment to only some sections."
+TNOTES["t22"] = TNOTES["t22"] + " DECIDED 4 Dec (PM): where a Feedback LO also carries LO availability or study plan dates, both apply and the stricter one wins — the later start and the earlier close. Added as step 5 of Which date a student gets."
 notes["t22"] = {"x": 22 * (TW + TGAP), "y": TROW_Y["ja"], "w": TNW, "maxH": 460, "text": TNOTES["t22"]}
 PNOTES = {
     "P-Dialog": "AI PRACTICE — the Similar Questions Practice LO (jamessim-source/AIpractice: docs/prototype-plan.md, docs/c10-finalized-logic.md = PRD C10 as decided by the PM on 24 Sep; the clickable prototype on branch `prototype`). Redrawn here on this canvas's production components and fitted into the Kindai course: the practice LO sits in Topic 7-1 beside the AI Feedback LO, linked to the Session 7 lecture slides PDF, so Book Management, Course Management, the dashboards and the student app all show it as one more LO. THIS BOARD: DialogCreateLearningMaterial with the new frontend sub-type chosen (a plain LEARNING_OBJECTIVE with ai_practice=true, like Random Activity or Paper Submission — not a new proto type). Type name decided: Similar Questions Practice LO (JA 類題演習 LO is a placeholder; Random Activity already uses AI演習). General Info as for any LO; Settings = the required リンク元の LO picker, fed by the book's LOs whose 演習の元として利用可 switch is on — one here — with the empty-state copy (turn the switch on a PDF LO first); the note of the fields hidden for this type; the flag + tenant-setting gate. Creation and linking are one save. One eligible LO may be linked by several practice LOs. Confirm → P3. T2's type menu also lists this type (click it).",
