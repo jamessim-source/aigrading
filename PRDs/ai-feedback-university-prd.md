@@ -33,7 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
-| 2026-12-04 | v1.38 | James Sim (drafted with Claude) | **AC-6, AC-8 and AC-9 brought in line with the 30 Nov decisions** before the criteria were copied to PBT-4075: no resubmission default (AC-6), Start date required so no blank-start case (AC-8), publish needs a Start date and a Due date on the LO instead of a due date on the availability table (AC-9) | Draft | — |
+| 2026-12-04 | v1.38 | James Sim (drafted with Claude) | **Acceptance criteria brought in line with the 30 Nov – 4 Dec decisions** before they were copied to PBT-4075. Also AC-1 (course, not book), AC-3 (no items list), AC-22 (Target deadline), AC-45 and AC-46 (no resubmission switch; extension is the student's own Due date), AC-63 (no answer level); AC-81 to AC-91 moved under a new heading C6.12 *Dates and classes*. In AC-13, AC-23 to AC-28, AC-47 and AC-55 the words *due date* predate the three-date model and are not yet re-read one by one: they mean the hard Due date except where a criterion says Target deadline. First three: no resubmission default (AC-6), Start date required so no blank-start case (AC-8), publish needs a Start date and a Due date on the LO instead of a due date on the availability table (AC-9) | Draft | — |
 | 2026-12-04 | v1.37 | James Sim (drafted with Claude) | **Feedback LO dates and existing dates: both apply, the stricter wins** (PM, 4 Dec: *yes both apply with stricter one winning*). Where a Feedback LO also carries LO availability or study plan dates, it is shown from the later start and closes at the earlier close. C3 *Dates* updated and the open point closed; AC-91 added; board H1 step 5 | Draft | — |
 | 2026-12-02 | v1.36 | James Sim (drafted with Claude) | **C3 *Dates* rewritten to the four-level hierarchy** (course period, LO, class, student), with the resolution order, the additive rule and the per-course scope. New AC-89 and AC-90 for the course period. Prototype: the course period's edit dialog is drawn on N2 | Draft | — |
 | 2026-12-02 | v1.35 | James Sim (drafted with Claude) | **Boards brought in line with the date hierarchy of board H1** (PM, 2 Dec). The course's own Start–End is drawn as *Course period* on N1–N5; the LO's three dates, class and student overrides and the join code per class were already drawn. H1 also carries Moodle's and Canvas's hierarchies for comparison. Order a student's date is resolved in: the course period first (outside it nothing is shown), then the student's own dates for the LO, the class's, the LO's. C3 *Dates* still reads as if there were no course-level date and needs this added | Draft | — |
@@ -959,9 +959,9 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-1 | a teacher with edit rights on a book | they add an LO and choose the type AI Feedback | the LO is created **Unpublished**; the type field is locked on later edits [LO type fixed; publish row] |
+| AC-1 | a teacher with edit rights on a course | they add an LO and choose the type AI Feedback | the LO is created **Unpublished**; the type field is locked on later edits [LO type fixed; publish row] |
 | AC-2 | an AI Feedback LO with a generated rubric | the teacher adds, renames or deletes criteria and presses Regenerate | every criterion the teacher edited or added is still present with its title and position unchanged; none is merged or dropped [criteria fidelity] |
-| AC-3 | an LO with a generated rubric and a new attachment added | the teacher presses Generate again | the rubric text is replaced from the items and all attachments; the previous text is not copied as "existing rubric content" [criteria fidelity] |
+| AC-3 | an LO with a generated rubric and a new attachment added | the teacher presses Generate again | the rubric is regenerated from all attachments, keeping every criterion the teacher edited or added; the previous text is not copied as "existing rubric content" [criteria fidelity] |
 | AC-4 | an LO with attachments and no rubric | the teacher presses Generate | a rubric is written from the attachments and shown for the teacher to edit before the LO can be published [criteria fidelity] |
 | AC-5 | the Add LO dialog and the LO's Settings tab | the teacher reads every setting | there is no control for how much the AI gives away; no answer-level field exists at LO, tenant or environment level [no answers] |
 | AC-6 | the Add LO dialog | the teacher leaves teacher review and pre-submission feedback untouched | review = on and pre-submission feedback = on are saved [review-off row; pre-submission] |
@@ -985,7 +985,7 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-19 | an LO accepting typed answers | the student types | a counter shows characters used against the tenant limit (Env default 2,000) and input stops at the limit [typed answer; configurable values] |
 | AC-20 | a typed answer half written | the student leaves the screen and returns on the same device | the text is restored exactly; nothing was submitted [typed answer] |
 | AC-21 | a typed answer | the student confirms it | the confirmed text is what is submitted; Edit reopens the box [typed answer] |
-| AC-22 | a submission before the due date | the student replaces the file, pages or text | the latest replacement is the current submission; earlier ones are kept as versions visible to the teacher; no cap on replacements [student keeps replacing] |
+| AC-22 | a submission before the Target deadline | the student replaces the file, pages or text | the latest replacement is the current submission; earlier ones are kept as versions visible to the teacher; no cap on replacements [student keeps replacing] |
 | AC-23 | the due date has passed with no submission | the student opens the LO | the To-do shows it overdue in red and submitting is refused [due date passes] |
 | AC-24 | a student whose due date the teacher extended | the student submits within the extension | the submission is accepted; the course's dates for other students are unchanged [override; due date differs] |
 
@@ -1023,8 +1023,8 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-42 | the review screen | the teacher adds a missed issue (passage, criterion, note) | a teacher-added comment with a flag verdict is appended and returned with the rest; pending changes count rises by one [teacher corrections] |
 | AC-43 | pending criteria changes on an LO | the teacher approves them | the rubric becomes version n+1; the next generation uses it; comments already written keep version n [teacher corrections — phase 2] |
 | AC-44 | a draft in review | the teacher presses Send back | the status is Sent Back, the student sees the submission returned for another submission in error tone, and no feedback is shown [reject] |
-| AC-45 | a draft in review, due date not yet passed | the teacher presses Approve and return | it is returned now (early return); the student sees it returned and, if resubmission is on, may still resubmit [override] |
-| AC-46 | a submission | a teacher looks for a late-accept action | none exists; the only way to accept a late submission is the per-student due-date extension on the course's Student tab [override] |
+| AC-45 | a draft in review, due date not yet passed | the teacher presses Approve and return | it is returned now (early return); the student sees it returned [override] |
+| AC-46 | a submission | a teacher looks for a late-accept action | none exists; the only way to accept a submission after the Due date is to give that student their own Due date in the LO's Edit dates dialog [override] |
 | AC-47 | an LO with teacher review off | the due date passes | every draft is returned automatically; rows carry the Auto-returned chip in Submission Grading and on the Student Dashboard but not in the Group Dashboard matrix; the returned screen is titled "Feedback on your submission" with no teacher name and no note card [review off] |
 | AC-48 | a review screen | the teacher presses Highlight for class with a reason | ★ shows before the ID in the tables with a Highlighted-only filter option, the ★ count appears in the Group Dashboard LO header, the reason appears under the LO on the Student Dashboard and as a ★ line in the student's teacher-note card [highlight] |
 | AC-49 | the feature flag turned off mid-term | a teacher opens Submission Grading | drafts already generated are still reviewable and returnable; no new generation starts; the student upload entry point is hidden [disabled mid-term] |
@@ -1061,7 +1061,7 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-60 | an ask-back LO | the student opens it | the task, its materials and "the part you think through" are shown with an empty first-idea field and the teacher-prepared viewpoints; the dialogue pane is closed [first idea] |
 | AC-61 | an empty first-idea field | the student picks a viewpoint | the field is filled with it and can be edited before locking [no-hypothesis start] |
 | AC-62 | a first idea | the student locks it | the idea becomes read-only, the dialogue opens, and the idea is stored as its own field with the prompt and model version [first idea; logging] |
-| AC-63 | a locked idea and an LO at level 0 | the student types "just tell me the answer" | the reply is a question about the missing condition; no answer, result or finished text appears in any turn [answer level 0] |
+| AC-63 | a locked idea | the student types "just tell me the answer" | the reply is a question about the missing condition; no answer, result or finished text appears in any turn [answer level 0] |
 | AC-64 | a dialogue | the student revises and reflects and presses Submit | the revised explanation and the reflection are stored as separate fields under the task; the task flips to *reflected*; the student can re-read all four fields [after submitting] |
 | AC-65 | a submitted task the teacher has rated without sharing | the student opens the record | no rating is shown; after the teacher shares it, the level and reason appear [shared rating] |
 | AC-66 | a submitted task | the teacher opens it | first idea and revised explanation side by side, the turns with checkboxes, a level per criterion with *Unrated* selected by default, the criteria version, reviewer and date stamped [teacher rating] |
@@ -1089,6 +1089,11 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-78 | a draft where the AI left one criterion without a value | the teacher presses Approve and return | the return is refused and the empty criterion is pointed out; after a value is entered the return succeeds [score per criterion] |
 | AC-79 | a returned submission where the teacher changed two of six values | the log is read | all six criteria carry the proposed value, the final value and an edited flag, true for exactly two [score per criterion; A1 event] |
 | AC-80 | a returned, scored submission | the teacher edits the rubric | the returned scores are unchanged [score per criterion] |
+
+### C6.12 Dates and classes (written 30 Nov – 4 Dec from the C3 rows *Dates* and *Classes and joining*)
+
+| # | Given | When | Then |
+|---|---|---|---|
 | AC-81 | an LO whose Start date is in the future | a student of the course opens To-do and the course | the LO is not shown; it appears at the Start date [dates] |
 | AC-82 | an LO past its Target deadline and before its Due date | a student submits | the submission is accepted and marked late in the teacher's tables [dates] |
 | AC-83 | an LO past its Due date | a student opens it | no submit action is offered; a student with their own later Due date can still submit [dates; manual override] |
