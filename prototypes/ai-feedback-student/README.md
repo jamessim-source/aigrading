@@ -528,3 +528,9 @@ New board `H-Dates` after N6: production today (course Start/End; LO availabilit
 ## 2 Dec — Course period on N1–N5
 
 The course Start–End (the top of the date hierarchy on H1) is shown beside the course title on N1, N2, N3 and N5, and beside the LO dates on N4. PRD v1.35.
+
+## 7 Dec — the typed box is a question to the AI, not a submission
+
+- Boards 2 and M2: the typed-answer mode is now *Ask the AI a question*. Sending a question shows the AI's reply (hints and references, no answers) and a link into Ask AI.
+- A question never enables Submit; work is submitted by file or photos only.
+- PM decisions (7 Dec): it is the same Ask AI chat the student has after feedback is returned, and a question does not count against the draft-check cap. PRD v1.41 (C11.24 Q1, Q2 closed; AC-92, AC-93).

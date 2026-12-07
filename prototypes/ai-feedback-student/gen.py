@@ -440,15 +440,15 @@ JA = dict(
     a_crit_h="コメントの観点",
     criteria=["Excelスキル","図表の見やすさ","統計処理","解釈","論理構成","生成AIリテラシー"],
     a_flow_h="提出してから返却まで",
-    steps=[("提出する","ファイル・写真をアップロード、または直接入力"),("先生がフィードバック","期限のあとに返却"),("返却","お知らせが届きます")],
+    steps=[("提出する","ファイル・写真をアップロード"),("先生がフィードバック","期限のあとに返却"),("返却","お知らせが届きます")],
     a_upload_h="答案を提出する", a_upload_meta="PDF ・ Word ・ Excel ・ PowerPoint ・ 写真（JPG / PNG / HEIC） ・ 20MB まで",
     a_drop="ファイルや写真をここにドロップ", a_drop_s="Excel も PowerPoint もそのまま提出できます。手書きの答案は撮影した写真をまとめてアップロードできます",
     a_photo="答案の写真を選ぶ", a_photo_s="複数枚まとめて選べます。ページ順に並びます",
     a_photos_name="答案の写真 3枚", a_photos_meta="JPG ・ 合計 4.1 MB ・ ページ順 ・ いま選択", a_photos_add="写真を追加",
-    a_mode_file="ファイル・写真をアップロード", a_mode_text="直接入力する",
-    a_ta_ph="ここに入力してください。週次リフレクションなど短い課題はファイルなしで提出できます。",
-    a_ta_target="目安 300字", a_ta_unit="文字", a_ta_note="入力内容はそのまま先生に届きます。入力途中の内容はこの端末に保存され、提出後も期限までは書き直せます。",
-    a_ta_confirm="回答を確定する", a_ta_confirm_note="確定した内容がそのまま提出されます", a_ta_confirmed="回答を確定しました", a_ta_edit="編集する",
+    a_mode_file="ファイル・写真をアップロード", a_mode_text="AIに質問する", a_q_reply="いい質問ですね。課題が何を比べるよう求めているか、もう一度見てみましょう。選んだ2つの変数は何ですか。まず散布図にすると何が見えそうですか。第7回スライドの12〜15ページに読み取り方があります。", a_q_who="AI", a_q_more="「AIに質問」で続ける",
+    a_ta_ph="提出する前に、この課題について質問できます。例：どこから始めればよいですか。",
+    a_ta_target="目安 300字", a_ta_unit="文字", a_ta_note="AIはヒントと参照先を示します。答えは出しません。質問は提出にはなりません。",
+    a_ta_confirm="質問を送る", a_ta_confirm_note="", a_ta_confirmed="あなたの質問", a_ta_edit="別の質問をする",
     a_pick="ファイルを選ぶ", a_note="提出すると先生に届きます。フィードバックは期限のあとに返却されます。",
     a_submit="この答案を提出する", a_file="第7回_演習_山田花子.pdf", a_file_meta="3ページ ・ 1.2 MB ・ いま選択", a_remove="ファイルを外す",
     pf_h="提出前のAIフィードバック", pf_note="提出する前に、下書きへのAIフィードバックを何度でも受けられます（締切まで）。先生の確認はなく、提出回数には数えません。", pf_btn="下書きにフィードバックをもらう", pf_count="下書きチェック 2回", pf_hist_h="これまでに受けたフィードバック", pf_hist=[("下書き 2", "11/10 21:14", "改善点 3件 ・ 有意性の検定が未記載"), ("下書き 1", "11/9 18:02", "改善点 5件 ・ 散布図の軸ラベルなし")], pf_open="開く", pf_hist_ret=[("返却されたフィードバック", "11/13 18:42", "コメント 3件 ・ 先生からのひとこと", "04-Feedback")], pf_hist_note="下書きへのフィードバックは先生には届きません。提出後に返却されるフィードバックもここに並びます。",
@@ -581,15 +581,15 @@ EN = dict(
     a_crit_h="What the comments cover",
     criteria=["Excel skills","Clarity of charts","Statistical processing","Interpretation","Logical structure","Generative-AI literacy"],
     a_flow_h="From submission to return",
-    steps=[("Submit","Upload a file or photos, or type your answer"),("Teacher feedback","Returned after the due date"),("Returned","You get a notification")],
+    steps=[("Submit","Upload a file or photos"),("Teacher feedback","Returned after the due date"),("Returned","You get a notification")],
     a_upload_h="Submit your work", a_upload_meta="PDF · Word · Excel · PowerPoint · Photos (JPG / PNG / HEIC) · up to 20 MB",
     a_drop="Drop a file or photos here", a_drop_s="Excel and PowerPoint can be submitted as they are. Handwritten work can be photographed and uploaded as a set of photos",
     a_photo="Choose photos of your work", a_photo_s="Pick several at once; they are kept in page order",
     a_photos_name="3 photos of your work", a_photos_meta="JPG · 4.1 MB total · in page order · just selected", a_photos_add="Add photos",
-    a_mode_file="Upload a file or photos", a_mode_text="Type your answer",
-    a_ta_ph="Write here. Short pieces such as weekly reflections can be submitted without a file.",
-    a_ta_target="Target about 300 characters", a_ta_unit="characters", a_ta_note="Your text goes to your teacher as written. An unfinished answer is saved on this device. You can edit it until the due date.",
-    a_ta_confirm="Confirm answer", a_ta_confirm_note="The confirmed text is what is submitted", a_ta_confirmed="Answer confirmed", a_ta_edit="Edit answer",
+    a_mode_file="Upload a file or photos", a_mode_text="Ask the AI a question", a_q_reply="Good question. Look again at what the task asks you to compare: which two variables did you choose, and what would a scatter plot of them show first? Session 7 slides 12 to 15 cover how to read it.", a_q_who="AI", a_q_more="Continue in Ask AI",
+    a_ta_ph="Ask about this assignment before you submit, for example: where should I start?",
+    a_ta_target="Target about 300 characters", a_ta_unit="characters", a_ta_note="The AI gives hints and points you to the material. It does not give the answer. A question is not a submission.",
+    a_ta_confirm="Send question", a_ta_confirm_note="", a_ta_confirmed="Your question", a_ta_edit="Ask another",
     a_pick="Choose a file", a_note="Your submission goes to your teacher. Feedback is returned after the due date.",
     a_submit="Submit this work", a_file="Session7_Exercise_HanakoYamada.pdf", a_file_meta="3 pages · 1.2 MB · just selected", a_remove="Remove file",
     pf_h="AI feedback before you submit", pf_note="Get AI feedback on your draft as many times as you like until the due date. Your teacher does not review it and it does not count as a submission.", pf_btn="Get feedback on this draft", pf_count="Draft checks: 2", pf_hist_h="Feedback you have received so far", pf_hist=[("Draft 2", "Nov 10, 21:14", "3 points to work on · significance test not stated"), ("Draft 1", "Nov 9, 18:02", "5 points to work on · scatter plot has no axis labels")], pf_open="Open", pf_hist_ret=[("Returned feedback", "Nov 13, 18:42", "3 comments · a note from your teacher", "04-Feedback")], pf_hist_note="Feedback on drafts does not go to your teacher. Feedback returned after you submit will be listed here too.",
@@ -699,7 +699,7 @@ MJA = dict(
     m_nav=["コース", "メッセージ", "カレンダー"],
     m_opt_cam="撮影して提出", m_opt_cam_s="手書きの答案を1ページずつ撮影します",
     m_opt_file="ファイル・写真を選ぶ", m_opt_file_s="PDF ・ Word ・ Excel ・ PowerPoint ・ 写真（複数枚まとめて）",
-    m_opt_text="直接入力する", m_opt_text_s="週次リフレクションなど短い課題に",
+    m_opt_text="AIに質問する", m_opt_text_s="提出の前に。ヒントのみ、答えは出ません",
     m_cam_title="答案を撮影", m_cam_hint="答案全体が枠に入るように", m_cam_page="1ページ目", m_cam_gallery="写真から選ぶ", m_cam_shutter="撮る", m_cam_flash="フラッシュ",
     m_close="閉じる", m_back="もどる",
     m_crop_title="範囲を切り取る", m_crop_cap="答案の端に合わせて切り取ろう", m_crop_auto="自動で合わせる", m_crop_rotate="回転", m_crop_retake="撮り直す",
@@ -722,7 +722,7 @@ MEN = dict(
     m_nav=["Courses", "Message", "Calendar"],
     m_opt_cam="Snap and submit", m_opt_cam_s="Photograph handwritten pages one at a time",
     m_opt_file="Choose a file or photos", m_opt_file_s="PDF · Word · Excel · PowerPoint · Photos (several at once)",
-    m_opt_text="Type your answer", m_opt_text_s="For short pieces such as weekly reflections",
+    m_opt_text="Ask the AI a question", m_opt_text_s="Before you submit. Hints only, no answers",
     m_cam_title="Snap your work", m_cam_hint="Fit the whole page inside the frame", m_cam_page="Page 1", m_cam_gallery="From photos", m_cam_shutter="Take photo", m_cam_flash="Flash",
     m_close="Close", m_back="Back",
     m_crop_title="Crop the page", m_crop_cap="Crop to the edges of the page", m_crop_auto="Auto-fit", m_crop_rotate="Rotate", m_crop_retake="Retake",
@@ -1025,6 +1025,8 @@ def assignment(S, L):
         <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px">
           <p class="b2" style="font-weight:700;display:flex;align-items:center;gap:6px">{ic("check",14,"#1f7a4d",3)}{S["a_ta_confirmed"]} {S["sep"]} {{{{tcount}}}} {S["a_ta_unit"]}</p>
           <p class="b2 muted" style="white-space:pre-wrap;max-height:88px;overflow:hidden">{{{{ttext}}}}</p>
+          <p class="b2" style="background:#f7f8fc;border-radius:10px;padding:10px 12px;margin-top:2px"><b>{S["a_q_who"]}</b>　{S["a_q_reply"]}</p>
+          <a class="cap" style="font-weight:700" href="{fn("F-Chat", L)}">{S["a_q_more"]} →</a>
         </div>
         <button class="btn neutral" style="height:36px;font-size:13px" onClick="{{{{edit}}}}">{S["a_ta_edit"]}</button>
       </div>
@@ -1040,7 +1042,7 @@ def assignment(S, L):
     logic = """state = { picked: "", mode: "file", tlen: 0, ttext: "", confirmed: false, d0: false, d1: false, d2: false, d3: false, second: (typeof location !== "undefined" && location.hash === "#second") };
   renderVals() {
     const isText = this.state.mode === "text";
-    const ready = isText ? this.state.confirmed : this.state.picked !== "";
+    const ready = !isText && this.state.picked !== "";
     return {
       second: this.state.second, submitLbl: this.state.second ? %s : %s, submitNote: this.state.second ? %s : %s,
       picked: ready,
@@ -1497,7 +1499,7 @@ def m_assignment(S, L):
         <sc-if value="{{{{hasText}}}}" hint-placeholder-val="{{{{false}}}}"><button class="mbtn neutral" onClick="{{{{confirm}}}}">{ic("check",18)}{S["a_ta_confirm"]}</button></sc-if>
       </sc-if>
       <sc-if value="{{{{isConfirmed}}}}" hint-placeholder-val="{{{{false}}}}">
-        <div class="filerow" style="align-items:flex-start"><span class="ficon" style="background:#eef1ff;color:#395ad2">{ic("filetext",22)}</span><div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px"><p class="b2" style="font-weight:700;display:flex;align-items:center;gap:6px">{ic("check",14,"#1f7a4d",3)}{S["a_ta_confirmed"]} {S["sep"]} {{{{tcount}}}} {S["a_ta_unit"]}</p><p class="b2 muted" style="white-space:pre-wrap;max-height:110px;overflow:hidden">{{{{ttext}}}}</p></div></div>
+        <div class="filerow" style="align-items:flex-start"><span class="ficon" style="background:#eef1ff;color:#395ad2">{ic("filetext",22)}</span><div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px"><p class="b2" style="font-weight:700;display:flex;align-items:center;gap:6px">{ic("check",14,"#1f7a4d",3)}{S["a_ta_confirmed"]} {S["sep"]} {{{{tcount}}}} {S["a_ta_unit"]}</p><p class="b2 muted" style="white-space:pre-wrap;max-height:110px;overflow:hidden">{{{{ttext}}}}</p><p class="b2" style="background:#f7f8fc;border-radius:10px;padding:10px 12px"><b>{S["a_q_who"]}</b>　{S["a_q_reply"]}</p><a class="cap" style="font-weight:700" href="{fn("MF-Chat", L) if "MF-Chat" in MSCREENS else "#"}">{S["a_q_more"]} →</a></div></div>
         <button class="mbtn neutral" onClick="{{{{edit}}}}">{S["a_ta_edit"]}</button>
       </sc-if>
     </div></sc-if>
@@ -1516,7 +1518,7 @@ def m_assignment(S, L):
     logic = """state = { mode: "", picked: "", tlen: 0, ttext: "", confirmed: false };
   renderVals() {
     const m = this.state.mode, isText = m === "text", isFile = m === "file";
-    const ready = isText ? this.state.confirmed : (isFile && this.state.picked !== "");
+    const ready = isFile && this.state.picked !== "";
     return {
       anyMode: m !== "", mFile: isFile, mText: isText, mfOn: isFile ? "pri" : "", mtOn: isText ? "pri" : "",
       toFile: () => this.setState({ mode: isFile ? "" : "file" }), toText: () => this.setState({ mode: isText ? "" : "text" }),
@@ -8774,7 +8776,7 @@ for lang, S in (("ja", JA), ("en", EN)):
 # mobile rows
 MW, MH, MGAP = 375, 812, 80
 MROW_Y = {"ja": 2900, "en": 4100}
-mtitles = ["M1 · LO list under the topic", "M2 · Assignment — the three ways to submit, file / photos and typed answer expanding in place", "M4 · Snap and crop, page by page",
+mtitles = ["M1 · LO list under the topic", "M2 · Assignment — submit by snap or file / photos, or ask the AI a question first, expanding in place", "M4 · Snap and crop, page by page",
            "M5 · Pages — check & submit", "M5b · Read-check — unconfirmed spans, tap to correct (3 Nov)", 
            "M8 · Submitted — teacher reviewing", "M9 · Returned — tap an underline (the comment sheet opens on tap)", "M11 · Ask AI from a comment — ask-back only (3 Nov)", "M12 · Feedback on a draft before submission (3 Nov)"]
 for lang, S in (("ja", JA), ("en", EN)):

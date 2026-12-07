@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-04T05:00:31Z"
+    "at": "2026-12-07T15:24:45Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -151,7 +151,7 @@
       "y": 2900,
       "w": 375,
       "h": 812,
-      "title": "M2 · Assignment — the three ways to submit, file / photos and typed answer expanding in place (JA)",
+      "title": "M2 · Assignment — submit by snap or file / photos, or ask the AI a question first, expanding in place (JA)",
       "is_interactive": true
     },
     "M-Crop.dc.html": {
@@ -223,7 +223,7 @@
       "y": 4100,
       "w": 375,
       "h": 812,
-      "title": "M2 · Assignment — the three ways to submit, file / photos and typed answer expanding in place (EN)",
+      "title": "M2 · Assignment — submit by snap or file / photos, or ask the AI a question first, expanding in place (EN)",
       "is_interactive": true
     },
     "M-Crop-en.dc.html": {
