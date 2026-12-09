@@ -534,3 +534,10 @@ The course Start–End (the top of the date hierarchy on H1) is shown beside the
 - Boards 2 and M2: the typed-answer mode is now *Ask the AI a question*. Sending a question shows the AI's reply (hints and references, no answers) and a link into Ask AI.
 - A question never enables Submit; work is submitted by file or photos only.
 - PM decisions (7 Dec): it is the same Ask AI chat the student has after feedback is returned, and a question does not count against the draft-check cap. PRD v1.41 (C11.24 Q1, Q2 closed; AC-92, AC-93).
+
+## 9 Dec — H1: LO availability in the hierarchy of dates
+
+- The proposed column now has LO availability as its own level between the course and the LO's open-and-submit dates. It is unchanged and decides only whether the student sees the LO.
+- Start date and Due date decide only whether a visible LO can be opened and submitted. This replaces the earlier reading that Start date also shows the LO.
+- "What a student gets" resolves visibility first (course period, then LO availability), then the open-and-submit window (student, class, LO).
+- Raised by Diem Quynh in the 8 Dec feedback meeting. The PRD's dates section is not yet reworded to match.
