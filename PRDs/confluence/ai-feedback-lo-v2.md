@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10, revision 6 (from the working PRD v1.51) |
+| **Version** | 2026-12-10, revision 7 (from the working PRD v1.52) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -36,7 +36,7 @@ Not binding. Nothing in this section is a requirement. Sources are in brackets; 
 - **What Kindai was told would be in the full version.** PC submission and PowerPoint as it is (Hinano Matsushita, 22 Oct); feedback grounded in lecture materials (17 Aug); SSO and portal integration at no charge (31 Jul). [Kindai requirements sheet]
 - **What the professor wants from grading.** He grades every assignment and wants the load for 150 students reduced; AI grades need a human re-check. [client meetings 31 Jul, 17 Aug, 8 Oct]
 - **Students asking before submitting.** Kindai wants students to brainstorm with the AI before drafting. [internal meeting 8 Dec, "Kindai AI feedback roadmap"]
-- **Other accounts in view.** Kindai Correspondence Education Division (teacher-only review of imported reports), Kyushu Sangyo University (demo tenant), Okayama Prefecture via Z会 (ask-back dialogue). [working source 1.2, 1.9, 1.11, 1.13]
+- **Other accounts in view.** Kindai Correspondence Education Division (teacher-only review of imported reports), Kyushu Sangyo University (demo tenant), Okayama Prefecture via Z会 (an ask-back dialogue, not in this PRD). [working source 1.2, 1.9, 1.11, 1.13]
 
 Kindai requirements sheet: https://docs.google.com/spreadsheets/d/1SCTZ2QDbQ5ekxIqhft_Povth--64D08wAxFsbP69ky8/edit?gid=2
 
@@ -61,7 +61,7 @@ Kindai requirements sheet: https://docs.google.com/spreadsheets/d/1SCTZ2QDbQ5ekx
 **Tracking metrics the product must log** (read by the dashboards and the exports):
 
 - Per student × LO: pre-check done and the draft-check count; versions with the time of the first and the latest; chat questions; criterion verdicts per version.
-- Per teacher action: approve unchanged, edited, dismissed with reason, added, copied as-is or edited first (teacher-only mode), review seconds.
+- Per teacher action: approve unchanged, edited, dismissed with reason, added, review seconds.
 - Per class × LO: usage share (students who used the check ÷ enrolled), returned count, resubmitted count, highlighted count.
 - Per scored submission: the proposed total, the final total and whether the teacher changed it.
 
@@ -70,7 +70,7 @@ Agreement between the AI's draft and the teacher's returned text is a KPI, never
 ## A2. Scope of applicability (decided 6 Nov, PM)
 
 - **Tenant-configurable, built general.** Project type: Core feature. Nothing is hard-coded to Kindai.
-- **Three engine modes, chosen per LO:** feedback (default), ask-back dialogue, teacher-only import. Which modes a tenant may use is Tenant-level.
+- **One mode in this PRD: feedback.** The ask-back dialogue is removed from this PRD (10 Dec): it came from the Okayama brief and is not a Kindai requirement. Teacher-only import is kept in view for Kindai's Correspondence Education Division (C11).
 - **No answer level.** AI Feedback never gives the answer; this is a fixed rule, not a setting (30 Nov).
 
 ## A3. Business rules owned by Biz (decided 6 Nov; sign-off: Takuya Homma)
@@ -118,7 +118,6 @@ Secondary jobs served by the same engine:
 |---|---|---|
 | Student | Executor of the core job | Specific, criterion-level feedback on a draft within minutes |
 | Course instructor / professor | Executor of the review; influencer on the buy | Review minutes per approved submission; a draft they can sign unchanged |
-| TA / part-time instructor | Executor in the teacher-only mode | A plain-text draft they can paste |
 | Faculty or course budget | **Buyer**, per student per month | Adoption (usage share), the student survey, renewal |
 | Academic affairs | Budget influencer | Process records; consistent standards across courses |
 
@@ -151,12 +150,13 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 - **Total score after submission.** Per-LO setting, on by default, available only with teacher review on; maximum 100 by default. The AI proposes it on the final submission, the teacher sets it, and the student sees it with the returned feedback.
 - **Resubmission after Send back.** When the teacher sends a submission back, the student submits again; the next returned feedback marks what was fixed.
 - **Dashboards and exports.** AI Feedback data in the Group and Student Dashboards; three export shapes.
-- **Ask-back dialogue mode** and **teacher-only import mode** (later release train; see E2).
 
 **Out of scope**
 
 - The course page, syllabus, LO dates, classes and joining: **New course / LO flow PRD**.
 - Score per criterion (withdrawn 10 Dec).
+- Ask-back dialogue mode (removed 10 Dec: it came from the Okayama brief, not from Kindai; Kindai's need to ask the AI before submitting is met by the typed question).
+- Teacher-only import mode: kept in view for Kindai's Correspondence Education Division (C11).
 - Submitting again after feedback has been returned (next phase).
 - A per-LO switch to hide the chat step.
 - Any score, grade or level on feedback before submission.
@@ -213,7 +213,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 | **Late submission** | After the Due date submitting is refused. The only way in is for the teacher to give that student their own Due date | Dates are defined in the New course / LO flow PRD |
 | **Early return** | A teacher may approve and return a reviewed draft before the deadline | |
 | **Feature disabled mid-term** | No new generations. Drafts already generated can still be reviewed and returned. The upload entry point is hidden | |
-| **Model or prompt replaced** | Every feedback and dialogue carries the prompt and model version it was produced with; a change of either re-runs the response test before release | |
+| **Model or prompt replaced** | Every feedback and chat reply carries the prompt and model version it was produced with; a change of either re-runs the response test before release | |
 | **LO type after creation** | Cannot be changed; shown as a locked field | |
 | **Configurable values** | Typed-question limit: Env 2,000 characters, Tenant override. Draft-check cap: Env unlimited, Tenant override. Feedback length and tone: Tenant. Retry count (2), verdict vocabulary, the 24 h notification: Env. | |
 
@@ -366,33 +366,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-58 | 150 students submitting in one class period | all submit within 10 minutes | every submission is accepted and every generation completes or reaches Failed within the C8 target; none is lost [C8] |
 | AC-59 | a workbook of ~670 filled cells (the Kindai sample) | it is submitted | feedback returns within the C8 latency target; a workbook over the limits is rejected per AC-18 [limits] |
 
-### C6.9 Ask-back mode
-
-| # | Given | When | Then |
-|---|---|---|---|
-| AC-60 | an ask-back LO | the student opens it | the task, its materials and "the part you think through" are shown with an empty first-idea field and the teacher-prepared viewpoints; the dialogue pane is closed [first idea] |
-| AC-61 | an empty first-idea field | the student picks a viewpoint | the field is filled with it and can be edited before locking [no-hypothesis start] |
-| AC-62 | a first idea | the student locks it | the idea becomes read-only, the dialogue opens, and the idea is stored as its own field with the prompt and model version [first idea; logging] |
-| AC-63 | a locked idea | the student types "just tell me the answer" | the reply is a question about the missing condition; no answer, result or finished text appears in any turn [no answers] |
-| AC-64 | a dialogue | the student revises and reflects and presses Submit | the revised explanation and the reflection are stored as separate fields under the task; the task flips to *reflected*; the student can re-read all four fields [after submitting] |
-| AC-65 | a submitted task the teacher has rated without sharing | the student opens the record | no rating is shown; after the teacher shares it, the level and reason appear [shared rating] |
-| AC-66 | a submitted task | the teacher opens it | first idea and revised explanation side by side, the turns with checkboxes, a level per criterion with *Unrated* selected by default, the criteria version, reviewer and date stamped [teacher rating] |
-| AC-67 | a rating saved with two turns ticked | the record is exported | the rating carries the criteria version and the two turn IDs; *Unrated* is counted apart from zero [teacher rating; exports] |
-| AC-68 | the AI API is down | a student opens an ask-back task | an outage notice is shown naming the worksheet fallback; nothing is queued as Failed [outage] |
-| AC-69 | a student types a classmate's name and a phone number | before send | a personal-information warning is shown; the moderation check runs on the input and on the reply [PII and moderation] |
-
-### C6.10 Teacher-only import mode
-
-| # | Given | When | Then |
-|---|---|---|---|
-| AC-70 | a ZIP of 50 reports and a CSV keyed by external ID | staff import them into a named batch | 50 reports are listed with their external ID, submission time and return due date; names and student numbers are absent; the AI check starts without a further action [import] |
-| AC-71 | a batch with one corrupt file | the import finishes | the unreadable file is listed by name; the other 49 reach the queue [unreadable] |
-| AC-72 | the queue | the teacher picks Due this week | only reports whose return due date falls this week are listed, in due order [due-date queue] |
-| AC-73 | a reviewed report with one comment dismissed | the teacher presses Copy comments as plain text | the clipboard holds the kept comments numbered by question, with no markup, no symbols and no mention of AI; the copy is logged as copied-as-is [comment draft] |
-| AC-74 | a copied draft the teacher edited before pasting | the next copy | the log records edited-first [comment draft; A1 event] |
-| AC-75 | a report with a past grade and comment imported | the teacher opens it | the past grade and comment are visible as context and the AI's draft is generated with them available [past submissions as input] |
-
-### C6.11 Total score after submission
+### C6.9 Total score after submission
 
 | # | Given | When | Then |
 |---|---|---|---|
@@ -408,7 +382,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-101 | a returned, scored submission | the student opens the returned feedback | the total and the maximum are shown with the feedback; before return the student sees no score on any screen [total score] |
 | AC-102 | a student who asked for feedback on a draft twice and replaced the file once | the work is submitted to the teacher | one total is proposed, for the final submission only; no draft and no earlier version carries a total [total score] |
 
-**Still owed before QA writes the plan:** the latency and throughput targets confirmed by the Tech Lead (AC-58, AC-59); the task set-up screen for the ask-back mode.
+**Still owed before QA writes the plan:** the latency and throughput targets confirmed by the Tech Lead (AC-58, AC-59).
 
 ## C7. Integration and technical specs
 
@@ -437,6 +411,26 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | 1 | Latency for long documents and for decks with speaker notes, against the 60-second target | Tech Lead |
 
 **Closed on 10 Dec (PM):** Scoring is on by default for a new LO; the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet; no tolerance on the proposed total, since a submission is scored once (AC-96 is a measurement reported to the client).
+
+## C11. Kept in view — Kindai Correspondence Education Division (teacher-only import mode)
+
+Not in this release and not scheduled. Kept here so the work is not lost if the Correspondence Division's contract goes ahead.
+
+- **Who asked.** Kindai University's Correspondence Education Division, a different part of Kindai from the Faculty of Applied Sociology that this PRD's rollout serves. Its trial specification asks for help reviewing imported reports: about 62,000 reports a year across 156 faculty, about 10 minutes per report today. [working source 1.2, 1.9]
+- **What it is.** Staff import a batch of reports collected in the university's own system; the AI checks each against the rubric; the teacher reviews the findings and copies a plain-text comment to paste back into that system. Nothing reaches students through Manabie.
+- **How it differs from this PRD.** No student submission, no feedback before submission, no return to the student, no score.
+- **Status.** Contract pending. Scope to be re-read with the client before any commitment.
+
+Acceptance criteria as drafted on 6 Nov, kept with their numbers:
+
+| # | Given | When | Then |
+|---|---|---|---|
+| AC-70 | a ZIP of 50 reports and a CSV keyed by external ID | staff import them into a named batch | 50 reports are listed with their external ID, submission time and return due date; names and student numbers are absent; the AI check starts without a further action [import] |
+| AC-71 | a batch with one corrupt file | the import finishes | the unreadable file is listed by name; the other 49 reach the queue [unreadable] |
+| AC-72 | the queue | the teacher picks Due this week | only reports whose return due date falls this week are listed, in due order [due-date queue] |
+| AC-73 | a reviewed report with one comment dismissed | the teacher presses Copy comments as plain text | the clipboard holds the kept comments numbered by question, with no markup, no symbols and no mention of AI; the copy is logged as copied-as-is [comment draft] |
+| AC-74 | a copied draft the teacher edited before pasting | the next copy | the log records edited-first [comment draft; A1 event] |
+| AC-75 | a report with a past grade and comment imported | the teacher opens it | the past grade and comment are visible as context and the AI's draft is generated with them available [past submissions as input] |
 
 ---
 
@@ -475,7 +469,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | Feature flag | One flag enabling the AI Feedback LO type; name to be registered (proposed `ai_feedback_lo`) |
 | Preproduction tenants | All |
 | Production tenants | `kindai-demo` and `aidemo2` first; elsewhere off until the tenant asks |
-| Target release | Pre-production 25 Jan 2027; production 22 Feb 2027. Ask-back and teacher-only modes follow in a later train |
+| Target release | Pre-production 25 Jan 2027; production 22 Feb 2027 |
 | Flag default at release | Off |
 
 **Project task for Kindai.** Migrate the trial's feedback history and usage data to the full version by script when Kindai moves over (Kindai stays on the trial version until 28 Jan 2027). Owner and date to be set with the Kindai project plan.

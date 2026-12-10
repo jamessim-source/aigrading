@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.52 | James Sim (drafted with Claude) | **Ask-back mode removed from scope; teacher-only import mode kept in view for Kindai's Correspondence Education Division** (PM, 10 Dec). Ask-back is not a Kindai requirement (it came from the Okayama brief). A2, C6.9 and C6.10 marked; the Confluence PRD drops ask-back and moves teacher-only import to its own kept-in-view section (C11); both are removed from PBT-4075, and the dates and classes criteria moved to PBT-4465 | Draft | — |
 | 2026-12-10 | v1.51 | James Sim (drafted with Claude) | **Student-facing Figma linked** (PM, 10 Dec): the page *Course new structure* of the AI Feedback LO file (node 120-3581) holds the student flow, the teacher's manual review and the dashboards. Corrects the earlier statement that Figma covered Back Office course set-up only. Read by layer names only; not yet reviewed against the PRD | Draft | — |
 | 2026-12-10 | v1.50 | James Sim (drafted with Claude) | **Layout is Figma's** (PM, 10 Dec): the left-menu layout is dropped as an open point of this PRD; Figma is the design reference and should reflect the designs and use cases here. One open point remains on the Confluence PRD: latency for long documents and decks with speaker notes | Draft | — |
 | 2026-12-10 | v1.49 | James Sim (drafted with Claude) | **Scoring is on by default for a new LO** (PM, 10 Dec). AC-6 extended; C11.20 updated | Draft | — |
@@ -627,6 +628,7 @@ Internal meetings and messages; they record what Manabie staff said, not what a 
 ## A2. Scope of applicability — *decided 6 Nov (PM)*
 
 - This feature is **Tenant-configurable, built general** (decided 6 Nov; the 17 Sep direction, *a standardized, versatile workflow that can serve different use cases without rebuilding*). Project type: **Core feature**. Every value listed below is Env-level with a Tenant-level override (the Configurable values row in C3); nothing is hard-coded to Kindai.
+- **Revised 10 Dec (PM): one mode in this release, feedback.** Ask-back is removed from scope; teacher-only import is kept in view for Kindai's Correspondence Education Division (C6.9, C6.10). The 3 Nov text follows for the record.
 - **Decided 3 Nov — AI Feedback owns the engine's modes.** The engine runs in three modes, all this PRD's: **feedback** (the LO surface: submit → per-criterion feedback → review → return), **ask-back dialogue** (a typed first idea, then questions, then a revised explanation — [S33], [S34]) and **teacher-only import** (staff bulk-upload submissions, teacher reviews findings, nothing reaches students — [S31]). AI Grading keeps scoring and the paper pipeline. Consequences: E1's partner list gains the Kindai Correspondence track for the teacher-only mode; C11.16's opening question is closed; the mode is a **per-LO setting** and which modes a tenant may use is **Tenant-level**.
 - **Decided 30 Nov — no answer level (PM; supersedes the 3 Nov dial).** AI Feedback never gives the answer, in the feedback comments or in the Ask AI chat. It is a fixed rule of the feature: not a per-LO value, not a tenant setting, no cap to configure. The 0–3 dial of 3 Nov came from the internal memo [S34], not from a client, and no client has asked for AI Feedback to give answers.
 - **Candidate (strongly evidenced, still the PM's call): Tenant-configurable, built general.** The direction stated on 17 Sep is a *"standardized, versatile workflow that can serve different use cases without rebuilding from scratch each time"* (Takuya, 17 Sep) and *"built purposefully for just that use case… everything else is just a front end layer of UI/UX"* (James, 17 Sep).
@@ -1083,6 +1085,8 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 
 ### C6.9 Ask-back mode (written 6 Nov from the C3 rows of 3 Nov)
 
+> **Removed from scope (PM, 10 Dec).** Ask-back came from the Okayama brief [S33] and the universities memo [S34], not from Kindai; Kindai's need to ask the AI before submitting is met by the typed question (AC-19, AC-92). AC-60 to AC-69 and the ask-back rows of C3 are kept below for the record only and are not built.
+
 | # | Given | When | Then |
 |---|---|---|---|
 | AC-60 | an ask-back LO | the student opens it | the task, its materials and "the part you think through" are shown with an empty first-idea field and the teacher-prepared viewpoints; the dialogue pane is closed [first idea] |
@@ -1097,6 +1101,8 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-69 | a student types a classmate's name and a phone number | before send | a personal-information warning is shown; the moderation check runs on the input and on the reply [PII and moderation] |
 
 ### C6.10 Teacher-only import mode (written 6 Nov)
+
+> **Kept in view for Kindai's Correspondence Education Division (PM, 10 Dec).** Not in this release and not scheduled; the request is the Correspondence Division's [S31], not the Applied Sociology rollout's. AC-70 to AC-75 stand for when it is taken up.
 
 | # | Given | When | Then |
 |---|---|---|---|
