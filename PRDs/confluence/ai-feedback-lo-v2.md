@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10, revision 7 (from the working PRD v1.52) |
+| **Version** | 2026-12-10, revision 8 (from the working PRD v1.53) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -154,7 +154,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 **Out of scope**
 
 - The course page, syllabus, LO dates, classes and joining: **New course / LO flow PRD**.
-- Score per criterion (withdrawn 10 Dec).
+- Score per criterion: kept in view (C12). This release carries one total score only.
 - Ask-back dialogue mode (removed 10 Dec: it came from the Okayama brief, not from Kindai; Kindai's need to ask the AI before submitting is met by the typed question).
 - Teacher-only import mode: kept in view for Kindai's Correspondence Education Division (C11).
 - Submitting again after feedback has been returned (next phase).
@@ -431,6 +431,24 @@ Acceptance criteria as drafted on 6 Nov, kept with their numbers:
 | AC-73 | a reviewed report with one comment dismissed | the teacher presses Copy comments as plain text | the clipboard holds the kept comments numbered by question, with no markup, no symbols and no mention of AI; the copy is logged as copied-as-is [comment draft] |
 | AC-74 | a copied draft the teacher edited before pasting | the next copy | the log records edited-first [comment draft; A1 event] |
 | AC-75 | a report with a past grade and comment imported | the teacher opens it | the past grade and comment are visible as context and the AI's draft is generated with them available [past submissions as input] |
+
+## C12. Kept in view — Score per criterion
+
+Not in this release and not scheduled. This release carries one total score after submission (C3, C6.9).
+
+- **What it is.** With scoring on, the AI proposes a value for each rubric criterion, the teacher edits the values, and the total is the sum.
+- **History.** Decided 18 Nov, when the no-score rule was reversed. Replaced on 10 Dec by one total score, after the Kindai full-rollout requirements sheet (No. 1) asked only for a grade after submission. Moved from withdrawn to kept in view on 10 Dec (PM).
+- **What it would need before any commitment.** A scale per criterion at set-up (points or bands), whether the student sees the value per criterion, and the per-criterion columns in the results export.
+
+Acceptance criteria as drafted on 18 Nov. Their numbers, AC-76 to AC-80, now belong to the total-score criteria in C6.9, so they are listed here without numbers:
+
+| Given | When | Then |
+|---|---|---|
+| an LO with scoring on and a scale on every criterion | a submission's draft is generated | each criterion has a proposed value within its scale and the total equals the sum of the criterion values |
+| a draft on the review screen | the teacher changes one criterion's value | the total recalculates without a reload, the criterion is marked teacher-set and its comment is unchanged |
+| a draft where the AI left one criterion without a value | the teacher presses Approve and return | the return is refused and the empty criterion is pointed out; after a value is entered the return succeeds |
+| a returned submission where the teacher changed two of six values | the log is read | all six criteria carry the proposed value, the final value and an edited flag, true for exactly two |
+| a returned, scored submission | the teacher edits the rubric | the returned scores are unchanged |
 
 ---
 

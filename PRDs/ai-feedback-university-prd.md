@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.53 | James Sim (drafted with Claude) | **Score per criterion moved from withdrawn to kept in view** (PM, 10 Dec: *remove the score per criterion requirement in the jira ticket and move it to KIV in the PRDs*). Not in this release and not scheduled; the release carries one total score (C6.11). The 18 Nov criteria are kept in the Confluence PRD, section C12, without numbers, because AC-76 to AC-80 now belong to the total score. The *Score per criterion* criteria section is removed from PBT-4075. C2, C6.11, C11.20 | Draft | — |
 | 2026-12-10 | v1.52 | James Sim (drafted with Claude) | **Ask-back mode removed from scope; teacher-only import mode kept in view for Kindai's Correspondence Education Division** (PM, 10 Dec). Ask-back is not a Kindai requirement (it came from the Okayama brief). A2, C6.9 and C6.10 marked; the Confluence PRD drops ask-back and moves teacher-only import to its own kept-in-view section (C11); both are removed from PBT-4075, and the dates and classes criteria moved to PBT-4465 | Draft | — |
 | 2026-12-10 | v1.51 | James Sim (drafted with Claude) | **Student-facing Figma linked** (PM, 10 Dec): the page *Course new structure* of the AI Feedback LO file (node 120-3581) holds the student flow, the teacher's manual review and the dashboards. Corrects the earlier statement that Figma covered Back Office course set-up only. Read by layer names only; not yet reviewed against the PRD | Draft | — |
 | 2026-12-10 | v1.50 | James Sim (drafted with Claude) | **Layout is Figma's** (PM, 10 Dec): the left-menu layout is dropped as an open point of this PRD; Figma is the design reference and should reflect the designs and use cases here. One open point remains on the Confluence PRD: latency for long documents and decks with speaker notes | Draft | — |
@@ -1115,7 +1116,7 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 
 ### C6.11 Total score after submission (rewritten 10 Dec from the C3 row; replaces the score-per-criterion criteria of 18 Nov; the open points of C11.20 are not covered)
 
-> **Planned for the March release** (8 Dec meeting; to be reconfirmed by James Sim and Koki Misawa). The deferral of 4 Dec applied to the score per criterion, which is withdrawn.
+> **Planned for the March release** (8 Dec meeting; to be reconfirmed by James Sim and Koki Misawa). The deferral of 4 Dec applied to the score per criterion, which is **kept in view** (PM, 10 Dec; not in this release and not scheduled — the 18 Nov criteria are kept in the Confluence PRD, section C12).
 
 | # | Given | When | Then |
 |---|---|---|---|
@@ -1704,7 +1705,7 @@ Asked in session as the questions the readiness gate still carried; answered by 
 
 ### C11.20 Scoring — the decisions of 18 Nov and 10 Dec and what they leave open
 
-**Decided (PM, 10 Dec):** scoring is **one total score after submission**; the score per criterion is withdrawn (C2, C3, C6.11; [S44] No. 1 and the 8 Dec meeting). This closes SC1 as far as criteria go, and SC4 (no score on draft feedback). **Decided (PM, 10 Dec, second round):** the maximum is 100 by default; the student sees the total only with the returned feedback (closes SC2); no scoring when teacher review is off (closes SC3); the total is proposed for the final submission only. **Scoring is on by default for a new LO** (PM, 10 Dec; closes SC7's default). Still open: SC5, SC6. No tolerance on the proposed total: a submission is scored once and the teacher sets the final score, so AC-96 is a measurement reported to the client, not a gate (PM, 10 Dec).
+**Decided (PM, 10 Dec):** scoring is **one total score after submission**; the score per criterion is not in this release and is **kept in view** (v1.53) (C2, C3, C6.11; [S44] No. 1 and the 8 Dec meeting). This closes SC1 as far as criteria go, and SC4 (no score on draft feedback). **Decided (PM, 10 Dec, second round):** the maximum is 100 by default; the student sees the total only with the returned feedback (closes SC2); no scoring when teacher review is off (closes SC3); the total is proposed for the final submission only. **Scoring is on by default for a new LO** (PM, 10 Dec; closes SC7's default). Still open: SC5, SC6. No tolerance on the proposed total: a submission is scored once and the teacher sets the final score, so AC-96 is a measurement reported to the client, not a gate (PM, 10 Dec).
 
 **Earlier (PM, 18 Nov), superseded where it says *per criterion*:** the no-score rule is reversed. The Feedback LO carries a score per criterion, proposed by the AI, editable by the teacher, with a calculated total (C2, C3, C6.11). Basis: 1.14 and U38.
 
