@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.44 | James Sim (drafted with Claude) | **[S44] No. 29, pre-submission estimate as a level: kept in view, handled by prompt tuning if wanted** (PM, 10 Dec). C11.25 | Draft | — |
 | 2026-12-10 | v1.43 | James Sim (drafted with Claude) | **[S44] No. 27, cross-submission review: kept in view for the next phase if more demand** (PM, 10 Dec). C11.25 | Draft | — |
 | 2026-12-10 | v1.42 | James Sim (drafted with Claude) | **Total score after submission replaces score per criterion; rulings on the Kindai full-rollout requirements sheet [S44]** (PM, 10 Dec). Scoring is one total per submission, proposed by the AI with the draft and set by the teacher; no score per criterion and no score before submission. C1, C2, the C3 row, the terminology row, C6.11 (AC-76 to AC-80 rewritten, AC-94 and AC-95 added), C11.20 and Part E rewritten. Added AC-96 (score consistency) and AC-97 (the chat follows the rubric's rules). Kept in view, not built: course-level lecture materials, subject- and teacher-level rules, SSO and portal integration. The maths and `$` display defect is a general bug fixed outside this PRD. New section C11.25 | Draft | — |
 | 2026-12-07 | v1.41 | James Sim (drafted with Claude) | **Typed question: same chat, not counted against the cap** (PM, 7 Dec). C11.24 Q1 and Q2 closed; C2 states both; AC-92 and AC-93 added. Prototype boards 2 and M2: the typed-answer mode is now *Ask the AI a question*, shows the AI's reply and never enables Submit | Draft | — |
@@ -1742,7 +1743,7 @@ Asked in session as the questions the readiness gate still carried; answered by 
 
 ### C11.25 The Kindai full-rollout requirements sheet [S44] — the PM's rulings of 10 Dec
 
-The sheet lists 32 open requirements for Kindai's April rollout. Compared with this PRD on 9 Dec, thirteen were not handled. The PM ruled on eight:
+The sheet lists 32 open requirements for Kindai's April rollout. Compared with this PRD on 9 Dec, thirteen were not handled. The PM ruled on nine:
 
 | [S44] No. | Requirement | Ruling (PM, 10 Dec) | Where |
 |---|---|---|---|
@@ -1754,8 +1755,9 @@ The sheet lists 32 open requirements for Kindai's April rollout. Compared with t
 | 22 | The chat follows the assignment's rules | **Acceptance criterion** | AC-97 |
 | 26 | Google sign-in and portal integration | **Kept in view, not built** | — |
 | 27 | Cross-submission review (good and weak examples, a class-wide comment sheet; Prof. Hotta, 17 Aug) | **Kept in view for the next phase, if more teachers ask for it** (PM, 10 Dec, later the same day) | — |
+| 29 | Pre-submission estimate as a level, not a number (Prof. Yasumoto, 8 Oct; 8 Dec meeting) | **Kept in view, not built.** If wanted, it is handled by prompt tuning of the draft feedback, with no new screen or setting (PM, 10 Dec). Note: AC-94 says draft feedback carries no score, grade or level; wording a level into the feedback would need AC-94 narrowed to *no number* | AC-94 |
 
-Not yet ruled on: No. 14 (bulk create assignments), 29 (pre-submission level estimate), 30 (trial history), 31 (records system), 32 (two-step grading), and the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
+Not yet ruled on: No. 14 (bulk create assignments), 30 (trial history), 31 (records system), 32 (two-step grading), and the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
 
 ## C12. Scope confirmations — the PM's answers to Part C's open questions (22 Sep 2026)
 
