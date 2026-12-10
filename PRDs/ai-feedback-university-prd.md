@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.45 | James Sim (drafted with Claude) | **[S44] No. 30, 31, 32 ruled** (PM, 10 Dec). Trial history carry-over is a migration task for the Kindai project, listed under E2; records-system integration and two-step grading kept in view, not built. C11.25, E2 | Draft | — |
 | 2026-12-10 | v1.44 | James Sim (drafted with Claude) | **[S44] No. 29, pre-submission estimate as a level: kept in view, handled by prompt tuning if wanted** (PM, 10 Dec). C11.25 | Draft | — |
 | 2026-12-10 | v1.43 | James Sim (drafted with Claude) | **[S44] No. 27, cross-submission review: kept in view for the next phase if more demand** (PM, 10 Dec). C11.25 | Draft | — |
 | 2026-12-10 | v1.42 | James Sim (drafted with Claude) | **Total score after submission replaces score per criterion; rulings on the Kindai full-rollout requirements sheet [S44]** (PM, 10 Dec). Scoring is one total per submission, proposed by the AI with the draft and set by the teacher; no score per criterion and no score before submission. C1, C2, the C3 row, the terminology row, C6.11 (AC-76 to AC-80 rewritten, AC-94 and AC-95 added), C11.20 and Part E rewritten. Added AC-96 (score consistency) and AC-97 (the chat follows the rubric's rules). Kept in view, not built: course-level lecture materials, subject- and teacher-level rules, SSO and portal integration. The maths and `$` display defect is a general bug fixed outside this PRD. New section C11.25 | Draft | — |
@@ -1743,7 +1744,7 @@ Asked in session as the questions the readiness gate still carried; answered by 
 
 ### C11.25 The Kindai full-rollout requirements sheet [S44] — the PM's rulings of 10 Dec
 
-The sheet lists 32 open requirements for Kindai's April rollout. Compared with this PRD on 9 Dec, thirteen were not handled. The PM ruled on nine:
+The sheet lists 32 open requirements for Kindai's April rollout. Compared with this PRD on 9 Dec, thirteen were not handled. The PM ruled on twelve:
 
 | [S44] No. | Requirement | Ruling (PM, 10 Dec) | Where |
 |---|---|---|---|
@@ -1756,8 +1757,11 @@ The sheet lists 32 open requirements for Kindai's April rollout. Compared with t
 | 26 | Google sign-in and portal integration | **Kept in view, not built** | — |
 | 27 | Cross-submission review (good and weak examples, a class-wide comment sheet; Prof. Hotta, 17 Aug) | **Kept in view for the next phase, if more teachers ask for it** (PM, 10 Dec, later the same day) | — |
 | 29 | Pre-submission estimate as a level, not a number (Prof. Yasumoto, 8 Oct; 8 Dec meeting) | **Kept in view, not built.** If wanted, it is handled by prompt tuning of the draft feedback, with no new screen or setting (PM, 10 Dec). Note: AC-94 says draft feedback carries no score, grade or level; wording a level into the feedback would need AC-94 narrowed to *no number* | AC-94 |
+| 30 | Carry over trial history | **A migration task for the Kindai project, not a product feature.** Listed under E2 | E2 |
+| 31 | Send grades to the student records system | **Kept in view, not built.** Which system this is at Kindai is not known; the scores export covers it for now | AC-95 |
+| 32 | Two-step grading (a grader marks, the course lead finalises) | **Kept in view, not built**: too complex for this release | — |
 
-Not yet ruled on: No. 14 (bulk create assignments), 30 (trial history), 31 (records system), 32 (two-step grading), and the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
+Not yet ruled on: No. 14 (bulk create assignments), and the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
 
 ## C12. Scope confirmations — the PM's answers to Part C's open questions (22 Sep 2026)
 
@@ -1861,6 +1865,8 @@ Not yet ruled on: No. 14 (bulk create assignments), 30 (trial history), 31 (reco
 | **Production tenants** | **`kindai-demo` and `aidemo2` first**; everywhere else the flag is off until the tenant asks |
 | **Target release train** | **v2.5 (December 2026)** for the Feedback LO; the unified Assignments release (Q1 2027) carries the ask-back and teacher-only modes. The Kindai trial runs from 6 Nov on the AI Tutor Assignment, outside this train |
 | **Flag default at release** | **Off**, on for the two production tenants above |
+
+**Project task for Kindai (PM, 10 Dec; [S44] No. 30).** Migrate the trial's feedback history and usage data to the full version when Kindai moves over, by script, run by the tech team on request (James Sim, Slack, 4 Dec). Kindai stays on the trial version until 28 Jan 2027; some of this year's second-year students continue as third-years. Owner and date: to be set with the Kindai project plan.
 
 ### E3 — Release note copy
 | Field | Value |
