@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10, revision 11 (from the working PRD v1.56) |
+| **Version** | 2026-12-10, revision 12 (from the working PRD v1.57) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -148,7 +148,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 - **AI feedback before submission.** Per-LO switch, default on; unlimited by default; never teacher-reviewed; never a submission.
 - **Teacher review.** Per-LO switch, default on. The queue is Course › Submission Grading filtered to the AI Feedback type. The teacher edits or deletes the draft comments, sets the total, and returns. With review off, the student gets AI feedback only, sees it at once and can submit again for more.
 - **Total score after submission.** Per-LO setting, on by default, available only with teacher review on; maximum 100 by default. The AI proposes it on the final submission, the teacher sets it, and the student sees it with the returned feedback.
-- **Dashboards and exports.** AI Feedback data in the Group and Student Dashboards; three export shapes.
+- **Dashboards and exports.** AI Feedback data in the Group and Student Dashboards; three export shapes. Tracked in a separate ticket, PBT-4483.
 
 **Out of scope**
 
@@ -297,8 +297,6 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-29 | a student who used two draft checks and then submitted | the teacher opens the Student Dashboard | the LO row shows pre-check done and 2 drafts, and the usage export carries the same numbers [pre-submission; A1 events] |
 | AC-92 | a student who asked a question before submitting, then submitted and had feedback returned | the student opens Ask AI on the returned screen | the earlier question and its reply are in the same thread, above the new messages [typed question] |
 | AC-93 | a tenant with a draft cap of 3 and a student who has used 3 draft checks | the student types a question before submitting | the question is answered; the draft-check count stays at 3 [typed question; pre-submission] |
-| AC-103 | an LO with pre-submission feedback on | generating feedback on a draft fails | the student sees "Please try again" and can ask again; the attempt is logged as failed [pre-submission; failure] |
-| AC-104 | an LO whose Due date has passed, not submitted | the student tries to type a question before submitting | the question box is closed; Ask AI on returned feedback is unaffected [typed question] |
 
 ### C6.4 Generation and the feedback itself
 
@@ -309,10 +307,6 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-32 | any Feedback LO | the feedback is produced | comments name where to re-check and which material to read; no worked example of the same task [no answers] |
 | AC-33 | an LO with scoring off | the feedback is produced | it contains no score, grade or level [feedback shape; total score] |
 | AC-37 | a rubric edited after drafts exist | a new submission is generated | it uses the edited rubric; existing drafts and returned comments are unchanged and not retro-tagged [rubric edited] |
-| AC-97 | an LO whose rubric states a rule for the task (for example *do not use functions*) | the student asks Ask AI, before submitting or after return, how to do the task | the reply suggests nothing the rule forbids; where general advice and the rubric's rule differ, the rubric's rule is followed [no answers] |
-| AC-105 | a .pptx whose speaker notes hold the analysis | feedback is generated | the notes are read with the slides; a point made only in the notes is not reported as missing [submission formats] |
-| AC-106 | an .xlsx with several sheets | feedback is generated | every comment that refers to a cell, table or chart names the sheet it is on, never a page number [feedback shape] |
-| AC-107 | a Word or PDF document of 60 pages, under 100 MB | the student uploads and submits it | it is accepted and feedback is generated; no page or length limit is applied [submission formats] |
 
 ### C6.5 Review and return (Back Office)
 
@@ -322,7 +316,6 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-39 | a draft in review | the teacher presses Approve and return without changes | the student receives the draft as the teacher's feedback with the teacher's note on top; status Returned; the event is logged as approve-unchanged [approve unchanged] |
 | AC-40 | a draft in review | the teacher edits one comment and deletes another | the returned feedback shows the edited comment with an edited mark and not the deleted one; logged as edited [edit draft] |
 | AC-45 | a draft in review, due date not yet passed | the teacher presses Approve and return | it is returned now (early return); the student sees it returned [override] |
-| AC-108 | a submitted file of any accepted type | the teacher opens it on the review screen | the original file is shown as submitted, beside the comments, and can be downloaded [review] |
 
 ### C6.6 Resubmission
 
@@ -330,9 +323,10 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 |---|---|---|---|
 | AC-50 | a student who has submitted, before the Due date | they open the LO | they can replace the file or pages; the latest version is the one reviewed [formative loop] |
 | AC-52 | any Feedback LO | the teacher opens the Add LO dialog or the Settings tab | there is no resubmission switch and no resubmission date [resubmission] |
-| AC-109 | an LO with teacher review off | the student submits, reads the AI feedback, and submits a revised file before the Due date | the AI feedback is shown to the student without waiting for a teacher; the second submission gets its own AI feedback; nothing appears in a teacher's review queue and no score is shown [review off] |
 
 ### C6.7 Dashboards and exports
+
+Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out of PBT-4075 on 10 Dec (PM). The criteria stay here with their numbers.
 
 | # | Given | When | Then |
 |---|---|---|---|
@@ -360,10 +354,6 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-80 | a returned, scored submission | the teacher edits the rubric | the returned score is unchanged [total score] |
 | AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
 | AC-95 | an LO with returned, scored submissions | the teacher exports results | each submission's row carries the final total and the maximum [total score; export module] |
-| AC-96 | an LO with scoring on, one submission file and one rubric version | before UAT, the draft is generated 10 times for that same file | the spread of the proposed totals (lowest, highest, median) is measured and reported to the client; there is no pass or fail threshold, because a submission is scored once and the teacher sets the final score [total score; measurement, not a gate] |
-| AC-100 | an LO with teacher review off | the teacher opens the Add LO dialog or the Settings tab | the Scoring switch is off and cannot be turned on; turning teacher review off on an LO with scoring on turns scoring off [total score] |
-| AC-101 | a returned, scored submission | the student opens the returned feedback | the total and the maximum are shown with the feedback; before return the student sees no score on any screen [total score] |
-| AC-102 | a student who asked for feedback on a draft twice and replaced the file once | the work is submitted to the teacher | one total is proposed, for the final submission only; no draft and no earlier version carries a total [total score] |
 
 **Still owed before QA writes the plan:** the latency and throughput targets confirmed by the Tech Lead (AC-58, AC-59).
 
@@ -395,6 +385,8 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | 2 | **No failed submissions.** No Failed status is shown (PM, 10 Dec). How the engine guarantees a draft for every submission: retries, and what alerts the team when a draft is late | Tech Lead |
 
 **Closed on 10 Dec (PM):** Scoring is on by default for a new LO; the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet; no tolerance on the proposed total, since a submission is scored once (AC-96 is a measurement reported to the client).
+
+**Closed on 10 Dec (PM, fourth round):** dashboards and exports move to their own ticket, PBT-4483 (AC-53 to AC-57). Acceptance criteria AC-96 and onwards are removed from this PRD and from PBT-4075 (AC-96, AC-97, AC-100 to AC-109). The behaviour they tested is still stated in the rules of C3; it has no acceptance criterion.
 
 **Closed on 10 Dec (PM, alignment with PBT-4075):** the ticket's Set-up and Submitting wording is used, except for LO dates, where this PRD's AC-9 and AC-11 stand. Attachments: up to 10, multi-select or drag and drop, older Office formats included (AC-3; AC-4 merged into it). Student files: .doc, .xls and .ppt accepted too, 100 MB per file (AC-14). Photos: up to 10, in the order taken, no reordering (AC-15). No notification criterion when an LO opens or before the Due date (AC-13).
 
