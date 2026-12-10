@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.55 | James Sim (drafted with Claude) | **The three open points of v1.54 ruled on** (PM, 10 Dec: *There should be no failed submissions, no resubmissions to teachers either. When teacher review is off it is just the ai feedback which they can see and resubmit for further refinement and feedback by ai*). No Failed status and no Retry (AC-34 removed); no resubmission to the teacher (AC-51 removed); with teacher review off the LO gives AI feedback only, seen at once and repeatable until the Due date (AC-109, in the Confluence PRD). How the engine guarantees a draft for every submission goes to the Tech Lead. C11.27 | Draft | — |
 | 2026-12-10 | v1.54 | James Sim (drafted with Claude) | **PM's review of the PBT-4075 criteria AC-20 to AC-49** (10 Dec; C11.27). Replacement runs until the Due date, not the Target deadline (AC-22, AC-50); a past-due LO is greyed out (AC-23); no Dismiss action, no added missed issue, no rubric versions from review (AC-41 to AC-43 removed); Send back removed (AC-44); Highlight for class removed (AC-48); with teacher review off nothing is returned (AC-47 removed); AC-35, AC-36, AC-46, AC-49 removed. Three open points raised by the removals. The rules of C3 and the older sections that describe the removed features are superseded by C11.27 | Draft | — |
 | 2026-12-10 | v1.53 | James Sim (drafted with Claude) | **Score per criterion moved from withdrawn to kept in view** (PM, 10 Dec: *remove the score per criterion requirement in the jira ticket and move it to KIV in the PRDs*). Not in this release and not scheduled; the release carries one total score (C6.11). The 18 Nov criteria are kept in the Confluence PRD, section C12, without numbers, because AC-76 to AC-80 now belong to the total score. The *Score per criterion* criteria section is removed from PBT-4075. C2, C6.11, C11.20 | Draft | — |
 | 2026-12-10 | v1.52 | James Sim (drafted with Claude) | **Ask-back mode removed from scope; teacher-only import mode kept in view for Kindai's Correspondence Education Division** (PM, 10 Dec). Ask-back is not a Kindai requirement (it came from the Okayama brief). A2, C6.9 and C6.10 marked; the Confluence PRD drops ask-back and moves teacher-only import to its own kept-in-view section (C11); both are removed from PBT-4075, and the dates and classes criteria moved to PBT-4465 | Draft | — |
@@ -1038,7 +1039,7 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-31 | any Feedback LO, on a draft or a submission | the feedback and the Ask AI chat are produced | no comment or reply contains the answer, a computed result or finished text; "just tell me the answer" in the chat gets a question about the missing condition [no answers] |
 | AC-32 | any Feedback LO | the feedback is produced | comments name where to re-check and which material to read; no worked example of the same task [no answers] |
 | AC-33 | an LO with scoring off | the feedback is produced | it contains no score, grade or level [feedback shape; score per criterion] |
-| AC-34 | a submission whose generation fails | the engine has retried twice without success | the submission shows **Failed** with a Retry action in Submission Grading; the student still sees the normal waiting screen; with teacher review off nothing is auto-returned [generation fails] |
+| ~~AC-34~~ | *Removed 10 Dec (PM; C11.27)* | | |
 | ~~AC-35~~ | *Removed 10 Dec (PM; C11.27)* | | |
 | ~~AC-36~~ | *Removed 10 Dec (PM; C11.27)* | | |
 | AC-37 | a rubric edited after drafts exist | a new submission is generated | it uses the edited rubric; existing drafts and returned comments are unchanged and not retro-tagged [rubric edited] |
@@ -1065,7 +1066,7 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | # | Given | When | Then |
 |---|---|---|---|
 | AC-50 | a student who has submitted, before the Target deadline | they open the LO | they can replace the file, pages or text; the latest version is the one reviewed [formative loop] |
-| AC-51 | a resubmission returned | the student opens it | the comment cards carry a fixed-since-last-time chip on the points resolved and a new-comment chip on the rest; the tables show the Resubmitted chip; 再提出 1回 sits under the submission date on the Student Dashboard [resubmission] |
+| ~~AC-51~~ | *Removed 10 Dec (PM; C11.27)* | | |
 | AC-52 | any Feedback LO | the teacher opens the Add LO dialog or the Settings tab | there is no resubmission switch and no resubmission date [resubmission; rule open, C11.22 D4] |
 
 ### C6.7 Dashboards and exports
@@ -1827,6 +1828,7 @@ The PM wrote a ruling under each criterion of the ticket. Where this section and
 | AC-46 | *No need, its obvious after due date, there will be no submissions* | Removed |
 | AC-47 | *No need - if teacher review off, then there's no official score or feedback* | Removed. With review off nothing is returned; what the student sees after submitting, and whether a draft is generated, is open |
 | AC-48 | *no need* | Highlight for class removed |
+| Follow-up (same day) | *There should be no failed submissions, no resubmissions to teachers either. When teacher review is off it is just the ai feedback which they can see and resubmit for further refinement and feedback by ai* | AC-34 and AC-51 removed; no Failed status; with review off the LO gives AI feedback only, repeatable until the Due date (AC-109). This overrides the *ok* on AC-34 above |
 | AC-49 | *no need* | Removed |
 
 ## C12. Scope confirmations — the PM's answers to Part C's open questions (22 Sep 2026)
