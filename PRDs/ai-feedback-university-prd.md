@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.47 | James Sim (drafted with Claude) | **Thirteen open points ruled on** (PM, 10 Dec): maximum score 100 by default; the student sees the total only with returned feedback; no scoring with teacher review off; scoring on the final submission only; resubmission after return is next phase; chat step not hideable; "Please try again" on a failed draft check; speaker notes read; original file viewable in review; no length limit; typed questions stop at the Due date; Excel feedback names the sheet. AC-76 reworded; AC-100 to AC-108 added; C11.20 updated; C11.26 new. The two Confluence PRDs are published | Draft | — |
 | 2026-12-10 | v1.46 | James Sim (drafted with Claude) | **[S44] No. 14, bulk create: not in this release; a separate initiative to add the Feedback LO to the CSV import** (PM, 10 Dec). All thirteen unhandled items of [S44] now have a ruling. C11.25 | Draft | — |
 | 2026-12-10 | v1.45 | James Sim (drafted with Claude) | **[S44] No. 30, 31, 32 ruled** (PM, 10 Dec). Trial history carry-over is a migration task for the Kindai project, listed under E2; records-system integration and two-step grading kept in view, not built. C11.25, E2 | Draft | — |
 | 2026-12-10 | v1.44 | James Sim (drafted with Claude) | **[S44] No. 29, pre-submission estimate as a level: kept in view, handled by prompt tuning if wanted** (PM, 10 Dec). C11.25 | Draft | — |
@@ -1108,7 +1109,7 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-76 | an LO with scoring on and a maximum score | a submission's draft is generated | the draft carries one proposed total between 0 and the maximum; no criterion carries a value [total score] |
+| AC-76 | an LO with scoring on and the maximum left at its default of 100 | a submission's draft is generated | the draft carries one proposed total between 0 and 100; no criterion carries a value [total score] |
 | AC-77 | a draft on the review screen | the teacher changes the total | the total is marked teacher-set and every comment is unchanged [total score] |
 | AC-78 | a draft where the AI left the total empty | the teacher presses Approve and return | the return is refused and the empty total is pointed out; after a value is entered the return succeeds [total score] |
 | AC-79 | a returned submission whose total the teacher changed | the log is read | the submission carries the proposed value, the final value and an edited flag set to true [total score; A1 event] |
@@ -1116,6 +1117,15 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
 | AC-95 | an LO with returned, scored submissions | the teacher exports results | each submission's row carries the final total and the maximum [total score; export module] |
 | AC-96 | an LO with scoring on, one submission file and one rubric version | the draft is generated 10 times for that same file | the proposed totals stay within the tolerance set for the release (Env value, to be fixed by the TL from a measured baseline before UAT), and the spread measured is reported to the client [total score; [S44] No. 19] |
+| AC-100 | an LO with teacher review off | the teacher opens the Add LO dialog or the Settings tab | the Scoring switch is off and cannot be turned on; turning teacher review off on an LO with scoring on turns scoring off [total score] |
+| AC-101 | a returned, scored submission | the student opens the returned feedback | the total and the maximum are shown with the feedback; before return the student sees no score on any screen [total score] |
+| AC-102 | a student who asked for feedback on a draft twice and replaced the file once | the work is submitted to the teacher | one total is proposed, for the final submission only; no draft and no earlier version carries a total [total score] |
+| AC-103 | an LO with pre-submission feedback on | generating feedback on a draft fails | the student sees "Please try again" and can ask again; the attempt is logged as failed [pre-submission; failure] |
+| AC-104 | an LO whose Due date has passed, not submitted | the student tries to type a question before submitting | the question box is closed; Ask AI on returned feedback is unaffected [typed question] |
+| AC-105 | a .pptx whose speaker notes hold the analysis | feedback is generated | the notes are read with the slides; a point made only in the notes is not reported as missing [submission formats] |
+| AC-106 | an .xlsx with several sheets | feedback is generated | every comment that refers to a cell, table or chart names the sheet it is on, never a page number [feedback shape] |
+| AC-107 | a Word or PDF document of 60 pages, under 100 MB | the student uploads and submits it | it is accepted and feedback is generated; no page or length limit is applied [submission formats] |
+| AC-108 | a submitted file of any accepted type | the teacher opens it on the review screen | the original file is shown as submitted, beside the comments, and can be downloaded [review] |
 
 ### C6.12 Dates and classes (written 30 Nov – 4 Dec from the C3 rows *Dates* and *Classes and joining*)
 
@@ -1684,7 +1694,7 @@ Asked in session as the questions the readiness gate still carried; answered by 
 
 ### C11.20 Scoring — the decisions of 18 Nov and 10 Dec and what they leave open
 
-**Decided (PM, 10 Dec):** scoring is **one total score after submission**; the score per criterion is withdrawn (C2, C3, C6.11; [S44] No. 1 and the 8 Dec meeting). This closes SC1 as far as criteria go, and SC4 (no score on draft feedback). Still open below: where the LO's maximum comes from (typed by the teacher, or read from the rubric), SC2 (does the student see the total), SC3, SC5, SC6, SC7.
+**Decided (PM, 10 Dec):** scoring is **one total score after submission**; the score per criterion is withdrawn (C2, C3, C6.11; [S44] No. 1 and the 8 Dec meeting). This closes SC1 as far as criteria go, and SC4 (no score on draft feedback). **Decided (PM, 10 Dec, second round):** the maximum is 100 by default; the student sees the total only with the returned feedback (closes SC2); no scoring when teacher review is off (closes SC3); the total is proposed for the final submission only. Still open: whether Scoring is on or off by default for a new LO (SC7), SC5, SC6, and the tolerance in AC-96.
 
 **Earlier (PM, 18 Nov), superseded where it says *per criterion*:** the no-score rule is reversed. The Feedback LO carries a score per criterion, proposed by the AI, editable by the teacher, with a calculated total (C2, C3, C6.11). Basis: 1.14 and U38.
 
@@ -1764,6 +1774,26 @@ The sheet lists 32 open requirements for Kindai's April rollout. Compared with t
 | 32 | Two-step grading (a grader marks, the course lead finalises) | **Kept in view, not built**: too complex for this release | — |
 
 Not yet ruled on: the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
+
+### C11.26 Open points of the Confluence PRD — the PM's rulings of 10 Dec
+
+| # | Open point | Ruling | Where |
+|---|---|---|---|
+| 1 | Where the maximum score comes from | **100 by default** | AC-76 |
+| 2 | Whether the student sees the total | **Yes, only with the returned feedback** | AC-101 |
+| 3 | Scoring with teacher review off | **No scoring when teacher review is off** | AC-100 |
+| 4 | The total score in the release | **In; shown with the returned feedback** | C6.11 |
+| 5 | Tolerance in AC-96 | **Scoring runs only on the final submission to the teacher**; the tolerance figure itself is still the Tech Lead's | AC-102, AC-96 |
+| 6 | Submitting again after feedback is returned | **Kept in view, next phase.** In this release a second submission exists only after Send back | AC-51, AC-52 |
+| 7 | Hiding the chat step per LO | **Not needed**; the chat step is always shown | — |
+| 8 | Failure of feedback before submission | **The student sees "Please try again"**; logged as failed | AC-103 |
+| 9 | PowerPoint speaker notes | **Read** | AC-105 |
+| 10 | Viewing the original file on the review screen | **Yes** | AC-108 |
+| 11 | Length limit for long documents | **None** (the 100 MB file limit stays) | AC-107 |
+| 12 | When typed questions stop | **At the Due date** | AC-104 |
+| 13 | Excel feedback naming the sheet | **Required** | AC-106 |
+
+Published as [PRD: AI Feedback LO v2](https://manabie.atlassian.net/wiki/spaces/PRDM/pages/3083141258) and [PRD: New course / LO flow](https://manabie.atlassian.net/wiki/spaces/PRDM/pages/3083796654); their sources are `PRDs/confluence/`.
 
 ## C12. Scope confirmations — the PM's answers to Part C's open questions (22 Sep 2026)
 

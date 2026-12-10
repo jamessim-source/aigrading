@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10 (from the working PRD v1.46) |
+| **Version** | 2026-12-10, revision 2 (from the working PRD v1.47) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -44,8 +44,7 @@ Kindai requirements sheet: https://docs.google.com/spreadsheets/d/1SCTZ2QDbQ5ekx
 
 | Item | Owner to confirm |
 |---|---|
-| The total score is in the March release (direction of the 8 Dec meeting) | James Sim, Koki Misawa |
-| Whether PowerPoint speaker notes are read | Tech Lead |
+| PowerPoint speaker notes can be read by the pipeline (required, C3) | Tech Lead |
 | The subject list and student count for April | Hinano Matsushita, after the 10 Feb heads meeting |
 | Which student records system Kindai would want grades sent to | Hinano Matsushita |
 
@@ -79,7 +78,7 @@ Agreement between the AI's draft and the teacher's returned text is a KPI, never
 1. **Responsibility for a returned comment sits with the teacher.** With teacher review on, the teacher who pressed Approve and return owns it. With review off, the teacher who switched it off owns every auto-returned comment; a tenant may lock review on.
 2. **No product accuracy claim in sales.** Sales may cite a client's own measured figures with their source.
 3. **Pricing: per student per month, flat.** ¥900 AI Tutor + ¥700 AI Feedback under 1,000 students (Kindai). Per-report pricing is not offered.
-4. **What the student sees of a score.** Never a preliminary AI assessment and never a number before submission. Whether the student sees the teacher-set total is open (C10).
+4. **What the student sees of a score.** Never a preliminary AI assessment and never a number before submission. The student sees the teacher-set total only with the returned feedback.
 5. **Data and rights.** Past graded submissions are an input under the tenant's consent terms; textbook text needs the publisher's permission; lecture slides remain a legal review item (owner: Takuya Homma).
 6. **Who may turn teacher review off:** any teacher who can edit the LO; a tenant may lock it on.
 
@@ -149,8 +148,8 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 - **A typed question before submitting.** It opens the LO's Ask AI chat, the same thread the student has after return. It is not a submission.
 - **AI feedback before submission.** Per-LO switch, default on; unlimited by default; never teacher-reviewed; never a submission.
 - **Teacher review.** Per-LO switch, default on. The queue is Course › Submission Grading filtered to the AI Feedback type.
-- **Total score after submission.** Per-LO setting; the AI proposes, the teacher sets.
-- **Resubmission.** A later version is compared with the previous one; the returned feedback marks what was fixed.
+- **Total score after submission.** Per-LO setting, available only with teacher review on; maximum 100 by default. The AI proposes it on the final submission, the teacher sets it, and the student sees it with the returned feedback.
+- **Resubmission after Send back.** When the teacher sends a submission back, the student submits again; the next returned feedback marks what was fixed.
 - **Dashboards and exports.** AI Feedback data in the Group and Student Dashboards; three export shapes.
 - **Ask-back dialogue mode** and **teacher-only import mode** (later release train; see E2).
 
@@ -158,6 +157,8 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 
 - The course page, syllabus, LO dates, classes and joining: **New course / LO flow PRD**.
 - Score per criterion (withdrawn 10 Dec).
+- Submitting again after feedback has been returned (next phase).
+- A per-LO switch to hide the chat step.
 - Any score, grade or level on feedback before submission.
 - A typed answer as a submission (withdrawn 7 Dec).
 - Basic-requirement checks at submission (removed 3 Nov).
@@ -189,7 +190,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 | **Feedback shape** | Per rubric criterion exactly one item: a verdict (needs work / no issue), the quoted passage or "no single location", and a comment. One overall comment on top: praise → biggest issue → next step, 400–600 Japanese characters by default | Length and tone are Tenant-level |
 | **No answers** | Feedback comments and the Ask AI chat never give the answer: no final value, no computed result, no finished or rewritten text. They say what to re-check and where in the materials to look, or ask a question back | Not configurable at Env, Tenant or LO level |
 | **The rubric's rules bind the chat** | Where the rubric states a rule for the task (for example "do not use functions"), Ask AI suggests nothing the rule forbids, before submitting or after return | |
-| **Typed question before submitting** | Answered under the no-answers rule with the LO's material and rubric as context. Not a submission; not reviewed; does not change Submitted / Waiting / Returned; kept in the chat record the teacher can read; does not count against a draft-check cap | Character limit Env default 2,000, Tenant-level |
+| **Typed question before submitting** | Answered under the no-answers rule with the LO's material and rubric as context. Not a submission; not reviewed; does not change Submitted / Waiting / Returned; kept in the chat record the teacher can read; does not count against a draft-check cap | Character limit Env default 2,000, Tenant-level. Questions before submitting stop at the Due date |
 | **AI feedback before submission** | Generated by the same engine against the same rubric. Not teacher-reviewed, not a submission. Unlimited until the LO closes; a tenant may cap it. The teacher sees pre-check done and the count per student. **Never carries a score** | Per-LO switch, default on |
 | **Student replaces the submission** | Until the Target deadline the student replaces the file or pages freely; the latest is the current submission; earlier ones are kept as versions the teacher can see | No cap |
 | **Waiting for review** | The student sees a waiting screen: no draft, no AI mention, no teacher name, no expected date | |
@@ -197,13 +198,18 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 | **Teacher edits** | The teacher edits or deletes individual comments, edits the total score, and writes the note; an edited comment carries an edited mark | Logged as edited |
 | **Teacher dismisses or adds** | Dismiss with a reason (not an issue · too strict · wrong criterion · wrong location) or add a missed issue (passage, criterion, note). Both are stored as pending criteria changes on the LO; approving them creates rubric version n+1 | Past comments keep their version |
 | **Send back** | The submission goes back to the student for another submission; no feedback is shown | |
-| **Total score after submission** | Per-LO setting *Scoring*. The AI proposes **one total** with the draft, against the LO's maximum. No value per criterion. The total is one editable field on the review screen; an edit marks it teacher-set. Approve and return records the value on screen as the teacher's score; the proposal is kept in the log. An empty total blocks return until the teacher enters one. Editing the score does not change comments, and the reverse | Open: where the maximum comes from; whether the student sees the total; the default of the setting (C10) |
-| **Teacher review off** | Feedback is returned automatically when the LO closes; rows carry an Auto-returned chip; the returned screen is titled "Feedback on your submission" with no teacher name and no note card | A tenant may lock review on |
-| **Resubmission returned** | The comment cards carry a fixed-since-last-time chip on resolved points and a new-comment chip on the rest; tables show a Resubmitted chip | Whether a student may submit again after return is open (C10) |
+| **Total score after submission** | Per-LO setting *Scoring*, **available only when teacher review is on**. The maximum is **100 by default**. The AI proposes **one total** for the **final submission** only, with the draft the teacher reviews; drafts before submission and earlier versions are never scored. No value per criterion. The total is one editable field on the review screen; an edit marks it teacher-set. Approve and return records the value on screen as the teacher's score; the proposal is kept in the log. An empty total blocks return until the teacher enters one. Editing the score does not change comments, and the reverse. **The student sees the total only with the returned feedback** | Open: whether Scoring is on or off by default for a new LO (C10) |
+| **Teacher review off** | Feedback is returned automatically when the LO closes; rows carry an Auto-returned chip; the returned screen is titled "Feedback on your submission" with no teacher name and no note card | A tenant may lock review on. Scoring is not available with review off |
+| **Resubmission returned** | The comment cards carry a fixed-since-last-time chip on resolved points and a new-comment chip on the rest; tables show a Resubmitted chip | In this release only after Send back; submitting again after feedback is returned is next phase |
 | **Highlight for class** | The teacher marks a submission as an example with a few-word reason; ★ in the tables, the dashboards and the student's note card | Not a score or a ranking |
 | **Photographed or handwritten pages** | The read-check shows the recognised text with low-confidence spans marked unconfirmed; the student can correct them. Unconfirmed spans are excluded from typo, format and character-count findings. A figure the pipeline cannot read is reported as unread, not judged | |
 | **Generation fails after a submission** | The engine retries twice. If it still fails the submission shows **Failed** with **Retry**; the teacher may also write the feedback by hand. The student keeps the normal waiting screen. With review off nothing auto-returns until a retry succeeds | |
-| **Unreadable upload** | A corrupt, password-protected or oversized file is rejected at upload with a plain message naming the file and, for size, the limit. Nothing is submitted | Limit: 100 MB per file |
+| **Feedback before submission fails** | The student sees "Please try again" and can ask again; the attempt is logged as failed | |
+| **PowerPoint speaker notes** | Read with the slides and used in the feedback | |
+| **Excel feedback** | Every comment on a workbook names the sheet it refers to | |
+| **Long documents** | No page or length limit; the 100 MB file limit still applies | Latency for long documents to be validated by the Tech Lead |
+| **Original file on the review screen** | The teacher sees the submitted file as it was submitted, beside the comments, and can download it | |
+| **Unreadable upload** | A corrupt, password-protected or oversized file is rejected at upload with a plain message naming the file and, for size, the limit. Nothing is submitted | Limit: 100 MB per file. No page or length limit |
 | **Late submission** | After the Due date submitting is refused. The only way in is for the teacher to give that student their own Due date | Dates are defined in the New course / LO flow PRD |
 | **Early return** | A teacher may approve and return a reviewed draft before the deadline | |
 | **Feature disabled mid-term** | No new generations. Drafts already generated can still be reviewed and returned. The upload entry point is hidden | |
@@ -217,7 +223,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 - [x] Every status: teacher-side Not Reviewed · In Review · Returned · Sent Back · Failed, with chips Auto-returned and Resubmitted; student-side not submitted · waiting · returned · awaiting resubmission · overdue
 - [x] Manual override: a student's own Due date; early return
 - [x] Error paths: generation failure, unreadable upload, reading uncertainty
-- [ ] **Failure of feedback before submission** — what the student sees, and that it is logged as a failure — not defined (Kindai sheet No. 9)
+- [x] Failure of feedback before submission: "Please try again", logged as a failure
 - [x] Configurable versus hard-coded
 
 ## C4. User journeys
@@ -230,7 +236,7 @@ Each is a set of boards in the prototype, in Japanese and English.
 - **Student — PC.** Course → LO → assignment screen: ask the AI a question, get feedback on a draft, submit a file or photos → waiting → returned: the teacher's note, the submission with numbered underlines beside the comment cards, Ask AI → resubmit → second return with fixed / new chips.
 - **Student — mobile.** The same, with snap (camera, crop, page review) as a third way to submit.
 
-**Not designed yet:** the review screen and the student screens have no Figma. A left-menu layout for the student (chat → feedback on a draft → submit), agreed in direction on 8 Dec, is not drawn.
+**Not designed yet:** the review screen and the student screens have no Figma. A left-menu layout for the student (chat → feedback on a draft → submit), agreed in direction on 8 Dec, is not drawn; the chat step is always shown.
 
 ## C5. Terminology
 
@@ -297,6 +303,8 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-29 | a student who used two draft checks and then submitted | the teacher opens the Student Dashboard | the LO row shows pre-check done and 2 drafts, and the usage export carries the same numbers [pre-submission; A1 events] |
 | AC-92 | a student who asked a question before submitting, then submitted and had feedback returned | the student opens Ask AI on the returned screen | the earlier question and its reply are in the same thread, above the new messages [typed question] |
 | AC-93 | a tenant with a draft cap of 3 and a student who has used 3 draft checks | the student types a question before submitting | the question is answered; the draft-check count stays at 3 [typed question; pre-submission] |
+| AC-103 | an LO with pre-submission feedback on | generating feedback on a draft fails | the student sees "Please try again" and can ask again; the attempt is logged as failed [pre-submission; failure] |
+| AC-104 | an LO whose Due date has passed, not submitted | the student tries to type a question before submitting | the question box is closed; Ask AI on returned feedback is unaffected [typed question] |
 
 ### C6.4 Generation and the feedback itself
 
@@ -311,6 +319,9 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-36 | a Failed submission | the teacher writes the feedback by hand (or edits a partial draft) and returns it | the student receives it as a normal return; the submission is logged as teacher-written [generation fails] |
 | AC-37 | a rubric edited after drafts exist | a new submission is generated | it uses the edited rubric; existing drafts and returned comments are unchanged and not retro-tagged [rubric edited] |
 | AC-97 | an LO whose rubric states a rule for the task (for example *do not use functions*) | the student asks Ask AI, before submitting or after return, how to do the task | the reply suggests nothing the rule forbids; where general advice and the rubric's rule differ, the rubric's rule is followed [no answers] |
+| AC-105 | a .pptx whose speaker notes hold the analysis | feedback is generated | the notes are read with the slides; a point made only in the notes is not reported as missing [submission formats] |
+| AC-106 | an .xlsx with several sheets | feedback is generated | every comment that refers to a cell, table or chart names the sheet it is on, never a page number [feedback shape] |
+| AC-107 | a Word or PDF document of 60 pages, under 100 MB | the student uploads and submits it | it is accepted and feedback is generated; no page or length limit is applied [submission formats] |
 
 ### C6.5 Review and return (Back Office)
 
@@ -328,6 +339,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-47 | an LO with teacher review off | the due date passes | every draft is returned automatically; rows carry the Auto-returned chip in Submission Grading and on the Student Dashboard but not in the Group Dashboard matrix; the returned screen is titled "Feedback on your submission" with no teacher name and no note card [review off] |
 | AC-48 | a review screen | the teacher presses Highlight for class with a reason | ★ shows before the ID in the tables with a Highlighted-only filter option, the ★ count appears in the Group Dashboard LO header, the reason appears under the LO on the Student Dashboard and as a ★ line in the student's teacher-note card [highlight] |
 | AC-49 | the feature flag turned off mid-term | a teacher opens Submission Grading | drafts already generated are still reviewable and returnable; no new generation starts; the student upload entry point is hidden [disabled mid-term] |
+| AC-108 | a submitted file of any accepted type | the teacher opens it on the review screen | the original file is shown as submitted, beside the comments, and can be downloaded [review] |
 
 ### C6.6 Resubmission
 
@@ -384,7 +396,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-76 | an LO with scoring on and a maximum score | a submission's draft is generated | the draft carries one proposed total between 0 and the maximum; no criterion carries a value [total score] |
+| AC-76 | an LO with scoring on and the maximum left at its default of 100 | a submission's draft is generated | the draft carries one proposed total between 0 and 100; no criterion carries a value [total score] |
 | AC-77 | a draft on the review screen | the teacher changes the total | the total is marked teacher-set and every comment is unchanged [total score] |
 | AC-78 | a draft where the AI left the total empty | the teacher presses Approve and return | the return is refused and the empty total is pointed out; after a value is entered the return succeeds [total score] |
 | AC-79 | a returned submission whose total the teacher changed | the log is read | the submission carries the proposed value, the final value and an edited flag set to true [total score; A1 event] |
@@ -392,6 +404,9 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
 | AC-95 | an LO with returned, scored submissions | the teacher exports results | each submission's row carries the final total and the maximum [total score; export module] |
 | AC-96 | an LO with scoring on, one submission file and one rubric version | the draft is generated 10 times for that same file | the proposed totals stay within the tolerance set for the release (Env value, to be fixed by the Tech Lead from a measured baseline before UAT), and the spread measured is reported to the client [total score] |
+| AC-100 | an LO with teacher review off | the teacher opens the Add LO dialog or the Settings tab | the Scoring switch is off and cannot be turned on; turning teacher review off on an LO with scoring on turns scoring off [total score] |
+| AC-101 | a returned, scored submission | the student opens the returned feedback | the total and the maximum are shown with the feedback; before return the student sees no score on any screen [total score] |
+| AC-102 | a student who asked for feedback on a draft twice and replaced the file once | the work is submitted to the teacher | one total is proposed, for the final submission only; no draft and no earlier version carries a total [total score] |
 
 **Still owed before QA writes the plan:** the latency and throughput targets confirmed by the Tech Lead (AC-58, AC-59); the tolerance in AC-96; the task set-up screen for the ask-back mode.
 
@@ -419,19 +434,12 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 
 | # | Open point | Owner |
 |---|---|---|
-| 1 | Where the LO's maximum score comes from: typed by the teacher, or read from the rubric | James Sim |
-| 2 | Whether the student sees the total score | James Sim, Hinano Matsushita |
-| 3 | Default of the Scoring setting, and scoring with teacher review off | James Sim, Takuya Homma |
-| 4 | The total score in the March release | James Sim, Koki Misawa |
-| 5 | The tolerance in AC-96 | Tech Lead |
-| 6 | Whether a student may submit again after feedback is returned | James Sim |
-| 7 | The student's left-menu flow (chat → feedback on a draft → submit) and hiding the chat step per LO | James Sim |
-| 8 | Failure of feedback before submission: the student's message and the failure log | James Sim, Tech Lead |
-| 9 | Whether PowerPoint speaker notes are read | Tech Lead |
-| 10 | Viewing the original submitted file in place on the review screen (download is in the menu) | James Sim |
-| 11 | Length limit for long documents (theses) | Tech Lead |
-| 12 | Whether typed questions stop at the Target deadline or the Due date | James Sim |
-| 13 | Excel feedback always naming the sheet | Tech Lead |
+| 1 | Whether Scoring is on or off by default for a new LO | James Sim |
+| 2 | The tolerance in AC-96 (how far the proposed total may vary for the same file) | Tech Lead |
+| 3 | The student's left-menu layout (chat → feedback on a draft → submit) is to be drawn | James Sim |
+| 4 | Latency for long documents and for decks with speaker notes, against the 60-second target | Tech Lead |
+
+**Closed on 10 Dec (PM):** the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet.
 
 ---
 
@@ -439,7 +447,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 
 - [ ] Tech Lead named; T-shirt size obtained
 - [ ] C8 targets validated by the Tech Lead
-- [ ] Open points 1 to 4 closed (they change the review screen and the returned screen)
+- [x] Scoring rules decided (10 Dec)
 - [ ] Review screen and student screens designed in Figma
 - [ ] Biz sign-off recorded (Takuya Homma)
 - [ ] Feature flag registered
