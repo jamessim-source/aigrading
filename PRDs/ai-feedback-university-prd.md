@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.48 | James Sim (drafted with Claude) | **AC-96 is a measurement, not a gate** (PM, 10 Dec): with one scoring run per submission no tolerance is needed; the spread over 10 runs is measured before UAT and reported to the client | Draft | — |
 | 2026-12-10 | v1.47 | James Sim (drafted with Claude) | **Thirteen open points ruled on** (PM, 10 Dec): maximum score 100 by default; the student sees the total only with returned feedback; no scoring with teacher review off; scoring on the final submission only; resubmission after return is next phase; chat step not hideable; "Please try again" on a failed draft check; speaker notes read; original file viewable in review; no length limit; typed questions stop at the Due date; Excel feedback names the sheet. AC-76 reworded; AC-100 to AC-108 added; C11.20 updated; C11.26 new. The two Confluence PRDs are published | Draft | — |
 | 2026-12-10 | v1.46 | James Sim (drafted with Claude) | **[S44] No. 14, bulk create: not in this release; a separate initiative to add the Feedback LO to the CSV import** (PM, 10 Dec). All thirteen unhandled items of [S44] now have a ruling. C11.25 | Draft | — |
 | 2026-12-10 | v1.45 | James Sim (drafted with Claude) | **[S44] No. 30, 31, 32 ruled** (PM, 10 Dec). Trial history carry-over is a migration task for the Kindai project, listed under E2; records-system integration and two-step grading kept in view, not built. C11.25, E2 | Draft | — |
@@ -1116,7 +1117,7 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-80 | a returned, scored submission | the teacher edits the rubric | the returned score is unchanged [total score] |
 | AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
 | AC-95 | an LO with returned, scored submissions | the teacher exports results | each submission's row carries the final total and the maximum [total score; export module] |
-| AC-96 | an LO with scoring on, one submission file and one rubric version | the draft is generated 10 times for that same file | the proposed totals stay within the tolerance set for the release (Env value, to be fixed by the TL from a measured baseline before UAT), and the spread measured is reported to the client [total score; [S44] No. 19] |
+| AC-96 | an LO with scoring on, one submission file and one rubric version | before UAT, the draft is generated 10 times for that same file | the spread of the proposed totals (lowest, highest, median) is measured and reported to the client; there is no pass or fail threshold, because a submission is scored once and the teacher sets the final score [total score; measurement, not a gate] |
 | AC-100 | an LO with teacher review off | the teacher opens the Add LO dialog or the Settings tab | the Scoring switch is off and cannot be turned on; turning teacher review off on an LO with scoring on turns scoring off [total score] |
 | AC-101 | a returned, scored submission | the student opens the returned feedback | the total and the maximum are shown with the feedback; before return the student sees no score on any screen [total score] |
 | AC-102 | a student who asked for feedback on a draft twice and replaced the file once | the work is submitted to the teacher | one total is proposed, for the final submission only; no draft and no earlier version carries a total [total score] |
@@ -1694,7 +1695,7 @@ Asked in session as the questions the readiness gate still carried; answered by 
 
 ### C11.20 Scoring — the decisions of 18 Nov and 10 Dec and what they leave open
 
-**Decided (PM, 10 Dec):** scoring is **one total score after submission**; the score per criterion is withdrawn (C2, C3, C6.11; [S44] No. 1 and the 8 Dec meeting). This closes SC1 as far as criteria go, and SC4 (no score on draft feedback). **Decided (PM, 10 Dec, second round):** the maximum is 100 by default; the student sees the total only with the returned feedback (closes SC2); no scoring when teacher review is off (closes SC3); the total is proposed for the final submission only. Still open: whether Scoring is on or off by default for a new LO (SC7), SC5, SC6, and the tolerance in AC-96.
+**Decided (PM, 10 Dec):** scoring is **one total score after submission**; the score per criterion is withdrawn (C2, C3, C6.11; [S44] No. 1 and the 8 Dec meeting). This closes SC1 as far as criteria go, and SC4 (no score on draft feedback). **Decided (PM, 10 Dec, second round):** the maximum is 100 by default; the student sees the total only with the returned feedback (closes SC2); no scoring when teacher review is off (closes SC3); the total is proposed for the final submission only. Still open: whether Scoring is on or off by default for a new LO (SC7), SC5, SC6. No tolerance on the proposed total: a submission is scored once and the teacher sets the final score, so AC-96 is a measurement reported to the client, not a gate (PM, 10 Dec).
 
 **Earlier (PM, 18 Nov), superseded where it says *per criterion*:** the no-score rule is reversed. The Feedback LO carries a score per criterion, proposed by the AI, editable by the teacher, with a calculated total (C2, C3, C6.11). Basis: 1.14 and U38.
 
@@ -1783,7 +1784,7 @@ Not yet ruled on: the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
 | 2 | Whether the student sees the total | **Yes, only with the returned feedback** | AC-101 |
 | 3 | Scoring with teacher review off | **No scoring when teacher review is off** | AC-100 |
 | 4 | The total score in the release | **In; shown with the returned feedback** | C6.11 |
-| 5 | Tolerance in AC-96 | **Scoring runs only on the final submission to the teacher**; the tolerance figure itself is still the Tech Lead's | AC-102, AC-96 |
+| 5 | Tolerance in AC-96 | **Scoring runs only on the final submission to the teacher**, so no tolerance is set; AC-96 becomes a measurement reported to the client | AC-102, AC-96 |
 | 6 | Submitting again after feedback is returned | **Kept in view, next phase.** In this release a second submission exists only after Send back | AC-51, AC-52 |
 | 7 | Hiding the chat step per LO | **Not needed**; the chat step is always shown | — |
 | 8 | Failure of feedback before submission | **The student sees "Please try again"**; logged as failed | AC-103 |

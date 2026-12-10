@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10, revision 2 (from the working PRD v1.47) |
+| **Version** | 2026-12-10, revision 3 (from the working PRD v1.48) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -215,7 +215,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 | **Feature disabled mid-term** | No new generations. Drafts already generated can still be reviewed and returned. The upload entry point is hidden | |
 | **Model or prompt replaced** | Every feedback and dialogue carries the prompt and model version it was produced with; a change of either re-runs the response test before release | |
 | **LO type after creation** | Cannot be changed; shown as a locked field | |
-| **Configurable values** | Typed-question limit: Env 2,000 characters, Tenant override. Draft-check cap: Env unlimited, Tenant override. Feedback length and tone: Tenant. Retry count (2), verdict vocabulary, the 24 h notification: Env. Score tolerance for AC-96: Env | |
+| **Configurable values** | Typed-question limit: Env 2,000 characters, Tenant override. Draft-check cap: Env unlimited, Tenant override. Feedback length and tone: Tenant. Retry count (2), verdict vocabulary, the 24 h notification: Env. | |
 
 **Edge-case checklist**
 
@@ -403,12 +403,12 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-80 | a returned, scored submission | the teacher edits the rubric | the returned score is unchanged [total score] |
 | AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
 | AC-95 | an LO with returned, scored submissions | the teacher exports results | each submission's row carries the final total and the maximum [total score; export module] |
-| AC-96 | an LO with scoring on, one submission file and one rubric version | the draft is generated 10 times for that same file | the proposed totals stay within the tolerance set for the release (Env value, to be fixed by the Tech Lead from a measured baseline before UAT), and the spread measured is reported to the client [total score] |
+| AC-96 | an LO with scoring on, one submission file and one rubric version | before UAT, the draft is generated 10 times for that same file | the spread of the proposed totals (lowest, highest, median) is measured and reported to the client; there is no pass or fail threshold, because a submission is scored once and the teacher sets the final score [total score; measurement, not a gate] |
 | AC-100 | an LO with teacher review off | the teacher opens the Add LO dialog or the Settings tab | the Scoring switch is off and cannot be turned on; turning teacher review off on an LO with scoring on turns scoring off [total score] |
 | AC-101 | a returned, scored submission | the student opens the returned feedback | the total and the maximum are shown with the feedback; before return the student sees no score on any screen [total score] |
 | AC-102 | a student who asked for feedback on a draft twice and replaced the file once | the work is submitted to the teacher | one total is proposed, for the final submission only; no draft and no earlier version carries a total [total score] |
 
-**Still owed before QA writes the plan:** the latency and throughput targets confirmed by the Tech Lead (AC-58, AC-59); the tolerance in AC-96; the task set-up screen for the ask-back mode.
+**Still owed before QA writes the plan:** the latency and throughput targets confirmed by the Tech Lead (AC-58, AC-59); the task set-up screen for the ask-back mode.
 
 ## C7. Integration and technical specs
 
@@ -435,11 +435,10 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | # | Open point | Owner |
 |---|---|---|
 | 1 | Whether Scoring is on or off by default for a new LO | James Sim |
-| 2 | The tolerance in AC-96 (how far the proposed total may vary for the same file) | Tech Lead |
-| 3 | The student's left-menu layout (chat → feedback on a draft → submit) is to be drawn | James Sim |
-| 4 | Latency for long documents and for decks with speaker notes, against the 60-second target | Tech Lead |
+| 2 | The student's left-menu layout (chat → feedback on a draft → submit) is to be drawn | James Sim |
+| 3 | Latency for long documents and for decks with speaker notes, against the 60-second target | Tech Lead |
 
-**Closed on 10 Dec (PM):** the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet.
+**Closed on 10 Dec (PM):** the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet; no tolerance on the proposed total, since a submission is scored once (AC-96 is a measurement reported to the client).
 
 ---
 
