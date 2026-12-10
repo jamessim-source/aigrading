@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10, revision 3 (from the working PRD v1.48) |
+| **Version** | 2026-12-10, revision 4 (from the working PRD v1.49) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -148,7 +148,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 - **A typed question before submitting.** It opens the LO's Ask AI chat, the same thread the student has after return. It is not a submission.
 - **AI feedback before submission.** Per-LO switch, default on; unlimited by default; never teacher-reviewed; never a submission.
 - **Teacher review.** Per-LO switch, default on. The queue is Course › Submission Grading filtered to the AI Feedback type.
-- **Total score after submission.** Per-LO setting, available only with teacher review on; maximum 100 by default. The AI proposes it on the final submission, the teacher sets it, and the student sees it with the returned feedback.
+- **Total score after submission.** Per-LO setting, on by default, available only with teacher review on; maximum 100 by default. The AI proposes it on the final submission, the teacher sets it, and the student sees it with the returned feedback.
 - **Resubmission after Send back.** When the teacher sends a submission back, the student submits again; the next returned feedback marks what was fixed.
 - **Dashboards and exports.** AI Feedback data in the Group and Student Dashboards; three export shapes.
 - **Ask-back dialogue mode** and **teacher-only import mode** (later release train; see E2).
@@ -198,7 +198,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 | **Teacher edits** | The teacher edits or deletes individual comments, edits the total score, and writes the note; an edited comment carries an edited mark | Logged as edited |
 | **Teacher dismisses or adds** | Dismiss with a reason (not an issue · too strict · wrong criterion · wrong location) or add a missed issue (passage, criterion, note). Both are stored as pending criteria changes on the LO; approving them creates rubric version n+1 | Past comments keep their version |
 | **Send back** | The submission goes back to the student for another submission; no feedback is shown | |
-| **Total score after submission** | Per-LO setting *Scoring*, **available only when teacher review is on**. The maximum is **100 by default**. The AI proposes **one total** for the **final submission** only, with the draft the teacher reviews; drafts before submission and earlier versions are never scored. No value per criterion. The total is one editable field on the review screen; an edit marks it teacher-set. Approve and return records the value on screen as the teacher's score; the proposal is kept in the log. An empty total blocks return until the teacher enters one. Editing the score does not change comments, and the reverse. **The student sees the total only with the returned feedback** | Open: whether Scoring is on or off by default for a new LO (C10) |
+| **Total score after submission** | Per-LO setting *Scoring*, **available only when teacher review is on**. The maximum is **100 by default**. The AI proposes **one total** for the **final submission** only, with the draft the teacher reviews; drafts before submission and earlier versions are never scored. No value per criterion. The total is one editable field on the review screen; an edit marks it teacher-set. Approve and return records the value on screen as the teacher's score; the proposal is kept in the log. An empty total blocks return until the teacher enters one. Editing the score does not change comments, and the reverse. **The student sees the total only with the returned feedback** | **On by default** for a new LO |
 | **Teacher review off** | Feedback is returned automatically when the LO closes; rows carry an Auto-returned chip; the returned screen is titled "Feedback on your submission" with no teacher name and no note card | A tenant may lock review on. Scoring is not available with review off |
 | **Resubmission returned** | The comment cards carry a fixed-since-last-time chip on resolved points and a new-comment chip on the rest; tables show a Resubmitted chip | In this release only after Send back; submitting again after feedback is returned is next phase |
 | **Highlight for class** | The teacher marks a submission as an example with a few-word reason; ★ in the tables, the dashboards and the student's note card | Not a score or a ranking |
@@ -267,7 +267,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-3 | an LO with a generated rubric and a new attachment added | the teacher presses Generate again | the rubric is regenerated from all attachments, keeping every criterion the teacher edited or added; the previous text is not copied as "existing rubric content" [criteria fidelity] |
 | AC-4 | an LO with attachments and no rubric | the teacher presses Generate | a rubric is written from the attachments and shown for the teacher to edit before the LO can be published [criteria fidelity] |
 | AC-5 | the Add LO dialog and the LO's Settings tab | the teacher reads every setting | there is no control for how much the AI gives away; no answer-level field exists at LO, tenant or environment level [no answers] |
-| AC-6 | the Add LO dialog | the teacher leaves teacher review and pre-submission feedback untouched | review = on and pre-submission feedback = on are saved [review-off row; pre-submission] |
+| AC-6 | the Add LO dialog | the teacher leaves teacher review, pre-submission feedback and scoring untouched | review = on, pre-submission feedback = on and scoring = on are saved [review-off row; pre-submission; total score] |
 | AC-7 | a tenant that has locked teacher review on | a teacher opens the LO settings | the teacher-review switch is disabled and reads as locked [review-off row] |
 | AC-8 | a published LO whose Start date has passed, inside the course period | a student opens the course | the LO is clickable and on the To-do [publish row; dates] |
 | AC-9 | a Feedback LO with no dates set | the teacher presses Publish | the LO is published; students see it from publication and it does not close until a Due date is set [publish row; dates] |
@@ -434,11 +434,10 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 
 | # | Open point | Owner |
 |---|---|---|
-| 1 | Whether Scoring is on or off by default for a new LO | James Sim |
-| 2 | The student's left-menu layout (chat → feedback on a draft → submit) is to be drawn | James Sim |
-| 3 | Latency for long documents and for decks with speaker notes, against the 60-second target | Tech Lead |
+| 1 | The student's left-menu layout (chat → feedback on a draft → submit) is to be drawn | James Sim |
+| 2 | Latency for long documents and for decks with speaker notes, against the 60-second target | Tech Lead |
 
-**Closed on 10 Dec (PM):** the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet; no tolerance on the proposed total, since a submission is scored once (AC-96 is a measurement reported to the client).
+**Closed on 10 Dec (PM):** Scoring is on by default for a new LO; the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet; no tolerance on the proposed total, since a submission is scored once (AC-96 is a measurement reported to the client).
 
 ---
 
