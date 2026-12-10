@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10, revision 10 (from the working PRD v1.55) |
+| **Version** | 2026-12-10, revision 11 (from the working PRD v1.56) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -142,8 +142,8 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 **In scope**
 
 - **Rubric.** One rubric per LO, generated from the teacher's uploaded material and edited by the teacher in place. No separate evaluation-items list.
-- **Attachments as context.** Up to 10 files per LO (PDF, Excel, CSV, Word, PowerPoint). They are sent to the AI with each submission; a teacher who wants lecture material or house rules used attaches the material or writes the rule into the rubric.
-- **Submission.** PDF, Word, Excel and PowerPoint as they are (no export-to-PDF step), and photos of handwritten pages kept in page order. On the app and on the learner web alike.
+- **Attachments as context.** Up to 10 files per LO (PDF, XLSX/XLS, CSV, DOCX/DOC, PPTX/PPT), added by multi-select in the file selector or by dragging several files in. They are sent to the AI with each submission; a teacher who wants lecture material or house rules used attaches the material or writes the rule into the rubric.
+- **Submission.** PDF, Word (.docx/.doc), Excel (.xlsx/.xls) and PowerPoint (.pptx/.ppt) as they are, up to 100 MB per file (no export-to-PDF step), and up to 10 photos of handwritten pages kept in the order they were taken. On the app and on the learner web alike.
 - **A typed question before submitting.** It opens the LO's Ask AI chat, the same thread the student has after return. It is not a submission.
 - **AI feedback before submission.** Per-LO switch, default on; unlimited by default; never teacher-reviewed; never a submission.
 - **Teacher review.** Per-LO switch, default on. The queue is Course › Submission Grading filtered to the AI Feedback type. The teacher edits or deletes the draft comments, sets the total, and returns. With review off, the student gets AI feedback only, sees it at once and can submit again for more.
@@ -211,7 +211,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 | **Early return** | A teacher may approve and return a reviewed draft before the deadline | |
 | **Model or prompt replaced** | Every feedback and chat reply carries the prompt and model version it was produced with; a change of either re-runs the response test before release | |
 | **LO type after creation** | Cannot be changed; shown as a locked field | |
-| **Configurable values** | Typed-question limit: Env 2,000 characters, Tenant override. Draft-check cap: Env unlimited, Tenant override. Feedback length and tone: Tenant. Verdict vocabulary, the 24 h notification: Env. | |
+| **Configurable values** | Typed-question limit: Env 2,000 characters, Tenant override. Draft-check cap: Env unlimited, Tenant override. Feedback length and tone: Tenant. Verdict vocabulary: Env. | |
 
 **Edge-case checklist**
 
@@ -259,8 +259,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 |---|---|---|---|
 | AC-1 | a teacher with edit rights on a course | they add an LO and choose the type AI Feedback | the LO is created **Unpublished**; the type field is locked on later edits [LO type fixed; publish row] |
 | AC-2 | an AI Feedback LO with a generated rubric | the teacher adds, renames or deletes criteria and presses Regenerate | every criterion the teacher edited or added is still present with its title and position unchanged; none is merged or dropped [criteria fidelity] |
-| AC-3 | an LO with a generated rubric and a new attachment added | the teacher presses Generate again | the rubric is regenerated from all attachments, keeping every criterion the teacher edited or added; the previous text is not copied as "existing rubric content" [criteria fidelity] |
-| AC-4 | an LO with attachments and no rubric | the teacher presses Generate | a rubric is written from the attachments and shown for the teacher to edit before the LO can be published [criteria fidelity] |
+| AC-3 | an LO with a generated rubric or no rubric, and up to 10 attachments added (PDF, XLSX/XLS, CSV, DOCX/DOC, PPTX/PPT; multi-select in the file selector or several files dragged in) | the teacher presses Generate or Generate again | the rubric is generated from all attachments [criteria fidelity] |
 | AC-5 | the Add LO dialog and the LO's Settings tab | the teacher reads every setting | there is no control for how much the AI gives away; no answer-level field exists at LO, tenant or environment level [no answers] |
 | AC-6 | the Add LO dialog | the teacher leaves teacher review, pre-submission feedback and scoring untouched | review = on, pre-submission feedback = on and scoring = on are saved [review-off row; pre-submission; total score] |
 | AC-7 | a tenant that has locked teacher review on | a teacher opens the LO settings | the teacher-review switch is disabled and reads as locked [review-off row] |
@@ -274,13 +273,13 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-13 | an LO that opens now | the start time passes | the LO appears on the To-do with the Feedback icon and the student receives one notification; a second notification arrives 24 h before the due date [start-date row] |
-| AC-14 | an LO accepting files | the student uploads a .pdf, .docx, .xlsx or .pptx | the file is accepted as it is, without an export-to-PDF step, on the app and on the learner web alike [submission formats] |
-| AC-15 | an LO accepting photos | the student picks several photos | they are kept in the picked order as pages and can be reordered before submitting [submission formats] |
+| AC-13 | an LO that opens now | the start time passes | the LO appears on the learner app LO list with the Feedback icon [start-date row] |
+| AC-14 | an LO accepting photos and files | the student uploads a .pdf, .docx/.doc, .xlsx/.xls or .pptx/.ppt of up to 100 MB | the file is accepted as it is, without an export-to-PDF step, on the app and on the learner web alike [submission formats] |
+| AC-15 | an LO accepting photos | the student takes up to 10 photos | they are kept in the order taken before submitting [submission formats] |
 | AC-16 | photographed or handwritten pages | the pages are read | the read-check screen shows the recognised text with low-confidence spans marked unconfirmed; tapping one offers candidates and a free correction [OCR uncertainty] |
 | AC-17 | a read-check with one span left unconfirmed | feedback is generated | no typo, format or character-count finding is raised on that span [OCR uncertainty] |
 | AC-18 | a corrupt, password-protected or oversized file | the student uploads it | the upload is rejected with a plain message naming the file (and the limit, if size); nothing is submitted and no generation starts [unreadable upload] |
-| AC-19 | a Feedback LO not yet submitted | the student types a question about the assignment and sends it | the AI replies with a pointer or a question back, using the LO's material and rubric, and never with the answer; a counter shows characters against the tenant limit (Env default 2,000) [typed question; no answers] |
+| AC-19 | a Feedback LO not yet submitted | the student types a question about the assignment and sends it | the AI replies with a pointer or a question back, using the LO's material and rubric, and never with the answer; a counter shows characters used against the tenant limit (Env default 2,000) and input stops at the limit [typed question; no answers] |
 | AC-20 | a student who has asked three questions and not uploaded anything | the teacher opens Submission Grading and the dashboards | the student is still Not submitted; the questions appear in the student's chat record and in the Chat and feedback export [typed question] |
 | AC-21 | the assignment screen | the student looks for a way to submit typed text as their answer | none exists; a submission is a file or photos [typed question; submission formats] |
 | AC-22 | a submission before the Due date | the student replaces the file or pages | the latest replacement is the current submission; earlier ones are kept as versions visible to the teacher; no cap on replacements; a passed Target deadline does not stop it [student keeps replacing] |
@@ -396,6 +395,8 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | 2 | **No failed submissions.** No Failed status is shown (PM, 10 Dec). How the engine guarantees a draft for every submission: retries, and what alerts the team when a draft is late | Tech Lead |
 
 **Closed on 10 Dec (PM):** Scoring is on by default for a new LO; the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet; no tolerance on the proposed total, since a submission is scored once (AC-96 is a measurement reported to the client).
+
+**Closed on 10 Dec (PM, alignment with PBT-4075):** the ticket's Set-up and Submitting wording is used, except for LO dates, where this PRD's AC-9 and AC-11 stand. Attachments: up to 10, multi-select or drag and drop, older Office formats included (AC-3; AC-4 merged into it). Student files: .doc, .xls and .ppt accepted too, 100 MB per file (AC-14). Photos: up to 10, in the order taken, no reordering (AC-15). No notification criterion when an LO opens or before the Due date (AC-13).
 
 **Closed on 10 Dec (PM, third round):** no failed submissions (AC-34 removed, no Failed status); no resubmission to the teacher (AC-51 removed); with teacher review off the LO gives AI feedback only, which the student sees and can submit again to refine (AC-109).
 
