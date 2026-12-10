@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.46 | James Sim (drafted with Claude) | **[S44] No. 14, bulk create: not in this release; a separate initiative to add the Feedback LO to the CSV import** (PM, 10 Dec). All thirteen unhandled items of [S44] now have a ruling. C11.25 | Draft | — |
 | 2026-12-10 | v1.45 | James Sim (drafted with Claude) | **[S44] No. 30, 31, 32 ruled** (PM, 10 Dec). Trial history carry-over is a migration task for the Kindai project, listed under E2; records-system integration and two-step grading kept in view, not built. C11.25, E2 | Draft | — |
 | 2026-12-10 | v1.44 | James Sim (drafted with Claude) | **[S44] No. 29, pre-submission estimate as a level: kept in view, handled by prompt tuning if wanted** (PM, 10 Dec). C11.25 | Draft | — |
 | 2026-12-10 | v1.43 | James Sim (drafted with Claude) | **[S44] No. 27, cross-submission review: kept in view for the next phase if more demand** (PM, 10 Dec). C11.25 | Draft | — |
@@ -1744,13 +1745,14 @@ Asked in session as the questions the readiness gate still carried; answered by 
 
 ### C11.25 The Kindai full-rollout requirements sheet [S44] — the PM's rulings of 10 Dec
 
-The sheet lists 32 open requirements for Kindai's April rollout. Compared with this PRD on 9 Dec, thirteen were not handled. The PM ruled on twelve:
+The sheet lists 32 open requirements for Kindai's April rollout. Compared with this PRD on 9 Dec, thirteen were not handled. The PM ruled on all thirteen:
 
 | [S44] No. | Requirement | Ruling (PM, 10 Dec) | Where |
 |---|---|---|---|
 | 1 | Grading after submission | **A total score after submission; no score per criterion** | C2, C3, C6.11 |
 | 10 | Feedback grounded in lecture materials, loaded once per course | **Kept in view, not built.** A teacher who needs it attaches the material in the Add LO / rubric dialog; the attachments are sent to the AI with each submission | C3 *Criteria fidelity*; closes T11 for this release |
 | 13 | Subject- and teacher-specific rules | **Kept in view, not built.** The teacher writes such rules into the rubric | C3 *Criteria fidelity* |
+| 14 | Bulk create assignments, including attachments | **Not in this release. A separate initiative: add the Feedback LO to the existing content CSV import** (PM, 10 Dec). Until then a large batch is imported by the tech team as in the trial (LT-114023) | — |
 | 17 | Maths display and stray `$` | **A general bug, not a requirement of this PRD.** The fix applies to every interface (LT-116820) | — |
 | 19 | Score consistency for the same submission | **Acceptance criterion** | AC-96 |
 | 22 | The chat follows the assignment's rules | **Acceptance criterion** | AC-97 |
@@ -1761,7 +1763,7 @@ The sheet lists 32 open requirements for Kindai's April rollout. Compared with t
 | 31 | Send grades to the student records system | **Kept in view, not built.** Which system this is at Kindai is not known; the scores export covers it for now | AC-95 |
 | 32 | Two-step grading (a grader marks, the course lead finalises) | **Kept in view, not built**: too complex for this release | — |
 
-Not yet ruled on: No. 14 (bulk create assignments), and the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
+Not yet ruled on: the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
 
 ## C12. Scope confirmations — the PM's answers to Part C's open questions (22 Sep 2026)
 
