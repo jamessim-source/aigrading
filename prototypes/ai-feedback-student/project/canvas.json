@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-09T02:57:10Z"
+    "at": "2026-12-10T04:51:32Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -1833,7 +1833,7 @@
       "y": 6360,
       "w": 640,
       "maxH": 460,
-      "text": "N3: Add LO opened from a topic row. One dialog: LO type (click it for the picker; the flow is generic, AI Feedback is the first type enabled), name, description, where it is added, the three dates with what each one does, and the main switches. Confirm creates the LO unpublished and continues to the existing LO content board (T3: material, evaluation items, rubric). Moodle sets its dates on the assignment form in the same way ('Allow submissions from', 'Due date', 'Cut-off date'). The contents of the AI Feedback form itself were not discussed on 19 Nov; the mandatory uploads and instructions of 12 Nov stay on T3. REMOVED 30 Nov (PM comment): the Accept resubmission switch. There is no resubmission setting on the LO; whether a student may submit again before the end date is then a fixed rule, not yet confirmed. RENAMED 30 Nov (PM: follow the study plan's date names): Start date, Target deadline (was Due: the date students are asked to submit by; later work is marked late) and Due date (was End: submissions close). These are the study plan item's own names."
+      "text": "N3: Add LO opened from a topic row. One dialog: LO type (click it for the picker; the flow is generic, AI Feedback is the first type enabled), name, description, where it is added, the three dates with what each one does, and the main switches. Confirm creates the LO unpublished and continues to the existing LO content board (T3: material, evaluation items, rubric). Moodle sets its dates on the assignment form in the same way ('Allow submissions from', 'Due date', 'Cut-off date'). The contents of the AI Feedback form itself were not discussed on 19 Nov; the mandatory uploads and instructions of 12 Nov stay on T3. REMOVED 30 Nov (PM comment): the Accept resubmission switch. There is no resubmission setting on the LO; whether a student may submit again before the end date is then a fixed rule, not yet confirmed. CHANGED 10 Dec (PM): the Scoring switch is a total score after submission, not a score per criterion. The AI proposes one total with the draft and the teacher edits it before return. RENAMED 30 Nov (PM: follow the study plan's date names): Start date, Target deadline (was Due: the date students are asked to submit by; later work is marked late) and Due date (was End: submissions close). These are the study plan item's own names."
     },
     "t19": {
       "x": 27360,

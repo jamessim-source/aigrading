@@ -8079,7 +8079,7 @@ NF_JA = dict(
     nf_course_period="コース期間", nf_course_period_v="2026/10/01 – 2027/01/29", nf_cp_start="開始日", nf_cp_end="終了日", nf_cp_sv="2026/10/01", nf_cp_ev="2027/01/29", nf_dlg_dates="日付", nf_d_start="開始日", nf_d_due="目標期限", nf_d_end="終了日",
     nf_d_start_h="この日から生徒に表示されます", nf_d_due_h="生徒に示す締切です。これ以降の提出は「遅延」と表示されます", nf_d_end_h="この日時で提出を締め切ります。空欄の場合、期限後も提出を受け付けます",
     nf_d_start_v="2026/11/13 09:00", nf_d_due_v="2026/11/20 23:59", nf_d_end_v="2026/11/22 23:59",
-    nf_dlg_settings="設定", nf_sw=["先生の確認（返却前に先生が確認する）", "提出前のAIフィードバック", "採点（観点ごとの点数）"],
+    nf_dlg_settings="設定", nf_sw=["先生の確認（返却前に先生が確認する）", "提出前のAIフィードバック", "採点（提出後の合計点）"],
     nf_dlg_next="確定すると、LOは非公開で作成され、教材・評価項目の設定に進みます。", nf_confirm="確定",
     nf_types=["PDF", "動画", "クイズ", "AIフィードバック", "類題演習"],
     nf_lo="第7回 演習レポート", nf_lo_crumb="シラバス", nf_edit_lo="LOを編集", nf_review="提出物を確認",
@@ -8104,7 +8104,7 @@ NF_EN = dict(
     nf_course_period="Course period", nf_course_period_v="2026/10/01 – 2027/01/29", nf_cp_start="Start date", nf_cp_end="End date", nf_cp_sv="2026/10/01", nf_cp_ev="2027/01/29", nf_dlg_dates="Dates", nf_d_start="Start date", nf_d_due="Target deadline", nf_d_end="Due date",
     nf_d_start_h="Students see the LO from this date", nf_d_due_h="The deadline shown to students. Later submissions are marked late", nf_d_end_h="Submissions close at this time. Leave blank to keep accepting late work",
     nf_d_start_v="2026/11/13, 09:00", nf_d_due_v="2026/11/20, 23:59", nf_d_end_v="2026/11/22, 23:59",
-    nf_dlg_settings="Settings", nf_sw=["Teacher review (the teacher checks before it is returned)", "AI feedback before submission", "Scoring (a score per criterion)"],
+    nf_dlg_settings="Settings", nf_sw=["Teacher review (the teacher checks before it is returned)", "AI feedback before submission", "Scoring (a total score after submission)"],
     nf_dlg_next="On Confirm the LO is created unpublished and you continue to its material and evaluation items.", nf_confirm="Confirm",
     nf_types=["PDF", "Video", "Quiz", "AI Feedback", "Similar questions practice"],
     nf_lo="Session 7 exercise report", nf_lo_crumb="Syllabus", nf_edit_lo="Edit LO", nf_review="Review submissions",
@@ -8940,6 +8940,7 @@ TNOTES["t16"] = "NEW COURSE FLOW, N1 to N4 (PM, 27 Nov: redraw the new course fl
 TNOTES["t17"] = "N2: the Syllabus tab with the tree. Click Edit dates to turn the three date columns into inputs (Save shows the confirmation). Click Friday class to see the dates that class actually has: the Session 7 exercise report carries a class override, one day later. Add LO on a topic row opens N3; the name of an AI Feedback LO opens N4. STILL OPEN FROM 19 NOV, not decided here: the final label (Syllabus or Curriculum); whether completion and scores sit on this tab or a second tab (drawn on the same tab, Bunsuke's preference); how the date columns and the per-class and per-student overrides are laid out (drawn as a 'Show dates for' selector plus an override chip); whether a study plan is created automatically when an LO is created; where the dates appear in the learner app."
 TNOTES["t18"] = "N3: Add LO opened from a topic row. One dialog: LO type (click it for the picker; the flow is generic, AI Feedback is the first type enabled), name, description, where it is added, the three dates with what each one does, and the main switches. Confirm creates the LO unpublished and continues to the existing LO content board (T3: material, evaluation items, rubric). Moodle sets its dates on the assignment form in the same way ('Allow submissions from', 'Due date', 'Cut-off date'). The contents of the AI Feedback form itself were not discussed on 19 Nov; the mandatory uploads and instructions of 12 Nov stay on T3."
 TNOTES["t18"] = TNOTES["t18"] + " REMOVED 30 Nov (PM comment): the Accept resubmission switch. There is no resubmission setting on the LO; whether a student may submit again before the end date is then a fixed rule, not yet confirmed."
+TNOTES["t18"] = TNOTES["t18"] + " CHANGED 10 Dec (PM): the Scoring switch is a total score after submission, not a score per criterion. The AI proposes one total with the draft and the teacher edits it before return."
 TNOTES["t19"] = "N4: an LO opened from the tree. Its start, due and end; submitted, returned and average score; and the students with class, status, submitted time, score and the due date each one actually has. Friday-class students show the class override; one student shows a personal extension (the ⋮ menu on a row offers 'Change dates for this student'). Use the class buttons to filter. Review / View go to the existing review board (T12). The score column follows the 18 Nov decision to score per criterion; whether students see the score is still open (PRD C11.20)."
 for _i, _k in enumerate(["t16", "t17", "t18", "t19"]):
     notes[_k] = {"x": (15 + _i) * (TW + TGAP), "y": TROW_Y["ja"] + TH + 60, "w": TNW, "maxH": 460, "text": TNOTES[_k]}

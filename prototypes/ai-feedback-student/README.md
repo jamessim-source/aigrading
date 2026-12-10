@@ -541,3 +541,8 @@ The course Start–End (the top of the date hierarchy on H1) is shown beside the
 - Start date and Due date decide only whether a visible LO can be opened and submitted. This replaces the earlier reading that Start date also shows the LO.
 - "What a student gets" resolves visibility first (course period, then LO availability), then the open-and-submit window (student, class, LO).
 - Raised by Diem Quynh in the 8 Dec feedback meeting. The PRD's dates section is not yet reworded to match.
+
+## 10 Dec — Scoring is a total score after submission
+
+- N3 (Add LO): the Scoring switch now reads "a total score after submission", not a score per criterion.
+- PRD v1.42: C6.11 rewritten for one total (AC-76 to AC-80, AC-94, AC-95); AC-96 (score consistency) and AC-97 (the chat follows the rubric's rules) added; C11.25 records the rulings on the Kindai full-rollout requirements sheet.
