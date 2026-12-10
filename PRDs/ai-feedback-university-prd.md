@@ -1752,7 +1752,7 @@ The sheet lists 32 open requirements for Kindai's April rollout. Compared with t
 | 1 | Grading after submission | **A total score after submission; no score per criterion** | C2, C3, C6.11 |
 | 10 | Feedback grounded in lecture materials, loaded once per course | **Kept in view, not built.** A teacher who needs it attaches the material in the Add LO / rubric dialog; the attachments are sent to the AI with each submission | C3 *Criteria fidelity*; closes T11 for this release |
 | 13 | Subject- and teacher-specific rules | **Kept in view, not built.** The teacher writes such rules into the rubric | C3 *Criteria fidelity* |
-| 14 | Bulk create assignments, including attachments | **Not in this release. A separate initiative: add the Feedback LO to the existing content CSV import** (PM, 10 Dec). Until then a large batch is imported by the tech team as in the trial (LT-114023) | — |
+| 14 | Bulk create assignments, including attachments | **Not in this release. A separate initiative: add the Feedback LO to the existing content CSV import** (PM, 10 Dec; Jira PBT-4481). Until then a large batch is imported by the tech team as in the trial (LT-114023) | — |
 | 17 | Maths display and stray `$` | **A general bug, not a requirement of this PRD.** The fix applies to every interface (LT-116820) | — |
 | 19 | Score consistency for the same submission | **Acceptance criterion** | AC-96 |
 | 22 | The chat follows the assignment's rules | **Acceptance criterion** | AC-97 |
