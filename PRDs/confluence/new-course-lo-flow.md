@@ -257,7 +257,7 @@ The Figma file has 30 Back Office screens for the same flow. Differences already
 
 Changed from the criteria as first written in PBT-4075: **AC-81** (an LO before its Start date is listed and cannot be opened; it was "not shown") and **AC-91** (LO availability hides the LO; the earlier rule that study plan dates and LO dates both apply was withdrawn on 9 Dec). **AC-98** and **AC-99** are new. All four follow the hierarchy of dates as revised on 9 Dec and are to be confirmed by the PM.
 
-Criteria for publishing an LO and for the Add LO dialog's date fields (AC-8 to AC-11), and for late submission (AC-23, AC-24, AC-46), are in the AI Feedback LO v2 PRD.
+Criteria for publishing an LO and for the Add LO dialog's date fields (AC-8 to AC-11), and for a passed Due date and a student's own Due date (AC-23, AC-24), are in the AI Feedback LO v2 PRD.
 
 ## C7. Integration and technical specs
 
