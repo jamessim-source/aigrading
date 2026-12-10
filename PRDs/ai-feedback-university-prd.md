@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.54 | James Sim (drafted with Claude) | **PM's review of the PBT-4075 criteria AC-20 to AC-49** (10 Dec; C11.27). Replacement runs until the Due date, not the Target deadline (AC-22, AC-50); a past-due LO is greyed out (AC-23); no Dismiss action, no added missed issue, no rubric versions from review (AC-41 to AC-43 removed); Send back removed (AC-44); Highlight for class removed (AC-48); with teacher review off nothing is returned (AC-47 removed); AC-35, AC-36, AC-46, AC-49 removed. Three open points raised by the removals. The rules of C3 and the older sections that describe the removed features are superseded by C11.27 | Draft | — |
 | 2026-12-10 | v1.53 | James Sim (drafted with Claude) | **Score per criterion moved from withdrawn to kept in view** (PM, 10 Dec: *remove the score per criterion requirement in the jira ticket and move it to KIV in the PRDs*). Not in this release and not scheduled; the release carries one total score (C6.11). The 18 Nov criteria are kept in the Confluence PRD, section C12, without numbers, because AC-76 to AC-80 now belong to the total score. The *Score per criterion* criteria section is removed from PBT-4075. C2, C6.11, C11.20 | Draft | — |
 | 2026-12-10 | v1.52 | James Sim (drafted with Claude) | **Ask-back mode removed from scope; teacher-only import mode kept in view for Kindai's Correspondence Education Division** (PM, 10 Dec). Ask-back is not a Kindai requirement (it came from the Okayama brief). A2, C6.9 and C6.10 marked; the Confluence PRD drops ask-back and moves teacher-only import to its own kept-in-view section (C11); both are removed from PBT-4075, and the dates and classes criteria moved to PBT-4465 | Draft | — |
 | 2026-12-10 | v1.51 | James Sim (drafted with Claude) | **Student-facing Figma linked** (PM, 10 Dec): the page *Course new structure* of the AI Feedback LO file (node 120-3581) holds the student flow, the teacher's manual review and the dashboards. Corrects the earlier statement that Figma covered Back Office course set-up only. Read by layer names only; not yet reviewed against the PRD | Draft | — |
@@ -1015,8 +1016,8 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-19 | a Feedback LO not yet submitted | the student types a question about the assignment and sends it | the AI replies with a pointer or a question back, using the LO's material and rubric, and never with the answer; a counter shows characters against the tenant limit (Env default 2,000) [typed question; no answers] |
 | AC-20 | a student who has asked three questions and not uploaded anything | the teacher opens Submission Grading and the dashboards | the student is still Not submitted; the questions appear in the student's chat record and in the Chat and feedback export [typed question] |
 | AC-21 | the assignment screen | the student looks for a way to submit typed text as their answer | none exists; a submission is a file or photos [typed question; submission formats] |
-| AC-22 | a submission before the Target deadline | the student replaces the file, pages or text | the latest replacement is the current submission; earlier ones are kept as versions visible to the teacher; no cap on replacements [student keeps replacing] |
-| AC-23 | the due date has passed with no submission | the student opens the LO | the To-do shows it overdue in red and submitting is refused [due date passes] |
+| AC-22 | a submission before the Due date | the student replaces the file or pages | the latest replacement is the current submission; earlier ones are kept as versions visible to the teacher; no cap on replacements; a passed Target deadline does not stop it [student keeps replacing] |
+| AC-23 | the due date has passed with no submission | the student opens the LO | the LO is greyed out and submitting is refused [due date passes] |
 | AC-24 | a student whose due date the teacher extended | the student submits within the extension | the submission is accepted; the course's dates for other students are unchanged [override; due date differs] |
 
 ### C6.3 AI feedback before submission (the hint path)
@@ -1038,8 +1039,8 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-32 | any Feedback LO | the feedback is produced | comments name where to re-check and which material to read; no worked example of the same task [no answers] |
 | AC-33 | an LO with scoring off | the feedback is produced | it contains no score, grade or level [feedback shape; score per criterion] |
 | AC-34 | a submission whose generation fails | the engine has retried twice without success | the submission shows **Failed** with a Retry action in Submission Grading; the student still sees the normal waiting screen; with teacher review off nothing is auto-returned [generation fails] |
-| AC-35 | a Failed submission | the teacher presses Retry and it succeeds | the draft appears as Not Reviewed; the Failed chip is gone [generation fails] |
-| AC-36 | a Failed submission | the teacher writes the feedback by hand (or edits a partial draft) and returns it | the student receives it as a normal return; the submission is logged as teacher-written [generation fails] |
+| ~~AC-35~~ | *Removed 10 Dec (PM; C11.27)* | | |
+| ~~AC-36~~ | *Removed 10 Dec (PM; C11.27)* | | |
 | AC-37 | a rubric edited after drafts exist | a new submission is generated | it uses the edited rubric; existing drafts and returned comments are unchanged and not retro-tagged [rubric edited] |
 
 ### C6.5 Review and return (Back Office)
@@ -1049,15 +1050,15 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-38 | a draft waiting for review | the student opens the LO | the waiting screen shows no draft, no AI mention, no teacher name and no expected date [waiting row] |
 | AC-39 | a draft in review | the teacher presses Approve and return without changes | the student receives the draft as the teacher's feedback with the teacher's note on top; status Returned; the event is logged as approve-unchanged [approve unchanged] |
 | AC-40 | a draft in review | the teacher edits one comment and deletes another | the returned feedback shows the edited comment with an edited mark and not the deleted one; logged as edited [edit draft] |
-| AC-41 | a draft comment | the teacher presses Dismiss and picks a reason | the comment is greyed and tagged with the reason, is not returned to the student, and the LO's pending criteria changes count rises by one [teacher corrections] |
-| AC-42 | the review screen | the teacher adds a missed issue (passage, criterion, note) | a teacher-added comment with a flag verdict is appended and returned with the rest; pending changes count rises by one [teacher corrections] |
-| AC-43 | pending criteria changes on an LO | the teacher approves them | the rubric becomes version n+1; the next generation uses it; comments already written keep version n [teacher corrections — phase 2] |
-| AC-44 | a draft in review | the teacher presses Send back | the status is Sent Back, the student sees the submission returned for another submission in error tone, and no feedback is shown [reject] |
+| ~~AC-41~~ | *Removed 10 Dec (PM; C11.27)* | | |
+| ~~AC-42~~ | *Removed 10 Dec (PM; C11.27)* | | |
+| ~~AC-43~~ | *Removed 10 Dec (PM; C11.27)* | | |
+| ~~AC-44~~ | *Removed 10 Dec (PM; C11.27)* | | |
 | AC-45 | a draft in review, due date not yet passed | the teacher presses Approve and return | it is returned now (early return); the student sees it returned [override] |
-| AC-46 | a submission | a teacher looks for a late-accept action | none exists; the only way to accept a submission after the Due date is to give that student their own Due date in the LO's Edit dates dialog [override] |
-| AC-47 | an LO with teacher review off | the due date passes | every draft is returned automatically; rows carry the Auto-returned chip in Submission Grading and on the Student Dashboard but not in the Group Dashboard matrix; the returned screen is titled "Feedback on your submission" with no teacher name and no note card [review off] |
-| AC-48 | a review screen | the teacher presses Highlight for class with a reason | ★ shows before the ID in the tables with a Highlighted-only filter option, the ★ count appears in the Group Dashboard LO header, the reason appears under the LO on the Student Dashboard and as a ★ line in the student's teacher-note card [highlight] |
-| AC-49 | the feature flag turned off mid-term | a teacher opens Submission Grading | drafts already generated are still reviewable and returnable; no new generation starts; the student upload entry point is hidden [disabled mid-term] |
+| ~~AC-46~~ | *Removed 10 Dec (PM; C11.27)* | | |
+| ~~AC-47~~ | *Removed 10 Dec (PM; C11.27)* | | |
+| ~~AC-48~~ | *Removed 10 Dec (PM; C11.27)* | | |
+| ~~AC-49~~ | *Removed 10 Dec (PM; C11.27)* | | |
 
 ### C6.6 Resubmission
 
@@ -1805,6 +1806,28 @@ Not yet ruled on: the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
 | 13 | Excel feedback naming the sheet | **Required** | AC-106 |
 
 Published as [PRD: AI Feedback LO v2](https://manabie.atlassian.net/wiki/spaces/PRDM/pages/3083141258) and [PRD: New course / LO flow](https://manabie.atlassian.net/wiki/spaces/PRDM/pages/3083796654); their sources are `PRDs/confluence/`.
+
+### C11.27 The PBT-4075 criteria AC-20 to AC-49 — the PM's review of 10 Dec
+
+The PM wrote a ruling under each criterion of the ticket. Where this section and an older section disagree, this section holds.
+
+| Criterion | PM's words (10 Dec) | Effect |
+|---|---|---|
+| AC-20, AC-21 (typed answer, ticket wording) | *No more typed answer needed* · *no more* | Already replaced in this PRD by the typed-question criteria (7 Dec); the ticket still carries the old wording |
+| AC-22 | *student can submit any time before due date, not target deadline* | Replacement runs until the Due date; AC-50 follows |
+| AC-23 | *its just greyed out, red is not required* | Greyed out; no red |
+| AC-24, AC-25, AC-28, AC-31, AC-34, AC-37, AC-38, AC-39, AC-40, AC-45 | *ok* | Kept |
+| AC-26, AC-27, AC-29 | *where did this requirement come from?* | Not ruled; source given to the PM (PM decision of 3 Nov: unlimited drafts, a tenant may cap, the teacher sees the count; no client asked for a cap) |
+| AC-30 | *is this based on the latest kindai optimizations on the slack thread?* | Not ruled; it is based on the Kindai configuration [S1] and the 3 Nov feedback shape, not on a later thread |
+| AC-32 | *what does this even mean?* | Not ruled; explained to the PM, rewording or removal pending |
+| AC-35, AC-36 | *Not needed* · *not needed* | Removed. AC-34 still shows a Retry action; what the teacher does with a submission that stays Failed is open |
+| AC-41 | *no need a Dismiss button, it just allows teacher to edit the comments* | Removed. The teacher edits or deletes comments (AC-40) |
+| AC-42, AC-43 | *No need* | Removed: no added missed issue, no pending criteria changes, no rubric version from review |
+| AC-44 | *No need* | Send back removed. With submitting again after return in the next phase, no resubmission can occur in this release; AC-51 awaits confirmation |
+| AC-46 | *No need, its obvious after due date, there will be no submissions* | Removed |
+| AC-47 | *No need - if teacher review off, then there's no official score or feedback* | Removed. With review off nothing is returned; what the student sees after submitting, and whether a draft is generated, is open |
+| AC-48 | *no need* | Highlight for class removed |
+| AC-49 | *no need* | Removed |
 
 ## C12. Scope confirmations — the PM's answers to Part C's open questions (22 Sep 2026)
 
