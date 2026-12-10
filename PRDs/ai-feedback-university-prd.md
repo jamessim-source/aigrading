@@ -34,6 +34,7 @@
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
 | 2026-12-10 | v1.42 | James Sim (drafted with Claude) | **Total score after submission replaces score per criterion; rulings on the Kindai full-rollout requirements sheet [S44]** (PM, 10 Dec). Scoring is one total per submission, proposed by the AI with the draft and set by the teacher; no score per criterion and no score before submission. C1, C2, the C3 row, the terminology row, C6.11 (AC-76 to AC-80 rewritten, AC-94 and AC-95 added), C11.20 and Part E rewritten. Added AC-96 (score consistency) and AC-97 (the chat follows the rubric's rules). Kept in view, not built: course-level lecture materials, subject- and teacher-level rules, SSO and portal integration. The maths and `$` display defect is a general bug fixed outside this PRD. New section C11.25 | Draft | — |
+| 2026-12-10 | v1.43 | James Sim (drafted with Claude) | **[S44] No. 27, cross-submission review: kept in view for the next phase if more demand** (PM, 10 Dec). C11.25 | Draft | — |
 | 2026-12-07 | v1.41 | James Sim (drafted with Claude) | **Typed question: same chat, not counted against the cap** (PM, 7 Dec). C11.24 Q1 and Q2 closed; C2 states both; AC-92 and AC-93 added. Prototype boards 2 and M2: the typed-answer mode is now *Ask the AI a question*, shows the AI's reply and never enables Submit | Draft | — |
 | 2026-12-07 | v1.40 | James Sim (drafted with Claude) | **Typed answer becomes a typed question** (PM, 7 Dec; from Kindai's ask that students can ask a question before submitting [S39]). The text box is no longer a submission method; the student types a question to the AI about the assignment before submitting, answered under the no-answers rule. A submission is a file or photos. C1, C2 *Submission formats*, the configurable-values row, the C5 student journeys, AC-19 to AC-21 and Part E copy rewritten. Withdrawn: typed reflections as a submission (3 Nov, T7) and saving an unfinished typed answer on the device. Open: C11.24 | Draft | — |
 | 2026-12-04 | v1.39 | James Sim (drafted with Claude) | **Figma review decisions and the 3 Dec direction meeting.** PM's rulings on the nine differences between the Figma design [S42] and v1.38: (1) LO dates are **optional**; (2) **classes are optional** — no class, no QR code, the usual course enrolment; (3) the *Allow students to submit their work for review* toggle is **later**, students submit for teacher review by default; (4) **score per criterion is deferred**; (5) the terms *Manual Review* / *Staff review* are accepted; (6) **nothing is auto-created**, so the design's default Chapter 1 goes; (7) a course may hold **several syllabuses**, and an **existing syllabus can be linked**; (8) adding existing school students to a course is in. C3 *Dates* and *Classes and joining*, AC-9, AC-11, AC-88 and C11.22 updated; Background 1.17 records the 3 Dec meeting [S43]; C11.23 lists what it leaves open. Timeline from that meeting: pre-production January, production February, larger Kindai trial March | Draft | — |
@@ -1741,7 +1742,7 @@ Asked in session as the questions the readiness gate still carried; answered by 
 
 ### C11.25 The Kindai full-rollout requirements sheet [S44] — the PM's rulings of 10 Dec
 
-The sheet lists 32 open requirements for Kindai's April rollout. Compared with this PRD on 9 Dec, thirteen were not handled. The PM ruled on seven:
+The sheet lists 32 open requirements for Kindai's April rollout. Compared with this PRD on 9 Dec, thirteen were not handled. The PM ruled on eight:
 
 | [S44] No. | Requirement | Ruling (PM, 10 Dec) | Where |
 |---|---|---|---|
@@ -1752,8 +1753,9 @@ The sheet lists 32 open requirements for Kindai's April rollout. Compared with t
 | 19 | Score consistency for the same submission | **Acceptance criterion** | AC-96 |
 | 22 | The chat follows the assignment's rules | **Acceptance criterion** | AC-97 |
 | 26 | Google sign-in and portal integration | **Kept in view, not built** | — |
+| 27 | Cross-submission review (good and weak examples, a class-wide comment sheet; Prof. Hotta, 17 Aug) | **Kept in view for the next phase, if more teachers ask for it** (PM, 10 Dec, later the same day) | — |
 
-Not yet ruled on: No. 14 (bulk create assignments), 27 (cross-submission review), 29 (pre-submission level estimate), 30 (trial history), 31 (records system), 32 (two-step grading), and the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
+Not yet ruled on: No. 14 (bulk create assignments), 29 (pre-submission level estimate), 30 (trial history), 31 (records system), 32 (two-step grading), and the partly handled No. 3, 4, 9, 11, 16, 18, 21 and 25.
 
 ## C12. Scope confirmations — the PM's answers to Part C's open questions (22 Sep 2026)
 
