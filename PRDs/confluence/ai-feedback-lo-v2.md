@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10, revision 5 (from the working PRD v1.50) |
+| **Version** | 2026-12-10, revision 6 (from the working PRD v1.51) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -10,7 +10,7 @@
 | **Jira** | [PBT-4075](https://manabie.atlassian.net/browse/PBT-4075) — AI Feedback LO v2 |
 | **Related PRD** | [New course / LO flow](https://manabie.atlassian.net/wiki/spaces/PRDM/pages/3083796654) ([PBT-4464](https://manabie.atlassian.net/browse/PBT-4464)): the syllabus on the course page, LO dates, classes and joining |
 | **Prototype** | https://claude.ai/artifact/FYtGUxxHgPhzWnENGtgLmE (Back Office and student, JA and EN) |
-| **Figma** | [AI Feedback LO, 0→1 flow](https://www.figma.com/design/QATuJcP6YV4oQxzljz5ZUc/AI-Feedback-LO?node-id=566-1285) (Back Office set-up only) |
+| **Figma** | [Student flow, manual review and dashboards](https://www.figma.com/design/QATuJcP6YV4oQxzljz5ZUc/AI-Feedback-LO?node-id=120-3581) (page "Course new structure") · [Back Office course set-up, 0→1 flow](https://www.figma.com/design/QATuJcP6YV4oQxzljz5ZUc/AI-Feedback-LO?node-id=566-1285) |
 | **Target release** | Pre-production 25 Jan 2027 · production 22 Feb 2027 · Kindai live from March |
 | **Working source** | `PRDs/ai-feedback-university-prd.md` in the `aigrading` repository holds the full decision history and source index. This page is the current state only |
 
@@ -236,7 +236,7 @@ Each is a set of boards in the prototype, in Japanese and English.
 - **Student — PC.** Course → LO → assignment screen: ask the AI a question, get feedback on a draft, submit a file or photos → waiting → returned: the teacher's note, the submission with numbered underlines beside the comment cards, Ask AI → resubmit → second return with fixed / new chips.
 - **Student — mobile.** The same, with snap (camera, crop, page review) as a third way to submit.
 
-**Design.** Figma is the design reference and should reflect the designs and use cases in this PRD; layout is decided there, not here. Today Figma covers Back Office course set-up only; the review screen and the student screens are still to be added.
+**Design.** Figma is the design reference and should reflect the designs and use cases in this PRD; layout is decided there, not here. The page "Course new structure" holds the student flow (topic detail, get feedback, submit for review, and "Ask about the assignment" as a chat that replaces typing an answer), the teacher's manual review, and the group and student dashboards. The 0→1 flow holds Back Office course set-up.
 
 ## C5. Terminology
 
@@ -428,7 +428,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 ## C9. Localization and design
 
 - Japanese and English for every string; student-facing copy never says "AI" for the returned feedback.
-- Figma is the design reference and should reflect the designs and use cases in this PRD. The prototype illustrates the flows until Figma covers the review and student screens.
+- Figma is the design reference and should reflect the designs and use cases in this PRD. The prototype illustrates the same flows.
 
 ## C10. Open points
 
@@ -445,7 +445,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 - [ ] Tech Lead named; T-shirt size obtained
 - [ ] C8 targets validated by the Tech Lead
 - [x] Scoring rules decided (10 Dec)
-- [ ] Review screen and student screens designed in Figma
+- [ ] Figma checked against this PRD's rulings of 10 Dec (total score, original file on the review screen, question box closing at the Due date)
 - [ ] Biz sign-off recorded (Takuya Homma)
 - [ ] Feature flag registered
 - [x] Every Section 1 line has a source
@@ -504,5 +504,5 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 - [x] Jira initiative: PBT-4075
 - [ ] PRD URL on the Jira item
 - [ ] Page label: `prd-draft`
-- [ ] Design child with Figma for the review and student screens
+- [x] Figma linked for the student flow, manual review, dashboards and course set-up
 - [ ] At least one LT link before Ready for Development

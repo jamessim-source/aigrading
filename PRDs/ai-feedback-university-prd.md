@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-10 | v1.51 | James Sim (drafted with Claude) | **Student-facing Figma linked** (PM, 10 Dec): the page *Course new structure* of the AI Feedback LO file (node 120-3581) holds the student flow, the teacher's manual review and the dashboards. Corrects the earlier statement that Figma covered Back Office course set-up only. Read by layer names only; not yet reviewed against the PRD | Draft | — |
 | 2026-12-10 | v1.50 | James Sim (drafted with Claude) | **Layout is Figma's** (PM, 10 Dec): the left-menu layout is dropped as an open point of this PRD; Figma is the design reference and should reflect the designs and use cases here. One open point remains on the Confluence PRD: latency for long documents and decks with speaker notes | Draft | — |
 | 2026-12-10 | v1.49 | James Sim (drafted with Claude) | **Scoring is on by default for a new LO** (PM, 10 Dec). AC-6 extended; C11.20 updated | Draft | — |
 | 2026-12-10 | v1.48 | James Sim (drafted with Claude) | **AC-96 is a measurement, not a gate** (PM, 10 Dec): with one scoring run per submission no tolerance is needed; the spread over 10 runs is measured before UAT and reported to the client | Draft | — |
