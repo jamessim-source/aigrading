@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10, revision 4 (from the working PRD v1.49) |
+| **Version** | 2026-12-10, revision 5 (from the working PRD v1.50) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -236,7 +236,7 @@ Each is a set of boards in the prototype, in Japanese and English.
 - **Student — PC.** Course → LO → assignment screen: ask the AI a question, get feedback on a draft, submit a file or photos → waiting → returned: the teacher's note, the submission with numbered underlines beside the comment cards, Ask AI → resubmit → second return with fixed / new chips.
 - **Student — mobile.** The same, with snap (camera, crop, page review) as a third way to submit.
 
-**Not designed yet:** the review screen and the student screens have no Figma. A left-menu layout for the student (chat → feedback on a draft → submit), agreed in direction on 8 Dec, is not drawn; the chat step is always shown.
+**Design.** Figma is the design reference and should reflect the designs and use cases in this PRD; layout is decided there, not here. Today Figma covers Back Office course set-up only; the review screen and the student screens are still to be added.
 
 ## C5. Terminology
 
@@ -428,14 +428,13 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 ## C9. Localization and design
 
 - Japanese and English for every string; student-facing copy never says "AI" for the returned feedback.
-- Design reference is the prototype. Figma covers Back Office course set-up only.
+- Figma is the design reference and should reflect the designs and use cases in this PRD. The prototype illustrates the flows until Figma covers the review and student screens.
 
 ## C10. Open points
 
 | # | Open point | Owner |
 |---|---|---|
-| 1 | The student's left-menu layout (chat → feedback on a draft → submit) is to be drawn | James Sim |
-| 2 | Latency for long documents and for decks with speaker notes, against the 60-second target | Tech Lead |
+| 1 | Latency for long documents and for decks with speaker notes, against the 60-second target | Tech Lead |
 
 **Closed on 10 Dec (PM):** Scoring is on by default for a new LO; the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet; no tolerance on the proposed total, since a submission is scored once (AC-96 is a measurement reported to the client).
 
