@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-10, revision 12 (from the working PRD v1.57) |
+| **Version** | 2026-12-13, revision 13 (from the working PRD v1.58) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -294,7 +294,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-26 | a tenant with no draft cap (Env default unlimited) | the student asks for a fourth draft check before the due date | it is generated [pre-submission; configurable values] |
 | AC-27 | a tenant with a draft cap of 3 | the student asks for a fourth | it is refused with the cap stated; the teacher's count shows 3 [pre-submission; configurable values] |
 | AC-28 | the due date has passed | the student asks for a draft check | it is refused; drafts stop with submission [pre-submission] |
-| AC-29 | a student who used two draft checks and then submitted | the teacher opens the Student Dashboard | the LO row shows pre-check done and 2 drafts, and the usage export carries the same numbers [pre-submission; A1 events] |
+| AC-29 | a student who used two draft checks and then submitted | the teacher opens the Student Dashboard | the LO row shows pre-check done and 2 drafts, and the usage export carries the same numbers [pre-submission; A1 events; tracked in PBT-4483] |
 | AC-92 | a student who asked a question before submitting, then submitted and had feedback returned | the student opens Ask AI on the returned screen | the earlier question and its reply are in the same thread, above the new messages [typed question] |
 | AC-93 | a tenant with a draft cap of 3 and a student who has used 3 draft checks | the student types a question before submitting | the question is answered; the draft-check count stays at 3 [typed question; pre-submission] |
 
@@ -326,7 +326,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 
 ### C6.7 Dashboards and exports
 
-Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out of PBT-4075 on 10 Dec (PM). The criteria stay here with their numbers.
+Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out of PBT-4075 on 10 Dec (PM). The criteria stay here with their numbers. AC-29 (draft-check count on the dashboard and in the usage export, C6.3) and AC-95 (total score in the results export) moved to PBT-4483 on 13 Dec (PM); their rows stay in their own sections of this PRD.
 
 | # | Given | When | Then |
 |---|---|---|---|
@@ -353,7 +353,7 @@ Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out 
 | AC-79 | a returned submission whose total the teacher changed | the log is read | the submission carries the proposed value, the final value and an edited flag set to true [total score; A1 event] |
 | AC-80 | a returned, scored submission | the teacher edits the rubric | the returned score is unchanged [total score] |
 | AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
-| AC-95 | an LO with returned, scored submissions | the teacher exports results | each submission's row carries the final total and the maximum [total score; export module] |
+| AC-95 | an LO with returned, scored submissions | the teacher exports results | each submission's row carries the final total and the maximum [total score; export module; tracked in PBT-4483] |
 
 **Still owed before QA writes the plan:** the latency and throughput targets confirmed by the Tech Lead (AC-58, AC-59).
 
