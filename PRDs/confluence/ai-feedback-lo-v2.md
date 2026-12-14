@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-13, revision 13 (from the working PRD v1.58) |
+| **Version** | 2026-12-14, revision 14 (from the working PRD v1.59) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -348,8 +348,6 @@ Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out 
 | # | Given | When | Then |
 |---|---|---|---|
 | AC-76 | an LO with scoring on and the maximum left at its default of 100 | a submission's draft is generated | the draft carries one proposed total between 0 and 100; no criterion carries a value [total score] |
-| AC-77 | a draft on the review screen | the teacher changes the total | the total is marked teacher-set and every comment is unchanged [total score] |
-| AC-78 | a draft where the AI left the total empty | the teacher presses Approve and return | the return is refused and the empty total is pointed out; after a value is entered the return succeeds [total score] |
 | AC-79 | a returned submission whose total the teacher changed | the log is read | the submission carries the proposed value, the final value and an edited flag set to true [total score; A1 event] |
 | AC-80 | a returned, scored submission | the teacher edits the rubric | the returned score is unchanged [total score] |
 | AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
@@ -387,6 +385,8 @@ Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out 
 **Closed on 10 Dec (PM):** Scoring is on by default for a new LO; the maximum score is 100 by default; the student sees the total only with the returned feedback; no scoring when teacher review is off; scoring is on the final submission only; submitting again after return is next phase; the chat step is not hideable; a failed draft check says "Please try again"; speaker notes are read; the original file is viewable on the review screen; no length limit; typed questions stop at the Due date; Excel feedback names the sheet; no tolerance on the proposed total, since a submission is scored once (AC-96 is a measurement reported to the client).
 
 **Closed on 10 Dec (PM, fourth round):** dashboards and exports move to their own ticket, PBT-4483 (AC-53 to AC-57). Acceptance criteria AC-96 and onwards are removed from this PRD and from PBT-4075 (AC-96, AC-97, AC-100 to AC-109). The behaviour they tested is still stated in the rules of C3; it has no acceptance criterion.
+
+**Closed on 14 Dec (PM):** acceptance criteria AC-77 (teacher changes the total) and AC-78 (return refused while the total is empty) are removed from this PRD and from PBT-4075. The rules in C3 are unchanged.
 
 **Closed on 10 Dec (PM, alignment with PBT-4075):** the ticket's Set-up and Submitting wording is used, except for LO dates, where this PRD's AC-9 and AC-11 stand. Attachments: up to 10, multi-select or drag and drop, older Office formats included (AC-3; AC-4 merged into it). Student files: .doc, .xls and .ppt accepted too, 100 MB per file (AC-14). Photos: up to 10, in the order taken, no reordering (AC-15). No notification criterion when an LO opens or before the Due date (AC-13).
 

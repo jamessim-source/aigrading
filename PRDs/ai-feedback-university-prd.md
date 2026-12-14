@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-14 | v1.59 | James Sim (drafted with Claude) | **AC-77 and AC-78 removed** (PM, 14 Dec: *for ticket 4075, i don't need ac-77 and ac-78*). Removed from PBT-4075 and from the criteria of the Confluence PRD; the total-score rules in C3 are unchanged. | Draft | — |
 | 2026-12-13 | v1.58 | James Sim (drafted with Claude) | **AC-29 and AC-95 moved from PBT-4075 to PBT-4483** (PM, 13 Dec: *yes* to moving both, since each tests the dashboard or an export). The criteria keep their numbers and wording; in the Confluence PRD their rows stay in their sections and are marked as tracked in PBT-4483. | Draft | — |
 | 2026-12-10 | v1.57 | James Sim (drafted with Claude) | **Dashboards and exports moved to their own ticket, PBT-4483; acceptance criteria AC-96 and onwards removed** (PM, 10 Dec: *Move dashboard and export section to a separate new linked ticket. Remove ac 96 and onwards*). AC-53 to AC-57 are tracked in PBT-4483. AC-96, AC-97 and AC-100 to AC-109 are removed from the Confluence PRD's criteria and from PBT-4075; the rules they tested stay in C3. AC-98 and AC-99 belong to the course-flow PRD and are untouched | Draft | — |
 | 2026-12-10 | v1.56 | James Sim (drafted with Claude) | **Set-up and Submitting criteria aligned with PBT-4075** (PM, 10 Dec: *Use my edits except for the LO dates use the prd version*). The ticket's wording replaces AC-3 (AC-4 merged), AC-13 (no notification), AC-14 (.doc/.xls/.ppt, 100 MB) and AC-15 (up to 10 photos, order taken, no reordering) in the Confluence PRD, which is the current statement of C6; AC-9 and AC-11 (dates optional) stand and go into the ticket. The rows of C6.1 and C6.2 in this file keep the earlier wording | Draft | — |
@@ -1126,8 +1127,8 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | # | Given | When | Then |
 |---|---|---|---|
 | AC-76 | an LO with scoring on and the maximum left at its default of 100 | a submission's draft is generated | the draft carries one proposed total between 0 and 100; no criterion carries a value [total score] |
-| AC-77 | a draft on the review screen | the teacher changes the total | the total is marked teacher-set and every comment is unchanged [total score] |
-| AC-78 | a draft where the AI left the total empty | the teacher presses Approve and return | the return is refused and the empty total is pointed out; after a value is entered the return succeeds [total score] |
+| ~~AC-77~~ | *Removed 14 Dec (PM)* | | |
+| ~~AC-78~~ | *Removed 14 Dec (PM)* | | |
 | AC-79 | a returned submission whose total the teacher changed | the log is read | the submission carries the proposed value, the final value and an edited flag set to true [total score; A1 event] |
 | AC-80 | a returned, scored submission | the teacher edits the rubric | the returned score is unchanged [total score] |
 | AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
