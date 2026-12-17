@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — Phase 1 in detailing; Phase 2 scope not written |
-| **Version** | 2026-12-10 |
+| **Version** | 2026-12-17 |
 | **Product Manager** | James Sim |
 | **Biz Owner** | To be confirmed |
 | **Tech Owner** | To be confirmed |
@@ -30,7 +30,7 @@ Not binding. Nothing in this section is a requirement.
 - **Who it is for first.** Individual teachers, starting with universities: a professor and one or two teaching assistants who create their own material and manage their own course. The current flows are spread over many menus, which this persona will not learn. [James Sim, feedback meeting 8 Dec]
 - **Not only universities.** Vocational schools (Aso), group-teaching jukus and AIC's high-school brand also have teachers managing their own courses; PS asked for one general concept instead of several ways to build a book and set dates. [Mina Aoki, 8 Dec]
 - **Date layers that exist today.** [Luis Carlo Israel, Slack 1 Dec; study plan PRDs read 30 Nov; PM corrections 2 Dec]
-    - The **course** has a Start and End date; outside them the course and all its LOs are hidden. JPREP uses this for terms.
+    - The **course** has a Start and End date; outside them the course and all its LOs are hidden. JPREP uses this for terms. **PM correction, 17 Dec:** these are the dates of the **student's course enrolment**, set for each student, not one pair for the course.
     - **LO availability** (book flow) is set per course per book and only shows or hides an LO in a date range. Jukus use it for group teaching.
     - **Study plan item dates** (study plan flow): Start Date and Due Date are when the student can open and submit; outside them the LO stays visible but cannot be opened. Target Deadline is a soft date between the two and is in production. Each student has their own copy of the item's dates. Remote schools use this.
     - A **class** exists but carries no dates. Few partners use classes (Renseikai is one).
@@ -166,7 +166,7 @@ Out of scope in Phase 1:
 
 | Level | Dates | What it decides | Status |
 |---|---|---|---|
-| 1. **Course** | Start date · End date | The outer window. Outside it the course and all its LOs are hidden. Nothing below can open earlier or close later | Exists today, unchanged |
+| 1. **Course** | Student's course enrolment: Start date · End date, per student | The outer window for that student. Outside it the student does not see the course or its LOs. Nothing below can open earlier or close later for them | Exists today, unchanged |
 | 2. **LO — visibility** | LO availability: Start · End, per course per book | Whether the student sees the LO at all. Outside the range the LO is hidden, whatever its other dates say. Optional: with none set the LO is visible for the whole course period. Set for the LO only; no class or student version | Exists today, unchanged |
 | 3. **LO — open and submit** | Start date · Target deadline · Due date, per course per book | Between Start date and Due date the student can open and submit. Outside it the LO is still visible but cannot be opened or submitted. Work after the Target deadline is accepted and shown late | New |
 | 4. **Class** | Override per LO | A class may have different open-and-submit dates for one LO | New |
@@ -174,9 +174,9 @@ Out of scope in Phase 1:
 
 **What a student gets**
 
-1. Can the student see the LO? Only inside the course's Start–End, and, if LO availability is set, only inside its range.
+1. Can the student see the LO? Only inside the student's course enrolment Start–End, and, if LO availability is set, only inside its range.
 2. Can the student open and submit it? By the student's own dates for the LO if they have them; else their class's dates for the LO; else the LO's dates.
-3. A hidden LO cannot be opened, so visibility always wins. An extension past the end of LO availability or of the course needs that date moved too.
+3. A hidden LO cannot be opened, so visibility always wins. An extension past the end of LO availability or of the student's course enrolment needs that date moved too.
 
 ### Rules
 
@@ -229,7 +229,7 @@ The Figma file has 30 Back Office screens for the same flow. Differences already
 | Term | Definition | Aligns with |
 |---|---|---|
 | **Syllabus** | The course's book as shown on the course page: chapter → topic → LO | "Book" in Book Management; same back end |
-| **Course period** | The course's Start and End date | Existing course dates |
+| **Course period** | The Start and End date of a student's enrolment in the course; each student has their own (PM, 17 Dec) | Existing student course enrolment dates |
 | **LO availability** | The date range in which an LO is visible to students, per course per book | Existing, unchanged |
 | **Start date** | From when the student can open and submit the LO | Study plan item Start Date |
 | **Target deadline** | The date students are asked to submit by; later work is accepted and marked late | Study plan Target Deadline; Moodle "Due date" |
@@ -249,7 +249,7 @@ The Figma file has 30 Back Office screens for the same flow. Differences already
 | AC-86 | the LO's dates are edited for everyone | a class and a student already have their own dates for it | their own dates do not change [dates] |
 | AC-87 | a class's join code | a student scans the QR or enters the code and confirms | the student is in the course and in that class, and sees the course's LOs with that class's dates [classes and joining] |
 | AC-88 | a course with no classes | the teacher opens the Students tab | students are listed and can be added from the school; no QR code is offered until a class is created; every student gets the LO's default dates [classes and joining] |
-| AC-89 | a course whose End date has passed, or whose Start date is in the future | a student opens the app | the course and its LOs are not shown, whatever the LOs' own dates [dates: course period] |
+| AC-89 | a student whose course enrolment End date has passed, or whose enrolment Start date is in the future | the student opens the app | the course and its LOs are not shown, whatever the LOs' own dates [dates: course period] |
 | AC-90 | the Add LO or Edit dates dialog | the teacher enters an LO date before the course's Start date or after its End date | the dialog refuses it and names the course period [dates: course period] |
 | AC-91 | an LO whose LO availability ended on 15 Nov and whose Due date is 20 Nov | a student opens the course on 17 Nov | the LO is not shown, so it cannot be opened or submitted; a student with their own Due date of 25 Nov does not see it either [dates: visibility] |
 | AC-98 | an LO with no LO availability set, in a course inside its period | a student opens the course | the LO is listed whatever its Start date and Due date [dates: visibility] |
@@ -290,6 +290,7 @@ None stated. To be raised with the Tech Lead: the cost of resolving a student's 
 | 7 | Whether a student's dates may be earlier as well as later; the word "extension" | James Sim |
 | 8 | Which Add LO settings are collapsed under more options | James Sim |
 | 9 | LO and item dependency being built in the study plan flow: whether and when this flow carries it | Diem Quynh Vu |
+| 10 | **Course period is per student (PM, 17 Dec).** (a) The LO date check against the course period (C3 date validation, AC-90) has no single period to check against: drop it, or check something else? (b) Are the enrolment dates required, and what does a student see when they are empty? (c) Does production also hold a Start and End date on the course itself, and does it hide anything? Raised by Huu Pham on 15 Dec | James Sim, Tech Lead |
 | 10 | Which flow PS recommends to which segment until the merge, and a partner that wants both | Mina Aoki |
 | 11 | The teacher role and its permissions | James Sim |
 | 12 | Flag name and level | Luis Carlo Israel |
