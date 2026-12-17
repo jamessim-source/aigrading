@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-17T03:54:54Z"
+    "at": "2026-12-17T03:58:41Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -414,7 +414,7 @@
       "x": 31920,
       "y": 5400,
       "w": 1440,
-      "h": 1640,
+      "h": 1740,
       "title": "H1 · Hierarchy of dates — today, proposed for AI Feedback, and Moodle and Canvas for comparison (JA)",
       "is_interactive": true
     },
@@ -550,7 +550,7 @@
       "x": 31920,
       "y": 7300,
       "w": 1440,
-      "h": 1640,
+      "h": 1740,
       "title": "H1 · Hierarchy of dates — today, proposed for AI Feedback, and Moodle and Canvas for comparison (EN)",
       "is_interactive": true
     },

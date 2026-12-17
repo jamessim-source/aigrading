@@ -32,6 +32,7 @@ Not binding. Nothing in this section is a requirement.
 - **Date layers that exist today.** [Luis Carlo Israel, Slack 1 Dec; study plan PRDs read 30 Nov; PM corrections 2 Dec]
     - The **course** has a Start and End date; outside them the course and all its LOs are hidden. JPREP uses this for terms. **PM correction, 17 Dec:** these are the dates of the **student's course enrolment**, set for each student, not one pair for the course.
     - **LO availability** (book flow) is set per course per book and only shows or hides an LO in a date range. Jukus use it for group teaching.
+    - **LO publish** (Book Management): an LO is published now or at a set date, and students do not see it until then. [PM, 17 Dec, comment on board H1]
     - **Study plan item dates** (study plan flow): Start Date and Due Date are when the student can open and submit; outside them the LO stays visible but cannot be opened. Target Deadline is a soft date between the two and is in production. Each student has their own copy of the item's dates. Remote schools use this.
     - A **class** exists but carries no dates. Few partners use classes (Renseikai is one).
 - **The overlap with study plans.** Study plan dates sit on the study plan item, a group of LOs that is in practice the topic, with a master setting; this flow puts dates on the single LO per course with no master setting. Each has something the other lacks. [Bunsuke Itamura, 8 Dec]
@@ -167,14 +168,14 @@ Out of scope in Phase 1:
 | Level | Dates | What it decides | Status |
 |---|---|---|---|
 | 1. **Course** | Student's course enrolment: Start date · End date, per student | The outer window for that student. Outside it the student does not see the course or its LOs. Nothing below can open earlier or close later for them | Exists today, unchanged |
-| 2. **LO — visibility** | LO availability: Start · End, per course per book | Whether the student sees the LO at all. Outside the range the LO is hidden, whatever its other dates say. Optional: with none set the LO is visible for the whole course period. Set for the LO only; no class or student version | Exists today, unchanged |
+| 2. **LO — visibility** | Publish: now or at a set date (Book Management) · LO availability: Start · End, per course per book | Whether the student sees the LO at all. An LO is hidden until it is published, at once or at the set date. Outside the LO availability range the LO is hidden, whatever its other dates say. Optional: with none set the LO is visible for the whole course period. Set for the LO only; no class or student version | Exists today, unchanged |
 | 3. **LO — open and submit** | Start date · Target deadline · Due date, per course per book | Between Start date and Due date the student can open and submit. Outside it the LO is still visible but cannot be opened or submitted. Work after the Target deadline is accepted and shown late | New |
 | 4. **Class** | Override per LO | A class may have different open-and-submit dates for one LO | New |
 | 5. **Student** | Override per LO | One student's own open-and-submit dates for one LO | New |
 
 **What a student gets**
 
-1. Can the student see the LO? Only inside the student's course enrolment Start–End, and, if LO availability is set, only inside its range.
+1. Can the student see the LO? Only inside the student's course enrolment Start–End, only once the LO is published (now, or from its publish date), and, if LO availability is set, only inside its range.
 2. Can the student open and submit it? By the student's own dates for the LO if they have them; else their class's dates for the LO; else the LO's dates.
 3. A hidden LO cannot be opened, so visibility always wins. An extension past the end of LO availability or of the student's course enrolment needs that date moved too.
 

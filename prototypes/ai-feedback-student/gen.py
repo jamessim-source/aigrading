@@ -8505,20 +8505,20 @@ HD_EN = dict(
     hd_tag_live="Live", hd_tag_new="New", hd_tag_spec="Specified, not built", hd_tag_none="No dates",
     hd_today_rows=[
         ("Course", "Student's course enrolment: Start date · End date", "Set for each student when they are enrolled in the course. Outside it that student does not see the course or any LO in it. It wins over every date below.", "JPREP: the year is split into terms; the dates control what is studied in each term.", "live"),
-        ("LO — book flow", "LO availability: Start · End, per course per book", "Shows or hides the LO for students in this date range; nothing more. A book reused by another course has its own set.", "Jukus, group teaching. Not used together with study plans.", "live"),
+        ("LO — book flow", "Publish: now or at a set date · LO availability: Start · End, per course per book", "Publish is set on the LO in Book Management: students do not see the LO until it is published, at once or at the date chosen. LO availability then shows or hides the LO for students in its date range; nothing more. A book reused by another course has its own availability set.", "Jukus, group teaching. Not used together with study plans.", "live"),
         ("LO — study plan flow", "Study plan item: Start Date · Target Deadline · Due Date", "Start and Due are the period in which the student can open and submit the LO. Outside it the LO is still visible in the app but cannot be opened or submitted. Target Deadline is a soft date between the two.", "Remote schools. Not used together with LO availability.", "live"),
         ("Class", "—", "A class exists but carries no dates. Few partners use classes (Renseikai is one).", "", "none"),
         ("Student", "Student study plan item: Start Date · Due Date", "Each student's own copy of the item's dates, taken on assignment and editable per student.", "Personal schedules and extensions in remote schools.", "live"),
     ],
     hd_prop_rows=[
         ("Course", "Student's course enrolment: Start date · End date", "Unchanged. The outer window for that student: nothing below it can open earlier or close later for them.", "live"),
-        ("LO — visibility", "LO availability: Start · End, per course per book", "Unchanged. Decides whether the student sees the LO at all. Outside this range the LO is hidden, whatever its other dates say. Optional: with none set, the LO is visible for the whole course period. It is the only date a digital-content LO with no submission needs. Set for the LO only; no class or student version.", "live"),
+        ("LO — visibility", "Publish: now or at a set date · LO availability: Start · End, per course per book", "Unchanged. Both decide whether the student sees the LO at all. An LO is hidden until it is published in Book Management, at once or at a set date. Outside the LO availability range the LO is hidden, whatever its other dates say. Optional: with none set, the LO is visible for the whole course period. It is the only date a digital-content LO with no submission needs. Set for the LO only; no class or student version.", "live"),
         ("LO — open and submit", "Start date · Target deadline · Due date", "The dates for everyone in the course, set per course per book: a reused book has its own set in each course. Between Start date and Due date the student can open and submit; outside it the LO is still visible but cannot be opened or submitted. Work after the Target deadline is accepted and shown late. Works for partners who do not use classes.", "new"),
         ("Class", "Override per LO", "A class may have different dates for one LO. The join code puts the student in the class, so they get these dates on joining.", "new"),
         ("Student", "Override per LO", "One student's own dates for one LO, for extensions.", "new"),
     ],
     hd_win_h="What a student gets",
-    hd_win=["Can the student see the LO?", "1 · The student's course enrolment Start–End comes first: only inside it does the student see the course and its LOs.", "2 · Then LO availability, if set: outside its range the LO is hidden.", "Can the student open and submit it?", "3 · The student's own dates for the LO, if any", "4 · else their class's dates for the LO, if any", "5 · else the LO's Start date and Due date", "6 · A hidden LO cannot be opened, so visibility always wins. An extension past the end of LO availability or of the student's course enrolment needs that date moved too."],
+    hd_win=["Can the student see the LO?", "1 · The student's course enrolment Start–End comes first: only inside it does the student see the course and its LOs.", "2 · Then the LO must be published (now, or once its publish date arrives) and, if LO availability is set, inside its range; otherwise it is hidden.", "Can the student open and submit it?", "3 · The student's own dates for the LO, if any", "4 · else their class's dates for the LO, if any", "5 · else the LO's Start date and Due date", "6 · A hidden LO cannot be opened, so visibility always wins. An extension past the end of LO availability or of the student's course enrolment needs that date moved too."],
     hd_open_h="Open, from Carlo's review",
     hd_open=["API and CSV integration: confirm nothing existing changes.", "Only Content Manager can create content today; professors may need a new role.", "How the per-row stats differ from the Dashboard.", "Three CSVs today: course, book structure, course–book link."],
     hd_cmp_h="For comparison", hd_cmp=[("Moodle", [
@@ -8544,20 +8544,20 @@ HD_JA = dict(
     hd_tag_live="稼働中", hd_tag_new="新規", hd_tag_spec="仕様のみ・未実装", hd_tag_none="日付なし",
     hd_today_rows=[
         ("コース", "生徒のコース受講期間：開始日 ・ 終了日", "生徒をコースに登録するときに生徒ごとに設定します。この期間の外では、その生徒にコースとその中のすべてのLOが表示されません。下のどの日付よりも優先されます。", "JPREP：年度を学期に分け、学期ごとに学習する内容を日付で制御。", "live"),
-        ("LO — ブックフロー", "LOの公開期間：開始日 ・ 終了日（コース×ブックごと）", "この期間だけ生徒にLOを表示します（表示・非表示のみ）。別のコースで同じブックを使う場合は、別の設定になります。", "塾の集団指導。学習計画とは併用しません。", "live"),
+        ("LO — ブックフロー", "LOの公開：今すぐ／日時指定 ・ LOの公開期間：開始日 ・ 終了日（コース×ブックごと）", "LOの公開はブック管理でLOごとに設定します。今すぐ、または指定した日時に公開されるまで、生徒にLOは表示されません。そのうえで、LOの公開期間の間だけ生徒にLOを表示します（表示・非表示のみ）。別のコースで同じブックを使う場合、公開期間は別の設定になります。", "塾の集団指導。学習計画とは併用しません。", "live"),
         ("LO — 学習計画フロー", "学習計画項目：開始日 ・ 目標期限 ・ 終了日", "開始日と終了日は、生徒がLOを開いて提出できる期間。期間外でもアプリにLOは表示されますが、開くことも提出することもできません。目標期限はその間に置く目安の締切です。", "通信制高校。LOの公開期間とは併用しません。", "live"),
         ("クラス", "—", "クラスは存在しますが日付を持ちません。クラスを使うパートナーは少数です（練成会など）。", "", "none"),
         ("生徒", "生徒の学習計画項目：開始日 ・ 終了日", "項目の日付の生徒ごとのコピー。割り当て時に引き継ぎ、生徒ごとに編集できます。", "通信制高校での個別の日程と延長。", "live"),
     ],
     hd_prop_rows=[
         ("コース", "生徒のコース受講期間：開始日 ・ 終了日", "変更なし。その生徒にとっての外枠の期間で、下の階層はこれより早く開くことも遅く閉じることもできません。", "live"),
-        ("LO — 表示", "LOの公開期間：開始日 ・ 終了日（コース×ブックごと）", "変更なし。生徒にLOが表示されるかどうかを決めます。この期間の外では、他の日付に関係なくLOは非表示です。任意：未設定ならコース期間中ずっと表示されます。提出のないデジタル教材のLOに必要な日付はこれだけです。LOに対してのみ設定し、クラス別・生徒別の設定はありません。", "live"),
+        ("LO — 表示", "LOの公開：今すぐ／日時指定 ・ LOの公開期間：開始日 ・ 終了日（コース×ブックごと）", "変更なし。どちらも生徒にLOが表示されるかどうかを決めます。LOはブック管理で公開されるまで（今すぐ、または指定した日時）非表示です。LOの公開期間の外では、他の日付に関係なくLOは非表示です。任意：未設定ならコース期間中ずっと表示されます。提出のないデジタル教材のLOに必要な日付はこれだけです。LOに対してのみ設定し、クラス別・生徒別の設定はありません。", "live"),
         ("LO — 開く・提出", "開始日 ・ 目標期限 ・ 終了日", "コースの全員に適用される日付。コース×ブックごとに設定し、再利用したブックはコースごとに別の設定になります。開始日から終了日の間、生徒はLOを開いて提出できます。期間外でもLOは表示されますが、開くことも提出することもできません。目標期限を過ぎた提出は受け付け、遅延と表示します。クラスを使わないパートナーでも使えます。", "new"),
         ("クラス", "LOごとの個別設定", "クラスは特定のLOについて別の日付を持てます。参加コードで生徒はクラスに入り、参加時にこの日付になります。", "new"),
         ("生徒", "LOごとの個別設定", "特定のLOについての生徒個人の日付（延長用）。", "new"),
     ],
     hd_win_h="生徒に適用される内容",
-    hd_win=["生徒にLOが表示されるか", "1 ・ まず生徒のコース受講期間（開始日〜終了日）：この期間内だけ、生徒にコースとLOが表示されます。", "2 ・ 次にLOの公開期間（設定がある場合）：期間外ではLOは非表示です。", "生徒がLOを開いて提出できるか", "3 ・ そのLOについて生徒個人の日付があればそれ", "4 ・ なければ、所属クラスのそのLOの日付", "5 ・ なければ、LOの開始日と終了日", "6 ・ 非表示のLOは開けないため、表示の設定が常に優先されます。LOの公開期間や生徒のコース受講期間の終了を超えて延長するには、その日付も変更が必要です。"],
+    hd_win=["生徒にLOが表示されるか", "1 ・ まず生徒のコース受講期間（開始日〜終了日）：この期間内だけ、生徒にコースとLOが表示されます。", "2 ・ 次に、LOが公開済み（今すぐ、または公開日時を過ぎている）で、LOの公開期間の設定がある場合はその期間内であること。そうでなければ非表示です。", "生徒がLOを開いて提出できるか", "3 ・ そのLOについて生徒個人の日付があればそれ", "4 ・ なければ、所属クラスのそのLOの日付", "5 ・ なければ、LOの開始日と終了日", "6 ・ 非表示のLOは開けないため、表示の設定が常に優先されます。LOの公開期間や生徒のコース受講期間の終了を超えて延長するには、その日付も変更が必要です。"],
     hd_open_h="未決事項（Carloのレビューより）",
     hd_open=["APIとCSV連携：既存の動作が変わらないことを確認。", "現在コンテンツ作成はコンテンツ管理者のみ。教員には新しいロールが必要かもしれません。", "行ごとの統計とダッシュボードの違い。", "現在CSVは3種類：コース、ブック構成、コースとブックの紐付け。"],
     hd_cmp_h="比較", hd_cmp=[("Moodle", [
@@ -8631,7 +8631,7 @@ def h_dates(S, L):
 </div>'''
     return tpage(S, "H-Dates", S["t_titles"]["hd1"], body).replace("height: 900px;", f"height: {H_DATES_H}px;").replace('"height":900', f'"height":{H_DATES_H}')
 
-H_DATES_H = 1640
+H_DATES_H = 1740
 
 TSCREENS.append("H-Dates"); TBUILDERS["H-Dates"] = h_dates
 
