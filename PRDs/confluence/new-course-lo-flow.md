@@ -158,7 +158,7 @@ Out of scope in Phase 1:
 |---|---|
 | Master setting: one set-up applied to many courses | Everything on the course page, in one flow |
 | Dates on a group of LOs (the study plan item) | Dates on the single LO, including a Target deadline per LO |
-| A student-level copy of dates, editable per student | Class and student overrides per LO |
+| The study plan pattern; a student-level copy of dates, editable per student | Class overrides per LO (the equivalent of the study plan pattern; PM, 17 Dec) and student overrides per LO |
 | LO and item dependency (in development) | Classes with join code / QR code |
 
 ## C3. Business logic and behaviour rules (Phase 1)
@@ -170,7 +170,7 @@ Out of scope in Phase 1:
 | 1. **Course** | Student's course enrolment: Start date · End date, per student | The outer window for that student. Outside it the student does not see the course or its LOs. Nothing below can open earlier or close later for them | Exists today, unchanged |
 | 2. **LO — visibility** | Publish: now or at a set date (Book Management) · LO availability: Start · End, per course per book | Whether the student sees the LO at all. An LO is hidden until it is published, at once or at the set date. Outside the LO availability range the LO is hidden, whatever its other dates say. Optional: with none set the LO is visible for the whole course period. Set for the LO only; no class or student version | Exists today, unchanged |
 | 3. **LO — open and submit** | Start date · Target deadline · Due date, per course per book | Between Start date and Due date the student can open and submit. Outside it the LO is still visible but cannot be opened or submitted. Work after the Target deadline is accepted and shown late | New |
-| 4. **Class** | Override per LO | A class may have different open-and-submit dates for one LO | New |
+| 4. **Class** | Override per LO | A class may have different open-and-submit dates for one LO. The equivalent of the study plan pattern in the study plan flow (PM, 17 Dec) | New |
 | 5. **Student** | Override per LO | One student's own open-and-submit dates for one LO | New |
 
 **What a student gets**
