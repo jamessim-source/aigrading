@@ -291,11 +291,11 @@ None stated. To be raised with the Tech Lead: the cost of resolving a student's 
 | 7 | Whether a student's dates may be earlier as well as later; the word "extension" | James Sim |
 | 8 | Which Add LO settings are collapsed under more options | James Sim |
 | 9 | LO and item dependency being built in the study plan flow: whether and when this flow carries it | Diem Quynh Vu |
-| 10 | **Course period is per student (PM, 17 Dec).** (a) The LO date check against the course period (C3 date validation, AC-90) has no single period to check against: drop it, or check something else? (b) Are the enrolment dates required, and what does a student see when they are empty? (c) Does production also hold a Start and End date on the course itself, and does it hide anything? Raised by Huu Pham on 15 Dec | James Sim, Tech Lead |
 | 10 | Which flow PS recommends to which segment until the merge, and a partner that wants both | Mina Aoki |
 | 11 | The teacher role and its permissions | James Sim |
 | 12 | Flag name and level | Luis Carlo Israel |
 | 13 | Whether the under-course class works for jukus | James Sim |
+| 14 | **Course period is per student (PM, 17 Dec).** (a) The LO date check against the course period (C3 date validation, AC-90) has no single period to check against: drop it, or check something else? (b) Are the enrolment dates required, and what does a student see when they are empty? (c) Does production also hold a Start and End date on the course itself, and does it hide anything? Raised by Huu Pham on 15 Dec | James Sim, Tech Lead |
 
 ---
 
