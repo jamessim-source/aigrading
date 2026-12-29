@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — Phase 1 in detailing; Phase 2 scope not written |
-| **Version** | 2026-12-17 |
+| **Version** | 2026-12-29 |
 | **Product Manager** | James Sim |
 | **Biz Owner** | To be confirmed |
 | **Tech Owner** | To be confirmed |
@@ -15,7 +15,7 @@
 
 ## 0. Summary
 
-Today a teacher sets up learning across several menus: the book, the course, the study plan and the students. This PRD puts it in one flow on the course page: the course's **syllabus** (chapter, topic, LO), **LO dates** with overrides for a class or a student, and **classes** that students join by code or QR.
+Today a teacher sets up learning across several menus: the book, the course, the study plan and the students. This PRD puts it in one flow on the course page: the course's **syllabus** (chapter, topic, LO), **LO dates** with overrides for a class or a student, and **classes**, which group the students of a course. Joining a class by code or QR is kept in view for Phase 2.
 
 It ships in two phases. **Phase 1** is for AI Feedback tenants only and runs beside the existing book and study plan flows, which are not changed. **Phase 2** merges this flow with the study plan flow into one flow for every client and migrates existing clients.
 
@@ -65,7 +65,7 @@ Drafted from the PM's statements in the 8 Dec meeting and the decisions of 30 No
 
 **Primary metric:** not set. Candidate: share of courses on Phase 1 tenants created and published by the teacher with no PS or tech intervention. Target and timeframe to be set by the PM.
 
-**Tracking the product must log:** who created the course, syllabus and each LO (teacher or staff); time from course creation to first published LO; students who joined by class code versus added by hand; number of LOs with a class or student date override.
+**Tracking the product must log:** who created the course, syllabus and each LO (teacher or staff); time from course creation to first published LO; number of LOs with a class or student date override.
 
 ## A2. Scope of applicability
 
@@ -110,7 +110,7 @@ As a teacher who manages my own course, I want to build the course's content, se
 | Persona | Role | What they judge success by |
 |---|---|---|
 | Professor / individual teacher (with TAs) | Executor | Set-up done alone, in one place |
-| Student | Executor of joining | Joins by code; sees the right dates |
+| Student | Member of a course and class | Sees the right dates |
 | PS (Manabie) | Supports set-up today | Fewer set-ups done on the client's behalf; one flow to train |
 | Remote school and juku operations (Phase 2) | Executor at scale | A master setting across many courses is kept |
 | Faculty or school (buyer) | Buyer | Courses go live on time without extra service cost |
@@ -126,7 +126,7 @@ As a teacher who manages my own course, I want to build the course's content, se
 
 ## C1. Solution summary
 
-On the course page a teacher builds or links a **syllabus**, adds LOs of any type in one dialog with their dates and settings, groups students into optional **classes** that each have a join code, and gives a class or a student different dates for an LO where needed.
+On the course page a teacher builds or links a **syllabus**, adds LOs of any type in one dialog with their dates and settings, groups students into optional **classes**, and gives a class or a student different dates for an LO where needed.
 
 ## C2. Scope and phasing
 
@@ -139,7 +139,7 @@ In scope:
 - **LO dates per course:** Start date, Target deadline, Due date; all optional.
 - **Overrides per LO** for one class and for one student.
 - **LO availability** unchanged, and ranked in the same hierarchy.
-- **Classes**, optional, inside a course, each with a join code and QR code; adding existing students of the school by hand stays.
+- **Classes**, optional, inside a course; the teacher adds existing students of the school to a class.
 - **Permissions** for a teacher to manage their own course, syllabus and classes.
 - **Learner side:** the existing book flow; no separate entry point.
 
@@ -147,6 +147,7 @@ Out of scope in Phase 1:
 
 - Any change to the study plan flow, study plan item dates or their master setting.
 - A master setting for LO dates across many courses.
+- Joining a course and class by join code or QR code: kept in view for Phase 2 (PM, 29 Dec).
 - Assigning an LO to only some classes.
 - Automatic late penalties.
 - Migrating any existing client.
@@ -196,8 +197,8 @@ Out of scope in Phase 1:
 | **Student override** | In the same dialog, a student is added with their own dates for this LO | Open: whether a student's dates may be earlier as well as later (C10) |
 | **LO dates edited for everyone** | A class or student that already has its own dates for the LO keeps them | |
 | **Editing dates in bulk** | On the Syllabus tab, Edit dates turns the date columns into inputs for every LO. "Show dates for" switches the columns to the dates one class actually has | |
-| **Classes are optional** | A course with no classes has no QR code and uses the usual course enrolment. In a course with classes, a student in none of them is Unassigned and gets the LO's dates | |
-| **Joining** | Each class has its own join code and QR code. A student who scans or enters it joins the course and that class in one step and gets that class's dates. Students can also be added by picking existing students of the school | Open: the enrolment's start and end dates and the code's validity period (C10) |
+| **Classes are optional** | A course with no classes uses the usual course enrolment. In a course with classes, a student in none of them is Unassigned and gets the LO's dates | |
+| **Adding students to a class** | The teacher adds students to a class by picking existing students of the school; they get that class's dates | Joining by join code or QR code is kept in view for Phase 2 (PM, 29 Dec) |
 | **Every student gets every LO** | All students of the course get every LO of its syllabus | Assigning to one class only is not in Phase 1 |
 | **Existing clients** | Nothing changes: course dates, LO availability and study plan dates work as they do today | The flag is off for them |
 | **Study plan dates on the same LO** | Not supported in Phase 1: a tenant uses this flow or the study plan flow for a course, not both on one LO | The two merge in Phase 2 |
@@ -219,8 +220,8 @@ Prototype boards, in Japanese and English.
 - **N2 — syllabus.** The tree with the three date columns; Edit dates; Show dates for a class; the course period beside the title, editable.
 - **N3 — Add LO.** One dialog: type, name, description, dates, settings.
 - **N4 — an LO.** Its dates, counts, and the student list with class, status, submitted time, score and the dates each student actually has; Edit dates with the Everyone / class / student sections.
-- **N5 — classes.** The course's classes with student count and join code; Share QR code; add class.
-- **N6 — student joins.** Scan or enter the code, confirm, and land in the course.
+- **N5 — classes.** The course's classes with student count; add class. The join code and Share QR code on the board are Phase 2.
+- **N6 — student joins.** Phase 2: scan or enter the code, confirm, and land in the course.
 - **H1 — hierarchy of dates.** Today, proposed, and Moodle and Canvas for comparison.
 
 The Figma file has 30 Back Office screens for the same flow. Differences already ruled on (4 Dec): dates optional; classes optional; nothing auto-created; several syllabuses and linking allowed; adding existing students allowed.
@@ -235,7 +236,7 @@ The Figma file has 30 Back Office screens for the same flow. Differences already
 | **Start date** | From when the student can open and submit the LO | Study plan item Start Date |
 | **Target deadline** | The date students are asked to submit by; later work is accepted and marked late | Study plan Target Deadline; Moodle "Due date" |
 | **Due date** | When opening and submitting close | Study plan item Due Date; Moodle "Cut-off date" |
-| **Class** | An optional group of students inside one course, with a join code; holds no content | Moodle group; Canvas section |
+| **Class** | An optional group of students inside one course; holds no content | Moodle group; Canvas section |
 | **Override** | A class's or a student's own dates for one LO | Moodle group / user override |
 
 ## C6. Acceptance criteria (Phase 1)
@@ -248,15 +249,14 @@ The Figma file has 30 Back Office screens for the same flow. Differences already
 | AC-84 | an LO where the Friday class has its own Target deadline and Due date | a Friday-class student and a Thursday-class student open it | each sees the dates of their own class; the Thursday student sees the LO's dates [dates; classes] |
 | AC-85 | a student with their own dates for an LO, in a class that also has its own | the student opens the LO | the student's own dates apply [dates] |
 | AC-86 | the LO's dates are edited for everyone | a class and a student already have their own dates for it | their own dates do not change [dates] |
-| AC-87 | a class's join code | a student scans the QR or enters the code and confirms | the student is in the course and in that class, and sees the course's LOs with that class's dates [classes and joining] |
-| AC-88 | a course with no classes | the teacher opens the Students tab | students are listed and can be added from the school; no QR code is offered until a class is created; every student gets the LO's default dates [classes and joining] |
+| AC-88 | a course with no classes | the teacher opens the Students tab | students are listed and can be added from the school; every student gets the LO's default dates [classes and joining] |
 | AC-89 | a student whose course enrolment End date has passed, or whose enrolment Start date is in the future | the student opens the app | the course and its LOs are not shown, whatever the LOs' own dates [dates: course period] |
 | AC-90 | the Add LO or Edit dates dialog | the teacher enters an LO date before the course's Start date or after its End date | the dialog refuses it and names the course period [dates: course period] |
 | AC-91 | an LO whose LO availability ended on 15 Nov and whose Due date is 20 Nov | a student opens the course on 17 Nov | the LO is not shown, so it cannot be opened or submitted; a student with their own Due date of 25 Nov does not see it either [dates: visibility] |
 | AC-98 | an LO with no LO availability set, in a course inside its period | a student opens the course | the LO is listed whatever its Start date and Due date [dates: visibility] |
 | AC-99 | a tenant with the flag off | a teacher opens Course Management and a student opens a course | the course page, LO availability, study plan dates and the CSV imports behave as they do today [existing clients] |
 
-Changed from the criteria as first written in PBT-4075: **AC-81** (an LO before its Start date is listed and cannot be opened; it was "not shown") and **AC-91** (LO availability hides the LO; the earlier rule that study plan dates and LO dates both apply was withdrawn on 9 Dec). **AC-98** and **AC-99** are new. All four follow the hierarchy of dates as revised on 9 Dec and are to be confirmed by the PM.
+Changed from the criteria as first written in PBT-4075: **AC-81** (an LO before its Start date is listed and cannot be opened; it was "not shown") and **AC-91** (LO availability hides the LO; the earlier rule that study plan dates and LO dates both apply was withdrawn on 9 Dec). **AC-98** and **AC-99** are new. All four follow the hierarchy of dates as revised on 9 Dec and are to be confirmed by the PM. **AC-87** (joining a class by code) was removed on 29 Dec, when joining by code or QR moved to Phase 2 (PM).
 
 Criteria for publishing an LO and for the Add LO dialog's date fields (AC-8 to AC-11), and for a passed Due date and a student's own Due date (AC-23, AC-24), are in the AI Feedback LO v2 PRD.
 
@@ -286,7 +286,7 @@ None stated. To be raised with the Tech Lead: the cost of resolving a student's 
 | 2 | Where LO dates are stored | Tech Lead |
 | 3 | How this class relates to today's class and the ERP lesson / classroom object | James Sim, Mina Aoki |
 | 4 | A default chapter and topic, created so the learner app's structure holds when the teacher does not use them | James Sim, Qisheng Zhang |
-| 5 | Joining by code: the enrolment's start and end dates; how long a code is valid | Koki Misawa |
+| 5 | Phase 2 — joining by code: the enrolment's start and end dates; how long a code is valid | Koki Misawa |
 | 6 | Linked and multiple syllabuses: how they appear; whether a linked syllabus has its own LO dates per course | James Sim |
 | 7 | Whether a student's dates may be earlier as well as later; the word "extension" | James Sim |
 | 8 | Which Add LO settings are collapsed under more options | James Sim |
@@ -303,7 +303,7 @@ None stated. To be raised with the Tech Lead: the cost of resolving a student's 
 
 - [ ] Parts A and B confirmed by the PM; primary metric set
 - [ ] Biz Owner and Tech Lead named; T-shirt size obtained
-- [ ] Open questions 2, 3, 4, 5 and 11 closed (they change the build)
+- [ ] Open questions 2, 3, 4 and 11 closed (they change the build)
 - [ ] The two undefined edge cases in C3 closed
 - [ ] API and CSV impact confirmed
 - [ ] Figma updated for the 4 Dec rulings and LO availability
@@ -343,7 +343,7 @@ None stated. To be raised with the Tech Lead: the cost of resolving a student's 
 |---|---|
 | Title | Set up a course in one place: syllabus, LO dates and classes |
 | Category | 新機能 (new feature) |
-| Internal description (EN) | • On the course page a teacher builds or links a syllabus and adds LOs with their dates in one dialog. • Each LO has a Start date, a Target deadline and a Due date; a class or a student can have different dates for one LO. • Students join a class by code or QR. • For AI Feedback tenants only; nothing changes for other clients. |
+| Internal description (EN) | • On the course page a teacher builds or links a syllabus and adds LOs with their dates in one dialog. • Each LO has a Start date, a Target deadline and a Due date; a class or a student can have different dates for one LO. • The teacher groups students into classes. • For AI Feedback tenants only; nothing changes for other clients. |
 | Internal description (JP) | To be written |
 | External description (JP) | To be written |
 | Point of contact | James Sim |
@@ -351,7 +351,7 @@ None stated. To be raised with the Tech Lead: the cost of resolving a student's 
 ## E4. Dogfooding brief
 
 - **Dogfoodable internally:** yes, on preprod.
-- **Things to try:** (1) Open a new course, add a syllabus, add an LO with a Target deadline and a Due date, publish it. (2) Create two classes, give one a later Due date for that LO, join each class as a student by code and check each sees its own dates. (3) Give one student their own Due date after the LO has closed and check only that student can submit.
+- **Things to try:** (1) Open a new course, add a syllabus, add an LO with a Target deadline and a Due date, publish it. (2) Create two classes, give one a later Due date for that LO, add a student to each class and check each sees their class's dates. (3) Give one student their own Due date after the LO has closed and check only that student can submit.
 - **Which team:** PS, the PM, QA.
 - **What "wrong" looks like:** a student seeing another class's dates; an LO open outside the course period; an existing tenant's course or study plan behaving differently.
 - **Ready by:** one week before production; tell PS.
