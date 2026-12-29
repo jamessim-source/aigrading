@@ -8639,7 +8639,7 @@ TSCREENS.append("H-Dates"); TBUILDERS["H-Dates"] = h_dates
 # Kindai keeps Google Classroom as the hub and Google Forms for the final submission in the first year, with no
 # university IT involvement. The share button takes url (required), title, body, itemtype and courseid; the user signs
 # in with their Google Workspace for Education account, chooses a class, and the creation dialog opens.
-GS_URL = "https://learner.manabie.io/#/course?organization_id=kindai&course_id=456"  # placeholder format; at launch the link opens the course (PM, 29 Dec)
+GS_URL = "https://learner.manabie.io/#/course/456/lo/123?organization_id=kindai"  # placeholder format; the link opens the LO it was created from, in the LMS course interface (PM, 29 Dec)
 GS_FORM = "https://forms.gle/kZ3example8Qd"
 GS_EN = dict(
     gs_t1="Share to Classroom — the LO: the link students open and the Share to Classroom button",
@@ -8647,11 +8647,11 @@ GS_EN = dict(
     gs_t3="Share to Classroom — the student: the Classroom assignment and the final submission in Google Forms",
     gs_sec="Google Classroom", gs_sec_sub="For classes that run in Google Classroom and collect the final submission in Google Forms.",
     gs_f_form="Final submission link", gs_f_form_h="Optional. Paste the Google Form (or any page) where students hand in their final version. It is added to the instructions sent to Classroom.",
-    gs_f_url="Link students open", gs_f_url_h="Opens this LO's course in Manabie on the web, where students find the assignment. Students who are not signed in see Kindai's sign-in page first.",
+    gs_f_url="Link students open", gs_f_url_h="Opens this LO in its course in Manabie on the web. Students who are not signed in see Kindai's sign-in page first and then land on this LO.",
     gs_btn="Share to Classroom", gs_btn_h="Available once the LO is published. Opens Google's pop-up; nothing is posted until you press Assign there.",
     gs_sent_h="What is sent to Classroom", gs_sent=[("Link (url)", "The link students open"), ("Title (title)", "The LO name"), ("Instructions (body)", "The LO description. The teacher adds the Google Form link in Google's pop-up"), ("Type (itemtype)", "assignment")],
     gs_body_1="Use AI Feedback in Manabie to check and revise your work before you hand in the final version.", gs_body_2="Final submission: ",
-    gs_steps_h="The flow", gs_steps=["The teacher creates the AI Feedback LO in Manabie.", "The teacher publishes it and presses Share to Classroom.", "Google's pop-up opens with the Manabie link, title and instructions filled in. The teacher picks the class, adds the Google Form link to the instructions and posts.", "Students open the assignment in Classroom. The Manabie link takes them to the course in Manabie, where they open the assignment, chat with the AI, get feedback and revise, whenever they like.", "Students submit the final version through the Form link in the Classroom assignment. This does not depend on anything in Manabie."],
+    gs_steps_h="The flow", gs_steps=["The teacher creates the AI Feedback LO in Manabie.", "The teacher publishes it and presses Share to Classroom.", "Google's pop-up opens with the Manabie link, title and instructions filled in. The teacher picks the class, adds the Google Form link to the instructions and posts.", "Students open the assignment in Classroom. The Manabie link opens this LO in its course in Manabie, where they chat with the AI, get feedback and revise, whenever they like.", "Students submit the final version through the Form link in the Classroom assignment. This does not depend on anything in Manabie."],
     gs_copy="Copy", gs_published="Published", gs_edit="Edit LO",
     gs_g_note="Google's pop-up, drawn as a wireframe for reference. Its layout and wording are Google's and follow the teacher's browser language.",
     gs_g_s1="1 · Choose class", gs_g_s2="2 · Check and post", gs_g_win="Share to Classroom", gs_g_acct="yasumoto@kindai.example", gs_g_class="Choose class", gs_g_class_v="Regional and Environmental Statistics 2026", gs_g_action="Choose action", gs_g_actions=["Create assignment", "Ask question", "Make announcement", "Create material"], gs_g_go="Go",
@@ -8671,11 +8671,11 @@ GS_JA = dict(
     gs_t3="Classroomで共有 — 学生：Classroomの課題とGoogleフォームでの最終提出",
     gs_sec="Google Classroom", gs_sec_sub="Google Classroomで授業を運営し、最終提出をGoogleフォームで集めるクラス向けです。",
     gs_f_form="最終提出リンク", gs_f_form_h="任意。学生が最終版を提出するGoogleフォーム（または任意のページ）のURLを貼り付けます。Classroomに送る説明に追加されます。",
-    gs_f_url="学生が開くリンク", gs_f_url_h="このLOのコースをManabie（Web）で開きます。学生はそこから課題を開きます。ログインしていない学生には、先に近畿大学のログイン画面が表示されます。",
+    gs_f_url="学生が開くリンク", gs_f_url_h="このLOを、Manabie（Web）のコース画面で開きます。ログインしていない学生には、先に近畿大学のログイン画面が表示され、ログイン後にこのLOが開きます。",
     gs_btn="Classroomで共有", gs_btn_h="LOを公開すると使えます。Googleのポップアップが開きます。そこで「割り当て」を押すまで投稿されません。",
     gs_sent_h="Classroomに送る内容", gs_sent=[("リンク（url）", "学生が開くリンク"), ("タイトル（title）", "LO名"), ("説明（body）", "LOの説明。Googleフォームのリンクは、先生がGoogleのポップアップで追加します"), ("種類（itemtype）", "assignment（課題）")],
     gs_body_1="最終版を提出する前に、ManabieのAIフィードバックで内容を確認・修正してください。", gs_body_2="最終提出：",
-    gs_steps_h="流れ", gs_steps=["先生がManabieでAIフィードバックのLOを作成します。", "先生がLOを公開し、「Classroomで共有」を押します。", "Googleのポップアップが開き、Manabieのリンク・タイトル・説明が入力済みになっています。先生はクラスを選び、説明にGoogleフォームのリンクを追加して投稿します。", "学生はClassroomで課題を開きます。Manabieのリンクを押すとManabieのコースが開き、そこから課題を開いて、好きなときにAIに相談し、フィードバックを受けて修正できます。", "学生はClassroomの課題にあるフォームのリンクから最終版を提出します。Manabieでの操作は前提になりません。"],
+    gs_steps_h="流れ", gs_steps=["先生がManabieでAIフィードバックのLOを作成します。", "先生がLOを公開し、「Classroomで共有」を押します。", "Googleのポップアップが開き、Manabieのリンク・タイトル・説明が入力済みになっています。先生はクラスを選び、説明にGoogleフォームのリンクを追加して投稿します。", "学生はClassroomで課題を開きます。Manabieのリンクを押すと、Manabieのコース画面でこのLOが開き、好きなときにAIに相談し、フィードバックを受けて修正できます。", "学生はClassroomの課題にあるフォームのリンクから最終版を提出します。Manabieでの操作は前提になりません。"],
     gs_copy="コピー", gs_published="公開中", gs_edit="LOを編集",
     gs_g_note="Googleのポップアップを参考としてワイヤーフレームで描いたものです。レイアウトと文言はGoogleのもので、先生のブラウザの言語で表示されます。",
     gs_g_s1="1 ・ クラスを選ぶ", gs_g_s2="2 ・ 確認して投稿", gs_g_win="Classroomで共有", gs_g_acct="yasumoto@kindai.example", gs_g_class="クラスを選択", gs_g_class_v="地域・環境統計学 2026", gs_g_action="操作を選択", gs_g_actions=["課題を作成", "質問する", "お知らせを投稿", "資料を作成"], gs_g_go="移動",
