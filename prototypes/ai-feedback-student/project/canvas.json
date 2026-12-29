@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-29T06:44:25Z"
+    "at": "2026-12-29T06:45:52Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -423,7 +423,7 @@
       "y": 5400,
       "w": 1440,
       "h": 900,
-      "title": "K1 · Share to Classroom — the LO: the link students open and the Share to Classroom button; what is sent; the flow (JA)",
+      "title": "K1 · Share to Classroom — the LO: the link students open and the Share to Classroom button; the flow (JA)",
       "is_interactive": true
     },
     "K-Google.dc.html": {
@@ -583,7 +583,7 @@
       "y": 7000,
       "w": 1440,
       "h": 900,
-      "title": "K1 · Share to Classroom — the LO: the link students open and the Share to Classroom button; what is sent; the flow (EN)",
+      "title": "K1 · Share to Classroom — the LO: the link students open and the Share to Classroom button; the flow (EN)",
       "is_interactive": true
     },
     "K-Google-en.dc.html": {

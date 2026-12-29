@@ -8733,7 +8733,6 @@ def gs_share_btn(S):
 def gs_setup(S, L):
     """K1 — the LO in the course: a Google Classroom section with the link students open and the Share to
     Classroom button (no Final submission link field: the teacher adds the Form link in Google's pop-up; PM, 29 Dec); what is sent; the six steps of the flow."""
-    sent = "".join(f'<span class="k">{k}</span><span>{v}</span>' for k, v in S["gs_sent"])
     steps = "".join(f'<li><span class="n">{i + 1}</span><span>{t}</span></li>' for i, t in enumerate(S["gs_steps"]))
     ro = ' style="background:#F5F5F5;color:#616161;border-color:#E0E0E0"'
     f_url = field(S["gs_f_url"], f'<span class="num" style="font-size:13px">{GS_URL}</span>', extra=ro)
@@ -8747,7 +8746,6 @@ def gs_setup(S, L):
       <h3>{S["gs_sec"]}</h3><p class="gs-sub">{S["gs_sec_sub"]}</p>
       <div><div class="gs-row">{f_url}<span class="tbtn outlined" style="margin-top:4px;flex:0 0 auto">{mi("contentCopy", 18)}{S["gs_copy"]}</span></div><p class="gs-h">{S["gs_f_url_h"]}</p></div>
       <div><a href="{tfn("K-Google", L)}" style="color:inherit">{gs_share_btn(S)}</a><p class="gs-h">{S["gs_btn_h"]}</p></div>
-      <div><div class="gs-lbl">{S["gs_sent_h"]}</div><div class="gs-kv">{sent}</div></div>
     </div>
     <div class="gs-card"><h3>{S["gs_steps_h"]}</h3><ol class="gs-steps">{steps}</ol></div>
   </div>
@@ -8977,7 +8975,7 @@ ttitles.append("N4 · New course flow — an LO opened from the tree: its dates 
 ttitles.append("N5 · New course flow — Course › Class: the classes of the course, a join code and QR per class")
 ttitles.append("N6 · Student app — joining a class: scan the QR or enter the code, confirm, joined")
 ttitles.append("H1 · Hierarchy of dates — today, proposed for AI Feedback, and Moodle and Canvas for comparison")
-ttitles.append("K1 · Share to Classroom — the LO: the link students open and the Share to Classroom button; what is sent; the flow")
+ttitles.append("K1 · Share to Classroom — the LO: the link students open and the Share to Classroom button; the flow")
 ttitles.append("K2 · Share to Classroom — Google's pop-up (wireframe): choose the class, check the pre-filled assignment, post")
 ttitles.append("K3 · Share to Classroom — the student: Classroom → Manabie sign-in with Google → AI Feedback → back to Classroom → Google Forms")
 _TT = dict(zip(TSCREENS, ttitles)); _TI = {x: i for i, x in enumerate(TSCREENS)}
