@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-17T04:10:52Z"
+    "at": "2026-12-29T06:38:27Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -418,6 +418,30 @@
       "title": "H1 · Hierarchy of dates — today, proposed for AI Feedback, and Moodle and Canvas for comparison (JA)",
       "is_interactive": true
     },
+    "K-Share.dc.html": {
+      "x": 33440,
+      "y": 5400,
+      "w": 1440,
+      "h": 900,
+      "title": "K1 · Share to Classroom — the LO: Final submission link and the Share to Classroom button; what is sent; the flow (JA)",
+      "is_interactive": true
+    },
+    "K-Google.dc.html": {
+      "x": 34960,
+      "y": 5400,
+      "w": 1440,
+      "h": 900,
+      "title": "K2 · Share to Classroom — Google's pop-up (wireframe): choose the class, check the pre-filled assignment, post (JA)",
+      "is_interactive": true
+    },
+    "K-Student.dc.html": {
+      "x": 36480,
+      "y": 5400,
+      "w": 1440,
+      "h": 900,
+      "title": "K3 · Share to Classroom — the student: Classroom → Manabie sign-in with Google → AI Feedback → back to Classroom → Google Forms (JA)",
+      "is_interactive": true
+    },
     "T-Material-en.dc.html": {
       "x": 3040,
       "y": 7000,
@@ -552,6 +576,30 @@
       "w": 1440,
       "h": 1740,
       "title": "H1 · Hierarchy of dates — today, proposed for AI Feedback, and Moodle and Canvas for comparison (EN)",
+      "is_interactive": true
+    },
+    "K-Share-en.dc.html": {
+      "x": 33440,
+      "y": 7000,
+      "w": 1440,
+      "h": 900,
+      "title": "K1 · Share to Classroom — the LO: Final submission link and the Share to Classroom button; what is sent; the flow (EN)",
+      "is_interactive": true
+    },
+    "K-Google-en.dc.html": {
+      "x": 34960,
+      "y": 7000,
+      "w": 1440,
+      "h": 900,
+      "title": "K2 · Share to Classroom — Google's pop-up (wireframe): choose the class, check the pre-filled assignment, post (EN)",
+      "is_interactive": true
+    },
+    "K-Student-en.dc.html": {
+      "x": 36480,
+      "y": 7000,
+      "w": 1440,
+      "h": 900,
+      "title": "K3 · Share to Classroom — the student: Classroom → Manabie sign-in with Google → AI Feedback → back to Classroom → Google Forms (EN)",
       "is_interactive": true
     },
     "P-Dialog.dc.html": {
@@ -1439,6 +1487,9 @@
     "C-Classes.dc.html",
     "C-Join.dc.html",
     "H-Dates.dc.html",
+    "K-Share.dc.html",
+    "K-Google.dc.html",
+    "K-Student.dc.html",
     "T-Material-en.dc.html",
     "T-Settings-en.dc.html",
     "T-Queue-en.dc.html",
@@ -1456,6 +1507,9 @@
     "C-Classes-en.dc.html",
     "C-Join-en.dc.html",
     "H-Dates-en.dc.html",
+    "K-Share-en.dc.html",
+    "K-Google-en.dc.html",
+    "K-Student-en.dc.html",
     "P-Dialog.dc.html",
     "P-Source.dc.html",
     "P-Detail.dc.html",

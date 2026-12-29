@@ -546,3 +546,13 @@ The course Start–End (the top of the date hierarchy on H1) is shown beside the
 
 - N3 (Add LO): the Scoring switch now reads "a total score after submission", not a score per criterion.
 - PRD v1.42: C6.11 rewritten for one total (AC-76 to AC-80, AC-94, AC-95); AC-96 (score consistency) and AC-97 (the chat follows the rubric's rules) added; C11.25 records the rulings on the Kindai full-rollout requirements sheet.
+
+## Share to Classroom (29 Dec, PM)
+
+Boards `K-Share`, `K-Google` and `K-Student` (K1 to K3) draw the PM's flow from the #jp_sales thread of 27 Dec
+for Kindai's first year, where Google Classroom stays the hub and the final submission stays in Google Forms:
+a **Final submission link** field and a **Share to Classroom** button on the published LO, Google's pop-up as a
+wireframe (choose class, the pre-filled assignment, Assign), and the student's path (Classroom → Manabie sign-in
+with Google → AI Feedback → back to Classroom → Google Forms). The parameters sent (`url`, `title`, `body`,
+`itemtype=assignment`) follow Google's Classroom share button guide. On the live canvas the boards sit to the
+right of H1, at x = 38800 onwards. Not yet in a PRD or ticket.
