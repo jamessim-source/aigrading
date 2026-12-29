@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-29 | v1.64 | James Sim (drafted with Claude) | **Confluence PRD brought in line with PBT-4075 as rewritten by the PM on 29 Dec** (PM: *yes*). Criteria removed: AC-26, AC-27 (draft-check cap), AC-33 (no score on feedback; kept as a principle), AC-52 (no resubmission switch); AC-50 moves to the ticket's KIV - Phase 2. AC-40 and AC-59 take the ticket's wording. Scoring is labelled kept in view for Phase 2. Rules in C3 unchanged. Not followed, raised with the PM: joining by QR code now sits under KIV - Phase 2 in PBT-4075 while the course-flow PRD and PBT-4465 keep it in Phase 1; the ticket's waiting-screen criterion (AC-38) ends mid-sentence. | Draft | — |
 | 2026-12-29 | v1.63 | James Sim (drafted with Claude) | **Scoring removed from this phase** (PM, 29 Dec: *remove scoring from this phase*). Kindai's final submission stays in Google Forms in the first year (Hinano Matsushita, Slack #jp_sales, 23 Dec), so no final submission reaches Manabie to be scored. In the Confluence PRD the Scoring setting, the total score on the review screen and in the export, section C6.9 and AC-76, AC-79, AC-80, AC-94 and AC-95 are removed; AC-6 and AC-33 are reworded to carry no score; C12 becomes *Kept in view — Scoring* and holds the total score and score per criterion. Sections of this working PRD that describe scoring keep their earlier wording as history. | Draft | — |
 | 2026-12-17 | v1.62 | James Sim (drafted with Claude) | **Class dates are the equivalent of the study plan pattern** (PM, 17 Dec, comment on board H1: *this will be the equivalent of the current study plan pattern concept for the study plan flow*). Noted on board H1's Class row (EN and JA) and in the course-flow PRD (hierarchy level 4 and the Phase 2 table). | Draft | — |
 | 2026-12-17 | v1.61 | James Sim (drafted with Claude) | **LO publish date added to the hierarchy of dates** (PM, 17 Dec, comment on board H1: *there's an additional date under book management for publish LO now or publish LO at specific date - that controls visibility of the LOs*). Board H1 (EN and JA; board height 1640 to 1740) and the course-flow PRD (Background, hierarchy level 2, What a student gets) now list it beside LO availability. | Draft | — |
@@ -1034,8 +1035,8 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | # | Given | When | Then |
 |---|---|---|---|
 | AC-25 | an LO with pre-submission feedback on (default) | the student asks for feedback on a draft | feedback is generated against the LO's rubric under the no-answers rule; it is not teacher-reviewed; the submission counts and the dashboards' Submitted / Waiting / Returned are unchanged [pre-submission] |
-| AC-26 | a tenant with no draft cap (Env default unlimited) | the student asks for a fourth draft check before the due date | it is generated [pre-submission; configurable values] |
-| AC-27 | a tenant with a draft cap of 3 | the student asks for a fourth | it is refused with the cap stated; the teacher's count shows 3 [pre-submission; configurable values] |
+| ~~AC-26~~ | *Removed 29 Dec (PM rewrite of PBT-4075)* | | |
+| ~~AC-27~~ | *Removed 29 Dec (PM rewrite of PBT-4075)* | | |
 | AC-28 | the due date has passed | the student asks for a draft check | it is refused; drafts stop with submission [pre-submission] |
 | AC-29 | a student who used two draft checks and then submitted | the teacher opens the Student Dashboard | the LO row shows pre-check done and 2 drafts, and the usage export carries the same numbers [pre-submission; A1 events] |
 
@@ -1046,7 +1047,7 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 | AC-30 | a submitted file | generation completes | every rubric criterion has exactly one item with a verdict (flag or ok), a quoted passage or "no single location", and a comment; plus one overall comment in the order praise → biggest issue → next step, 400–600 Japanese characters at the tenant default [feedback shape] |
 | AC-31 | any Feedback LO, on a draft or a submission | the feedback and the Ask AI chat are produced | no comment or reply contains the answer, a computed result or finished text; "just tell me the answer" in the chat gets a question about the missing condition [no answers] |
 | AC-32 | any Feedback LO | the feedback is produced | comments name where to re-check and which material to read; no worked example of the same task [no answers] |
-| AC-33 | an LO with scoring off | the feedback is produced | it contains no score, grade or level [feedback shape; score per criterion] |
+| ~~AC-33~~ | *Removed 29 Dec (PM rewrite of PBT-4075)* | | |
 | ~~AC-34~~ | *Removed 10 Dec (PM; C11.27)* | | |
 | ~~AC-35~~ | *Removed 10 Dec (PM; C11.27)* | | |
 | ~~AC-36~~ | *Removed 10 Dec (PM; C11.27)* | | |
@@ -1073,9 +1074,9 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-50 | a student who has submitted, before the Target deadline | they open the LO | they can replace the file, pages or text; the latest version is the one reviewed [formative loop] |
+| ~~AC-50~~ | *Removed 29 Dec (PM rewrite of PBT-4075)* | | |
 | ~~AC-51~~ | *Removed 10 Dec (PM; C11.27)* | | |
-| AC-52 | any Feedback LO | the teacher opens the Add LO dialog or the Settings tab | there is no resubmission switch and no resubmission date [resubmission; rule open, C11.22 D4] |
+| ~~AC-52~~ | *Removed 29 Dec (PM rewrite of PBT-4075)* | | |
 
 ### C6.7 Dashboards and exports
 

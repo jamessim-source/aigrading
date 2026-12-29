@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-29, revision 15 (from the working PRD v1.63) |
+| **Version** | 2026-12-29, revision 16 (from the working PRD v1.64) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -151,7 +151,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 **Out of scope**
 
 - The course page, syllabus, LO dates, classes and joining: **New course / LO flow PRD**.
-- Scoring, as a total score or per criterion: kept in view (C12). This release carries no score (PM, 29 Dec).
+- Scoring, as a total score or per criterion: kept in view for Phase 2 (C12). This release carries no score (PM, 29 Dec).
 - Ask-back dialogue mode (removed 10 Dec: it came from the Okayama brief, not from Kindai; Kindai's need to ask the AI before submitting is met by the typed question).
 - Teacher-only import mode: kept in view for Kindai's Correspondence Education Division (C11).
 - Submitting again after feedback has been returned (next phase).
@@ -287,8 +287,6 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | # | Given | When | Then |
 |---|---|---|---|
 | AC-25 | an LO with pre-submission feedback on (default) | the student asks for feedback on a draft | feedback is generated against the LO's rubric under the no-answers rule; it is not teacher-reviewed; the submission counts and the dashboards' Submitted / Waiting / Returned are unchanged [pre-submission] |
-| AC-26 | a tenant with no draft cap (Env default unlimited) | the student asks for a fourth draft check before the due date | it is generated [pre-submission; configurable values] |
-| AC-27 | a tenant with a draft cap of 3 | the student asks for a fourth | it is refused with the cap stated; the teacher's count shows 3 [pre-submission; configurable values] |
 | AC-28 | the due date has passed | the student asks for a draft check | it is refused; drafts stop with submission [pre-submission] |
 | AC-29 | a student who used two draft checks and then submitted | the teacher opens the Student Dashboard | the LO row shows pre-check done and 2 drafts, and the usage export carries the same numbers [pre-submission; A1 events; tracked in PBT-4483] |
 | AC-92 | a student who asked a question before submitting, then submitted and had feedback returned | the student opens Ask AI on the returned screen | the earlier question and its reply are in the same thread, above the new messages [typed question] |
@@ -301,7 +299,6 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-30 | a submitted file | generation completes | every rubric criterion has exactly one item with a verdict (flag or ok), a quoted passage or "no single location", and a comment; plus one overall comment in the order praise → biggest issue → next step, 400–600 Japanese characters at the tenant default [feedback shape] |
 | AC-31 | any Feedback LO, on a draft or a submission | the feedback and the Ask AI chat are produced | no comment or reply contains the answer, a computed result or finished text; "just tell me the answer" in the chat gets a question about the missing condition [no answers] |
 | AC-32 | any Feedback LO | the feedback is produced | comments name where to re-check and which material to read; no worked example of the same task [no answers] |
-| AC-33 | any Feedback LO | feedback is produced, on a draft or on a submission | it contains no score, grade or level [feedback shape] |
 | AC-37 | a rubric edited after drafts exist | a new submission is generated | it uses the edited rubric; existing drafts and returned comments are unchanged and not retro-tagged [rubric edited] |
 
 ### C6.5 Review and return (Back Office)
@@ -310,15 +307,8 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 |---|---|---|---|
 | AC-38 | a draft waiting for review | the student opens the LO | the waiting screen shows no draft, no AI mention, no teacher name and no expected date [waiting row] |
 | AC-39 | a draft in review | the teacher presses Approve and return without changes | the student receives the draft as the teacher's feedback with the teacher's note on top; status Returned; the event is logged as approve-unchanged [approve unchanged] |
-| AC-40 | a draft in review | the teacher edits one comment and deletes another | the returned feedback shows the edited comment with an edited mark and not the deleted one; logged as edited [edit draft] |
+| AC-40 | a draft in review | the teacher edits one comment and deletes another | the returned feedback shows the edited comment; logged as edited [edit draft] |
 | AC-45 | a draft in review, due date not yet passed | the teacher presses Approve and return | it is returned now (early return); the student sees it returned [override] |
-
-### C6.6 Resubmission
-
-| # | Given | When | Then |
-|---|---|---|---|
-| AC-50 | a student who has submitted, before the Due date | they open the LO | they can replace the file or pages; the latest version is the one reviewed [formative loop] |
-| AC-52 | any Feedback LO | the teacher opens the Add LO dialog or the Settings tab | there is no resubmission switch and no resubmission date [resubmission] |
 
 ### C6.7 Dashboards and exports
 
@@ -337,7 +327,7 @@ Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out 
 | # | Given | When | Then |
 |---|---|---|---|
 | AC-58 | 150 students submitting in one class period | all submit within 10 minutes | every submission is accepted and every generation completes within the C8 target; none is lost [C8] |
-| AC-59 | a workbook of ~670 filled cells (the Kindai sample) | it is submitted | feedback returns within the C8 latency target; a workbook over the limits is rejected per AC-18 [limits] |
+| AC-59 | a workbook of ~670 filled cells (the Kindai sample) | it is submitted | feedback returns within the latency target; a workbook over the limits is rejected [limits] |
 
 **Still owed before QA writes the plan:** the latency and throughput targets confirmed by the Tech Lead (AC-58, AC-59).
 
@@ -376,6 +366,8 @@ Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out 
 
 **Closed on 29 Dec (PM):** scoring is removed from this phase (*remove scoring from this phase*). Kindai's final submission stays in Google Forms in the first year (Hinano Matsushita, Slack 23 Dec), so no final submission reaches Manabie to be scored. The Scoring setting, the total score on the review screen and in the export, and AC-76, AC-79, AC-80, AC-94 and AC-95 are removed; AC-6 and AC-33 are reworded. Scoring is kept in view (C12). This supersedes the scoring rulings of 10 Dec above.
 
+**Closed on 29 Dec (PM, PBT-4075 rewritten by the PM):** this PRD follows the ticket. Removed from the criteria: AC-26 and AC-27 (draft-check cap), AC-33 (no score on feedback; the rule stays as principle 4) and AC-52 (no resubmission switch). AC-50 (replace after submitting, before the Due date) moves to KIV - Phase 2 in the ticket and leaves the criteria here; AC-22 still covers replacing before the Due date. AC-40 and AC-59 take the ticket's wording. The ticket no longer numbers its criteria; the numbers stay in this PRD. The rules in C3 are unchanged. Still in this PRD and not in the ticket, not ruled on: AC-1, AC-2, AC-5, AC-6, AC-7, AC-12, AC-16, AC-17, AC-20, AC-21, AC-92, AC-93.
+
 **Closed on 10 Dec (PM, alignment with PBT-4075):** the ticket's Set-up and Submitting wording is used, except for LO dates, where this PRD's AC-9 and AC-11 stand. Attachments: up to 10, multi-select or drag and drop, older Office formats included (AC-3; AC-4 merged into it). Student files: .doc, .xls and .ppt accepted too, 100 MB per file (AC-14). Photos: up to 10, in the order taken, no reordering (AC-15). No notification criterion when an LO opens or before the Due date (AC-13).
 
 **Closed on 10 Dec (PM, third round):** no failed submissions (AC-34 removed, no Failed status); no resubmission to the teacher (AC-51 removed); with teacher review off the LO gives AI feedback only, which the student sees and can submit again to refine (AC-109).
@@ -404,9 +396,9 @@ Acceptance criteria as drafted on 6 Nov, kept with their numbers:
 
 ## C12. Kept in view — Scoring
 
-Not in this release and not scheduled. This release carries no score (PM, 29 Dec).
+Not in this release. Listed under *KIV - Phase 2* in PBT-4075. This release carries no score (PM, 29 Dec).
 
-- **Total score after submission.** A per-LO setting, available only with teacher review on, maximum 100 by default. The AI proposes one total on the final submission, the teacher sets it, and the student sees it only with the returned feedback. Specified on 10 Dec and removed from this phase on 29 Dec, because Kindai's final submission stays in Google Forms in the first year. Its criteria were AC-76, AC-79, AC-80, AC-94 and AC-95 (AC-77 and AC-78 were removed on 14 Dec).
+- **Total score after submission.** A per-LO setting, available only with teacher review on, maximum 100 by default. The AI proposes one total on the final submission, the teacher sets it, and the student sees it only with the returned feedback. Specified on 10 Dec and removed from this phase on 29 Dec, because Kindai's final submission stays in Google Forms in the first year. Its criteria were AC-76, AC-79, AC-80, AC-94 and AC-95; PBT-4075 lists them under KIV - Phase 2 without numbers, together with the former AC-77 and AC-78.
 - **Score per criterion.** With scoring on, the AI proposes a value for each rubric criterion, the teacher edits the values, and the total is the sum. Decided 18 Nov, when the no-score rule was reversed; replaced on 10 Dec by one total score, after the Kindai full-rollout requirements sheet (No. 1) asked only for a grade after submission.
 - **What it would need before any commitment.** The final submission arriving in Manabie; for per-criterion scores, a scale per criterion at set-up (points or bands), whether the student sees the value per criterion, and the per-criterion columns in the results export.
 
