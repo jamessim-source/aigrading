@@ -8659,7 +8659,7 @@ GS_EN = dict(
     gs_g_pre=["The teacher signs in with their Google Workspace for Education account.", "The assignment form opens once the class is chosen, because Manabie sends the type as assignment.", "Filled in by Manabie: the title, the instructions and the attached link.", "Added by the teacher in this pop-up: the Google Form link, in the instructions."],
     gs_s_steps=["1 · Classroom: the assignment", "2 · Manabie: sign in", "3 · Manabie: AI Feedback", "4 · Back to Classroom: submit"],
     gs_s_cl_bar="Google Classroom (wireframe)", gs_s_posted="Posted by Prof. Yasumoto", gs_s_open="Open in Manabie", gs_s_form="Google Forms (wireframe)",
-    gs_s_login_h="Sign in to Kindai University", gs_s_google="Sign in with Google", gs_s_or="or", gs_s_id="User ID", gs_s_pw="Password", gs_s_login="Sign in", gs_s_login_n="The Organization ID screen is skipped: the link carries the organisation.",
+    gs_s_login_h="Sign in to Kindai University", gs_s_google="Sign in with Google", gs_s_or="or", gs_s_id="User ID", gs_s_pw="Password", gs_s_login="Sign in", gs_s_login_n="Google sign-in only: no User ID and password form. The Organization ID screen is skipped, because the link carries the organisation.",
     gs_s_fb_bar="AI Feedback", gs_s_fb_ask="Ask the AI a question", gs_s_fb_draft="Get AI feedback on a draft", gs_s_fb_n="After sign-in the student lands on this assignment (or on their assignment list in the simpler version; not decided).",
     gs_s_back_n="The student returns to the Classroom tab, opens the Form link in the instructions and submits the final version there.", gs_s_form_h="Final submission", gs_s_form_file="Add file", gs_s_form_send="Submit",
 )
@@ -8681,7 +8681,7 @@ GS_JA = dict(
     gs_g_pre=["先生は自分のGoogle Workspace for Educationアカウントでログインします。", "Manabieが種類をassignmentで送るため、クラスを選ぶと課題の作成画面が開きます。", "Manabieが入力するもの：タイトル、説明、添付リンク。", "先生がこのポップアップで追加するもの：説明の中のGoogleフォームのリンク。"],
     gs_s_steps=["1 ・ Classroom：課題", "2 ・ Manabie：ログイン", "3 ・ Manabie：AIフィードバック", "4 ・ Classroomに戻る：提出"],
     gs_s_cl_bar="Google Classroom（ワイヤーフレーム）", gs_s_posted="保本先生が投稿", gs_s_open="Manabieで開く", gs_s_form="Googleフォーム（ワイヤーフレーム）",
-    gs_s_login_h="近畿大学にログイン", gs_s_google="Googleでログイン", gs_s_or="または", gs_s_id="ユーザーID", gs_s_pw="パスワード", gs_s_login="ログイン", gs_s_login_n="組織IDの入力画面は表示されません。リンクに組織が含まれているためです。",
+    gs_s_login_h="近畿大学にログイン", gs_s_google="Googleでログイン", gs_s_or="または", gs_s_id="ユーザーID", gs_s_pw="パスワード", gs_s_login="ログイン", gs_s_login_n="Googleログインのみで、ユーザーIDとパスワードの入力欄はありません。リンクに組織が含まれているため、組織IDの入力画面も表示されません。",
     gs_s_fb_bar="AIフィードバック", gs_s_fb_ask="AIに質問する", gs_s_fb_draft="下書きにAIフィードバックをもらう", gs_s_fb_n="ログイン後、学生はこの課題に移動します（簡易版では課題一覧。未決定）。",
     gs_s_back_n="学生はClassroomのタブに戻り、説明にあるフォームのリンクを開いて、そこで最終版を提出します。", gs_s_form_h="最終提出", gs_s_form_file="ファイルを追加", gs_s_form_send="送信",
 )
@@ -8787,8 +8787,7 @@ def gs_student(S, L):
              f'<div class="gs-box fill" style="display:flex;gap:10px;align-items:center">{mi("link", 20, "#1976D2")}<span><b style="font-weight:500">{S["gs_s_open"]}</b><br><span style="font-size:11px;color:#616161">learner.manabie.io</span></span></div>')
     lg = win("Manabie", f'<div style="font-size:17px;font-weight:500;text-align:center;margin-top:8px">{S["gs_s_login_h"]}</div>'
              f'<div class="gs-gbtn" style="border-color:#1976D2;color:#1976D2">{mi("person", 20)}{S["gs_s_google"]}</div>'
-             f'<div class="gs-or">{S["gs_s_or"]}</div><div class="gs-in">{S["gs_s_id"]}</div><div class="gs-in">{S["gs_s_pw"]}</div>'
-             f'<div class="gs-gbtn" style="background:#EEEEEE;border-color:#EEEEEE;color:#616161">{S["gs_s_login"]}</div>')
+             '')
     fb = win(S["gs_s_fb_bar"], head(S["nf_lo"], S["t_course_name"]) + tile("spark", S["gs_s_fb_ask"]) + tile("rateReview", S["gs_s_fb_draft"]))
     fm = win(S["gs_s_form"], head(S["gs_s_form_h"], S["nf_lo"]) + tile("cloudUp", S["gs_s_form_file"], "border-style:dashed")
              + f'<span class="gs-pbtn" style="align-self:flex-start">{S["gs_s_form_send"]}</span>')
