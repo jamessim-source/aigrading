@@ -199,6 +199,7 @@ Out of scope in Phase 1:
 | **Editing dates in bulk** | On the Syllabus tab, Edit dates turns the date columns into inputs for every LO. "Show dates for" switches the columns to the dates one class actually has | |
 | **Classes are optional** | A course with no classes uses the usual course enrolment. In a course with classes, a student in none of them is Unassigned and gets the LO's dates | |
 | **Adding students to a class** | The teacher adds students to a class by picking existing students of the school; they get that class's dates | Joining by join code or QR code is kept in view for Phase 2 (PM, 29 Dec) |
+| **Student and teacher accounts** | Created by Manabie by bulk import from the client's list (for Kindai, with university emails) before the teacher adds students. The teacher does not create accounts | PM, 29 Dec |
 | **Every student gets every LO** | All students of the course get every LO of its syllabus | Assigning to one class only is not in Phase 1 |
 | **Existing clients** | Nothing changes: course dates, LO availability and study plan dates work as they do today | The flag is off for them |
 | **Study plan dates on the same LO** | Not supported in Phase 1: a tenant uses this flow or the study plan flow for a course, not both on one LO | The two merge in Phase 2 |
