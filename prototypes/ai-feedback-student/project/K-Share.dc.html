@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>Classroomで共有 — LO：最終提出リンクと「Classroomで共有」ボタン</title>
+<title>Classroomで共有 — LO：学生が開くリンクと「Classroomで共有」ボタン</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -855,6 +855,7 @@ table.m table.inner tbody tr.det .tp-ins>svg{margin-top:2px}
 .gs-opt{padding:8px 12px;font-size:14px;border-radius:4px}.gs-opt.on{background:#E3F2FD;color:#0B79D0;font-weight:500}
 .gs-pbtn{align-self:flex-end;height:36px;padding:0 20px;border-radius:4px;background:#1976D2;color:#fff;font-weight:500;font-size:14px;display:flex;align-items:center}
 .gs-link{color:#1976D2;overflow-wrap:anywhere}
+.gs-typed{background:#FFF8E1;border:1px dashed #F9A825;border-radius:3px;padding:1px 4px}
 .gs-cap{font-size:12px;color:#616161;line-height:1.5;max-width:300px}
 .gs-pre{margin:0;padding:0 0 0 18px;font-size:12px;color:#616161;line-height:1.6}
 .gs-gbtn{height:44px;border:1px solid #BDBDBD;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:500;font-size:14px}
@@ -873,12 +874,11 @@ table.m table.inner tbody tr.det .tp-ins>svg{margin-top:2px}
   <div class="gs-grid">
     <div class="gs-card">
       <h3>Google Classroom</h3><p class="gs-sub">Google Classroomで授業を運営し、最終提出をGoogleフォームで集めるクラス向けです。</p>
-      <div><div class="gs-row"><label class="field"><span class="lbl">最終提出リンク</span><span class="in"><span class="num">https://forms.gle/kZ3example8Qd</span><span class="gr"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;display:block"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></span></span></label></div><p class="gs-h">任意。学生が最終版を提出するGoogleフォーム（または任意のページ）のURLを貼り付けます。Classroomに送る説明に追加されます。</p></div>
       <div><div class="gs-row"><label class="field"><span class="lbl">学生が開くリンク</span><span class="in" style="background:#F5F5F5;color:#616161;border-color:#E0E0E0"><span class="num" style="font-size:13px">https://learner.manabie.io/#/ai_feedback?organization_id=kindai&assignment_id=123</span></span></label><span class="tbtn outlined" style="margin-top:4px;flex:0 0 auto"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;display:block"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>コピー</span></div><p class="gs-h">この課題をManabie（Web）で開きます。ログインしていない学生には、先に近畿大学のログイン画面が表示されます。</p></div>
       <div><a href="K-Google.dc.html" style="color:inherit"><span class="gs-share"><span class="gs-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0;display:block"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></span>Classroomで共有</span></a><p class="gs-h">LOを公開すると使えます。Googleのポップアップが開きます。そこで「割り当て」を押すまで投稿されません。</p></div>
-      <div><div class="gs-lbl">Classroomに送る内容</div><div class="gs-kv"><span class="k">リンク（url）</span><span>学生が開くリンク</span><span class="k">タイトル（title）</span><span>LO名</span><span class="k">説明（body）</span><span>LOの説明と最終提出リンク</span><span class="k">種類（itemtype）</span><span>assignment（課題）</span></div></div>
+      <div><div class="gs-lbl">Classroomに送る内容</div><div class="gs-kv"><span class="k">リンク（url）</span><span>学生が開くリンク</span><span class="k">タイトル（title）</span><span>LO名</span><span class="k">説明（body）</span><span>LOの説明。Googleフォームのリンクは、先生がGoogleのポップアップで追加します</span><span class="k">種類（itemtype）</span><span>assignment（課題）</span></div></div>
     </div>
-    <div class="gs-card"><h3>流れ</h3><ol class="gs-steps"><li><span class="n">1</span><span>先生がAIフィードバックのLOを作成し、Googleフォームのリンクを「最終提出リンク」に貼り付けます。</span></li><li><span class="n">2</span><span>先生がLOを公開し、「Classroomで共有」を押します。</span></li><li><span class="n">3</span><span>Googleのポップアップが開き、Manabieのリンク・タイトル・説明が入力済みになっています。先生はクラスを選び、内容を確認して投稿します。</span></li><li><span class="n">4</span><span>学生はClassroomで課題を開き、Manabieのリンクを押してAIフィードバックに入ります。</span></li><li><span class="n">5</span><span>学生はAIに相談し、フィードバックを受けて修正します。</span></li><li><span class="n">6</span><span>学生はClassroomの課題に戻り、フォームのリンクから最終版を提出します。</span></li></ol></div>
+    <div class="gs-card"><h3>流れ</h3><ol class="gs-steps"><li><span class="n">1</span><span>先生がManabieでAIフィードバックのLOを作成します。</span></li><li><span class="n">2</span><span>先生がLOを公開し、「Classroomで共有」を押します。</span></li><li><span class="n">3</span><span>Googleのポップアップが開き、Manabieのリンク・タイトル・説明が入力済みになっています。先生はクラスを選び、説明にGoogleフォームのリンクを追加して投稿します。</span></li><li><span class="n">4</span><span>学生はClassroomで課題を開き、Manabieのリンクを押してAIフィードバックに入ります。</span></li><li><span class="n">5</span><span>学生はAIに相談し、フィードバックを受けて修正します。</span></li><li><span class="n">6</span><span>学生はClassroomの課題に戻り、フォームのリンクから最終版を提出します。</span></li></ol></div>
   </div>
 </div>
 </div>

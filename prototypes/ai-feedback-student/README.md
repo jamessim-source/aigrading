@@ -551,7 +551,8 @@ The course Start–End (the top of the date hierarchy on H1) is shown beside the
 
 Boards `K-Share`, `K-Google` and `K-Student` (K1 to K3) draw the PM's flow from the #jp_sales thread of 27 Dec
 for Kindai's first year, where Google Classroom stays the hub and the final submission stays in Google Forms:
-a **Final submission link** field and a **Share to Classroom** button on the published LO, Google's pop-up as a
+the link students open and a **Share to Classroom** button on the published LO (no Final submission link
+field: the teacher adds the Google Form link to the instructions in Google's pop-up; PM comment, 29 Dec), Google's pop-up as a
 wireframe (choose class, the pre-filled assignment, Assign), and the student's path (Classroom → Manabie sign-in
 with Google → AI Feedback → back to Classroom → Google Forms). The parameters sent (`url`, `title`, `body`,
 `itemtype=assignment`) follow Google's Classroom share button guide. On the live canvas the boards sit to the
