@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-29, revision 18 (from the working PRD v1.66) |
+| **Version** | 2026-12-29, revision 19 (from the working PRD v1.67) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -74,12 +74,12 @@ Agreement between the AI's draft and the teacher's returned text is a KPI, never
 
 ## A3. Business rules owned by Biz (decided 6 Nov; sign-off: Takuya Homma)
 
-1. **Responsibility for a returned comment sits with the teacher.** With teacher review on, the teacher who pressed Approve and return owns it. With review off, the feedback is the AI's alone: the student sees it and can submit again for more AI feedback; it is not teacher-reviewed, and there is no official feedback and no score (PM, 10 Dec). A tenant may lock review on.
+1. **Responsibility for a returned comment sits with the teacher.** Teacher review is always on: every submission's feedback is reviewed and returned by a teacher, and the teacher who pressed Approve and return owns it. There is no setting to turn review off (PM, 29 Dec).
 2. **No product accuracy claim in sales.** Sales may cite a client's own measured figures with their source.
 3. **Pricing: per student per month, flat.** ¥900 AI Tutor + ¥700 AI Feedback under 1,000 students (Kindai). Per-report pricing is not offered.
 4. **No score in this release.** The student never sees a score, grade or level, before or after submission. Scoring is kept in view (C12).
 5. **Data and rights.** Past graded submissions are an input under the tenant's consent terms; textbook text needs the publisher's permission; lecture slides remain a legal review item (owner: Takuya Homma).
-6. **Who may turn teacher review off:** any teacher who can edit the LO; a tenant may lock it on.
+6. **Teacher review cannot be turned off** by a teacher or a tenant (PM, 29 Dec).
 
 ---
 
@@ -145,7 +145,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 - **Submission.** PDF, Word (.docx/.doc), Excel (.xlsx/.xls) and PowerPoint (.pptx/.ppt) as they are, up to 100 MB per file (no export-to-PDF step), and up to 10 photos of handwritten pages kept in the order they were taken. On the app and on the learner web alike.
 - **A typed question before submitting.** It opens the LO's Ask AI chat, the same thread the student has after return. It is not a submission.
 - **AI feedback before submission.** Per-LO switch, default on; unlimited by default; never teacher-reviewed; never a submission.
-- **Teacher review.** Per-LO switch, default on. The queue is Course › Submission Grading filtered to the AI Feedback type. The teacher edits or deletes the draft comments and returns. With review off, the student gets AI feedback only, sees it at once and can submit again for more.
+- **Teacher review.** Always on; there is no switch. The queue is Course › Submission Grading filtered to the AI Feedback type. The teacher edits or deletes the draft comments and returns.
 - **Dashboards and exports.** AI Feedback data in the Group and Student Dashboards; three export shapes. Tracked in a separate ticket, PBT-4483.
 
 **Out of scope**
@@ -156,6 +156,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 - Teacher-only import mode: kept in view for Kindai's Correspondence Education Division (C11).
 - Submitting again after feedback has been returned (next phase).
 - Replacing a submission after it has been submitted: kept in view for Phase 2 (PM, 29 Dec).
+- A setting to turn teacher review off (removed 29 Dec, PM): teacher review is always on.
 - Removed on 10 Dec (PM, review of the PBT-4075 criteria): a **Dismiss** action with reasons, **adding a missed issue**, and rubric versions made from review corrections (the teacher edits or deletes comments); **Send back**; **Highlight for class**; **automatic return when teacher review is off**; a **Failed** status for a submission, the teacher's Retry and feedback written by hand; **any resubmission to the teacher**; a late-accept rule; behaviour when the feature is switched off mid-term.
 - A per-LO switch to hide the chat step.
 - Any score, grade or level on any feedback, before or after submission.
@@ -191,12 +192,11 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 | **The rubric's rules bind the chat** | Where the rubric states a rule for the task (for example "do not use functions"), Ask AI suggests nothing the rule forbids, before submitting or after return | |
 | **Typed question before submitting** | Answered under the no-answers rule with the LO's material and rubric as context. Not a submission; not reviewed; does not change Submitted / Waiting / Returned; kept in the chat record the teacher can read; does not count against a draft-check cap | Character limit Env default 2,000, Tenant-level. Questions before submitting stop at the Due date |
 | **AI feedback before submission** | Generated by the same engine against the same rubric. Not teacher-reviewed, not a submission. Unlimited until the LO closes; a tenant may cap it. The teacher sees pre-check done and the count per student. **Never carries a score** | Per-LO switch, default on |
-| **Student replaces the submission** | **Not in Phase 1; kept in view for Phase 2 (PM, 29 Dec).** As specified for Phase 2: until the Due date the student replaces the file or pages freely; the latest is the current submission; earlier ones are kept as versions the teacher can see. The Target deadline does not stop a replacement | Submitting again for AI feedback stays in Phase 1: AI feedback on drafts before submission, and submitting again when teacher review is off. Only submitting again for teacher review is Phase 2 (PM, 29 Dec) |
+| **Student replaces the submission** | **Not in Phase 1; kept in view for Phase 2 (PM, 29 Dec).** As specified for Phase 2: until the Due date the student replaces the file or pages freely; the latest is the current submission; earlier ones are kept as versions the teacher can see. The Target deadline does not stop a replacement | Submitting again for AI feedback stays in Phase 1, as AI feedback on drafts before submission. Only submitting again for teacher review is Phase 2 (PM, 29 Dec) |
 | **Waiting for review** | The student sees the waiting screen as designed in Figma (PM, 29 Dec) | |
 | **Teacher approves unchanged** | The draft is returned as the teacher's feedback with the teacher's note on top; status Returned | Logged as approve-unchanged |
 | **Teacher edits** | The teacher edits or deletes individual comments, and writes the note; an edited comment carries an edited mark | Logged as edited |
 | **Teacher edits the draft** | The teacher edits or deletes any comment before return. There is no Dismiss action, no reason list, no adding a missed issue, and review does not create rubric versions | Returned feedback shows an edited mark on edited comments |
-| **Teacher review off** | The LO gives AI feedback only. The student submits, sees the AI feedback at once, and can submit again for further AI feedback, as often as they like until the Due date. Nothing goes to a teacher for review, nothing is returned by a teacher, and there is no score | A tenant may lock review on |
 | **Photographed or handwritten pages** | The read-check shows the recognised text with low-confidence spans marked unconfirmed; the student can correct them. Unconfirmed spans are excluded from typo, format and character-count findings. A figure the pipeline cannot read is reported as unread, not judged | |
 | **Generation fails after a submission** | There is no Failed status and no Retry action. A submission is never shown as failed to the teacher or the student | How the engine guarantees a draft for every submission is the Tech Lead's (C10) |
 | **Feedback before submission fails** | The student sees "Please try again" and can ask again; the attempt is logged as failed | |
@@ -224,10 +224,10 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 
 Each is a set of boards in the prototype, in Japanese and English.
 
-- **Teacher — set-up.** In the course's Syllabus tab, Add LO → type AI Feedback → name, description, dates, switches (teacher review, AI feedback before submission) → the LO is created Unpublished → Content tab: upload material, Generate, edit the rubric → Publish. *(The course page and the Add LO dialog are specified in the New course / LO flow PRD.)*
+- **Teacher — set-up.** In the course's Syllabus tab, Add LO → type AI Feedback → name, description, dates, the AI feedback before submission switch → the LO is created Unpublished → Content tab: upload material, Generate, edit the rubric → Publish. *(The course page and the Add LO dialog are specified in the New course / LO flow PRD.)*
 - **Teacher — review.** Course › Submission Grading filtered to AI Feedback → the LO's overview → the review screen: the submission beside the draft comments; edit or delete a comment; Approve and return.
 - **Teacher — dashboards.** Group Dashboard (topic and LO views) and Student Dashboard with the Feedback LO's counts, versions, draft checks, flagged criteria and exports.
-- **Student — PC.** Course → LO → assignment screen: ask the AI a question, get feedback on a draft, submit a file or photos → waiting → returned: the teacher's note, the submission with numbered underlines beside the comment cards, Ask AI. With teacher review off: submit → AI feedback at once → submit again for more.
+- **Student — PC.** Course → LO → assignment screen: ask the AI a question, get feedback on a draft, submit a file or photos → waiting → returned: the teacher's note, the submission with numbered underlines beside the comment cards, Ask AI.
 - **Student — mobile.** The same, with snap (camera, crop, page review) as a third way to submit.
 
 **Design.** Figma is the design reference and should reflect the designs and use cases in this PRD; layout is decided there, not here. The page "Course new structure" holds the student flow (topic detail, get feedback, submit for review, and "Ask about the assignment" as a chat that replaces typing an answer), the teacher's manual review, and the group and student dashboards. The 0→1 flow holds Back Office course set-up.
@@ -240,7 +240,7 @@ Each is a set of boards in the prototype, in Japanese and English.
 | **Rubric** (コメントの観点) | The one list of criteria for the LO, generated and edited by the teacher |
 | **Feedback on a draft** (提出前のAIフィードバック) | AI feedback before submission; never reviewed, never a submission |
 | **Ask AI** | The chat on the LO; one thread before and after return |
-| **Teacher review** (先生の確認) | The per-LO switch that routes drafts through Submission Grading |
+| **Teacher review** (先生の確認) | The teacher's review of every draft in Submission Grading before it is returned; always on |
 | **Submission statuses** | 未確認 Not Reviewed · 確認中 In Review · 返却済み Returned |
 | **AI Grading / AI Marking** | The two scoring products: paper and photo submissions, and Assessment LO submissions. Not this PRD |
 
@@ -258,8 +258,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-2 | an AI Feedback LO with a generated rubric | the teacher adds, renames or deletes criteria and presses Regenerate | every criterion the teacher edited or added is still present with its title and position unchanged; none is merged or dropped [criteria fidelity] |
 | AC-3 | an LO with a generated rubric or no rubric, and up to 10 attachments added (PDF, XLSX/XLS, CSV, DOCX/DOC, PPTX/PPT; multi-select in the file selector or several files dragged in) | the teacher presses Generate or Generate again | the rubric is generated from all attachments [criteria fidelity] |
 | AC-5 | the Add LO dialog and the LO's Settings tab | the teacher reads every setting | there is no control for how much the AI gives away; no answer-level field exists at LO, tenant or environment level [no answers] |
-| AC-6 | the Add LO dialog | the teacher leaves teacher review and pre-submission feedback untouched | review = on and pre-submission feedback = on are saved [review-off row; pre-submission] |
-| AC-7 | a tenant that has locked teacher review on | a teacher opens the LO settings | the teacher-review switch is disabled and reads as locked [review-off row] |
+| AC-6 | the Add LO dialog | the teacher leaves pre-submission feedback untouched | pre-submission feedback = on is saved; the dialog and the Settings tab have no teacher-review switch [pre-submission] |
 | AC-8 | a published LO whose Start date has passed, inside the course period | a student opens the course | the LO is clickable and on the To-do [publish row; dates] |
 | AC-9 | a Feedback LO with no dates set | the teacher presses Publish | the LO is published; students see it from publication and it does not close until a Due date is set [publish row; dates] |
 | AC-10 | a published LO whose start date is in the future | a student opens the course | the LO shows its start date and is not clickable [publish row] |
@@ -371,6 +370,8 @@ Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out 
 **Closed on 29 Dec (PM, second round):** *qr code, replacing a submission, scores to kiv to phase 2, waiting screen just follow the figma*. Replacing a submission is Phase 2 (AC-22 removed; AC-50 already moved). Joining by QR code is Phase 2 (New course / LO flow PRD, AC-87 removed there). Scores are Phase 2 (C12). The waiting screen follows the Figma design (AC-38 reworded).
 
 **Closed on 29 Dec (PM, third round):** *resubmitting for teacher review is not required, but they can resubmit for AI feedback*. In Phase 1 a student submits again for AI feedback as often as they like (drafts before submission; and after submitting when teacher review is off). Submitting again for the teacher's review is Phase 2. The Teacher review off rule in C3 is unchanged.
+
+**Closed on 29 Dec (PM, fourth round):** *remove the teacher review off setting - by default teacher review is on*. Teacher review is always on and has no switch, for a teacher or a tenant. The Teacher review off rule and AC-7 are removed and AC-6 is reworded. A student submits again for AI feedback through drafts before submission only; this supersedes the review-off wording in the rounds above and in the 10 Dec rulings.
 
 **Closed on 10 Dec (PM, alignment with PBT-4075):** the ticket's Set-up and Submitting wording is used, except for LO dates, where this PRD's AC-9 and AC-11 stand. Attachments: up to 10, multi-select or drag and drop, older Office formats included (AC-3; AC-4 merged into it). Student files: .doc, .xls and .ppt accepted too, 100 MB per file (AC-14). Photos: up to 10, in the order taken, no reordering (AC-15). No notification criterion when an LO opens or before the Due date (AC-13).
 
