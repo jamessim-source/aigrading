@@ -33,6 +33,7 @@
 ### Change log
 | Date | Version | Author | Change | Status | Approved by |
 |------|---------|--------|--------|--------|-------------|
+| 2026-12-29 | v1.63 | James Sim (drafted with Claude) | **Scoring removed from this phase** (PM, 29 Dec: *remove scoring from this phase*). Kindai's final submission stays in Google Forms in the first year (Hinano Matsushita, Slack #jp_sales, 23 Dec), so no final submission reaches Manabie to be scored. In the Confluence PRD the Scoring setting, the total score on the review screen and in the export, section C6.9 and AC-76, AC-79, AC-80, AC-94 and AC-95 are removed; AC-6 and AC-33 are reworded to carry no score; C12 becomes *Kept in view — Scoring* and holds the total score and score per criterion. Sections of this working PRD that describe scoring keep their earlier wording as history. | Draft | — |
 | 2026-12-17 | v1.62 | James Sim (drafted with Claude) | **Class dates are the equivalent of the study plan pattern** (PM, 17 Dec, comment on board H1: *this will be the equivalent of the current study plan pattern concept for the study plan flow*). Noted on board H1's Class row (EN and JA) and in the course-flow PRD (hierarchy level 4 and the Phase 2 table). | Draft | — |
 | 2026-12-17 | v1.61 | James Sim (drafted with Claude) | **LO publish date added to the hierarchy of dates** (PM, 17 Dec, comment on board H1: *there's an additional date under book management for publish LO now or publish LO at specific date - that controls visibility of the LOs*). Board H1 (EN and JA; board height 1640 to 1740) and the course-flow PRD (Background, hierarchy level 2, What a student gets) now list it beside LO availability. | Draft | — |
 | 2026-12-17 | v1.60 | James Sim (drafted with Claude) | **Course-level dates are the student's course enrolment dates** (PM, 17 Dec, comment on board H1: *this is student course enrollment date*). Board H1 (EN and JA) and the course-flow PRD now say so: hierarchy level 1, the course period term, AC-89. AC-90 and the date validation rule are unchanged and raised as open question 10 of the course-flow PRD, since a per-student period gives an LO date nothing single to be checked against. | Draft | — |
@@ -1129,13 +1130,13 @@ QA builds the test plan from this section. Each criterion is one Given / When / 
 
 | # | Given | When | Then |
 |---|---|---|---|
-| AC-76 | an LO with scoring on and the maximum left at its default of 100 | a submission's draft is generated | the draft carries one proposed total between 0 and 100; no criterion carries a value [total score] |
+| ~~AC-76~~ | *Removed 29 Dec with scoring (PM)* | | |
 | ~~AC-77~~ | *Removed 14 Dec (PM)* | | |
 | ~~AC-78~~ | *Removed 14 Dec (PM)* | | |
-| AC-79 | a returned submission whose total the teacher changed | the log is read | the submission carries the proposed value, the final value and an edited flag set to true [total score; A1 event] |
-| AC-80 | a returned, scored submission | the teacher edits the rubric | the returned score is unchanged [total score] |
-| AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
-| AC-95 | an LO with returned, scored submissions | the teacher exports results | each submission's row carries the final total and the maximum [total score; export module] |
+| ~~AC-79~~ | *Removed 29 Dec with scoring (PM)* | | |
+| ~~AC-80~~ | *Removed 29 Dec with scoring (PM)* | | |
+| ~~AC-94~~ | *Removed 29 Dec with scoring (PM)* | | |
+| ~~AC-95~~ | *Removed 29 Dec with scoring (PM)* | | |
 | AC-96 | an LO with scoring on, one submission file and one rubric version | before UAT, the draft is generated 10 times for that same file | the spread of the proposed totals (lowest, highest, median) is measured and reported to the client; there is no pass or fail threshold, because a submission is scored once and the teacher sets the final score [total score; measurement, not a gate] |
 | AC-100 | an LO with teacher review off | the teacher opens the Add LO dialog or the Settings tab | the Scoring switch is off and cannot be turned on; turning teacher review off on an LO with scoring on turns scoring off [total score] |
 | AC-101 | a returned, scored submission | the student opens the returned feedback | the total and the maximum are shown with the feedback; before return the student sees no score on any screen [total score] |

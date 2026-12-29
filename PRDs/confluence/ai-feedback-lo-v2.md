@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | **Status** | Draft — tech review |
-| **Version** | 2026-12-14, revision 14 (from the working PRD v1.59) |
+| **Version** | 2026-12-29, revision 15 (from the working PRD v1.63) |
 | **Product Manager** | James Sim |
 | **Biz Owner** | Takuya Homma |
 | **Tech Owner** | To be confirmed |
@@ -16,9 +16,9 @@
 
 ## 0. Summary
 
-AI Feedback becomes a learning-objective (LO) type. A teacher adds a Feedback LO inside a course, uploads the material and edits the rubric the AI generates from it. Students submit a file or photos from the app or the web, can ask the AI a question and get AI feedback on drafts before submitting, and receive feedback per rubric criterion after the teacher has reviewed and returned it. Where scoring is on, the AI proposes one total score after submission and the teacher sets it.
+AI Feedback becomes a learning-objective (LO) type. A teacher adds a Feedback LO inside a course, uploads the material and edits the rubric the AI generates from it. Students submit a file or photos from the app or the web, can ask the AI a question and get AI feedback on drafts before submitting, and receive feedback per rubric criterion after the teacher has reviewed and returned it.
 
-How a course, its syllabus, LO dates and classes are set up is specified in the **New course / LO flow** PRD. This PRD covers the Feedback LO itself: rubric, submission, AI feedback, review, return, scoring, dashboards and exports.
+How a course, its syllabus, LO dates and classes are set up is specified in the **New course / LO flow** PRD. This PRD covers the Feedback LO itself: rubric, submission, AI feedback, review, return, dashboards and exports.
 
 ---
 
@@ -63,7 +63,6 @@ Kindai requirements sheet: https://docs.google.com/spreadsheets/d/1SCTZ2QDbQ5ekx
 - Per student × LO: pre-check done and the draft-check count; versions with the time of the first and the latest; chat questions; criterion verdicts per version.
 - Per teacher action: approve unchanged, edited, review seconds.
 - Per class × LO: usage share (students who used the check ÷ enrolled), returned count.
-- Per scored submission: the proposed total, the final total and whether the teacher changed it.
 
 Agreement between the AI's draft and the teacher's returned text is a KPI, never an acceptance criterion.
 
@@ -78,7 +77,7 @@ Agreement between the AI's draft and the teacher's returned text is a KPI, never
 1. **Responsibility for a returned comment sits with the teacher.** With teacher review on, the teacher who pressed Approve and return owns it. With review off, the feedback is the AI's alone: the student sees it and can submit again for more AI feedback; it is not teacher-reviewed, and there is no official feedback and no score (PM, 10 Dec). A tenant may lock review on.
 2. **No product accuracy claim in sales.** Sales may cite a client's own measured figures with their source.
 3. **Pricing: per student per month, flat.** ¥900 AI Tutor + ¥700 AI Feedback under 1,000 students (Kindai). Per-report pricing is not offered.
-4. **What the student sees of a score.** Never a preliminary AI assessment and never a number before submission. The student sees the teacher-set total only with the returned feedback.
+4. **No score in this release.** The student never sees a score, grade or level, before or after submission. Scoring is kept in view (C12).
 5. **Data and rights.** Past graded submissions are an input under the tenant's consent terms; textbook text needs the publisher's permission; lecture slides remain a legal review item (owner: Takuya Homma).
 6. **Who may turn teacher review off:** any teacher who can edit the LO; a tenant may lock it on.
 
@@ -133,7 +132,7 @@ Secondary jobs served by the same engine:
 
 ## C1. Solution summary
 
-A teacher adds a **Feedback LO** in a course's syllabus, uploads the material, and edits the rubric the AI generates from it. Students submit a file or photos; before submitting they can type a question to the AI and get AI feedback on drafts. After submission the AI drafts feedback per rubric criterion, with one total score where scoring is on. The teacher reviews, edits and returns it in Submission Grading. Dashboards and exports carry the record.
+A teacher adds a **Feedback LO** in a course's syllabus, uploads the material, and edits the rubric the AI generates from it. Students submit a file or photos; before submitting they can type a question to the AI and get AI feedback on drafts. After submission the AI drafts feedback per rubric criterion. The teacher reviews, edits and returns it in Submission Grading. Dashboards and exports carry the record.
 
 To the student the LO is called **Feedback**; "AI Feedback" is the Back Office name. The student is never told AI was involved in the returned feedback.
 
@@ -146,20 +145,19 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 - **Submission.** PDF, Word (.docx/.doc), Excel (.xlsx/.xls) and PowerPoint (.pptx/.ppt) as they are, up to 100 MB per file (no export-to-PDF step), and up to 10 photos of handwritten pages kept in the order they were taken. On the app and on the learner web alike.
 - **A typed question before submitting.** It opens the LO's Ask AI chat, the same thread the student has after return. It is not a submission.
 - **AI feedback before submission.** Per-LO switch, default on; unlimited by default; never teacher-reviewed; never a submission.
-- **Teacher review.** Per-LO switch, default on. The queue is Course › Submission Grading filtered to the AI Feedback type. The teacher edits or deletes the draft comments, sets the total, and returns. With review off, the student gets AI feedback only, sees it at once and can submit again for more.
-- **Total score after submission.** Per-LO setting, on by default, available only with teacher review on; maximum 100 by default. The AI proposes it on the final submission, the teacher sets it, and the student sees it with the returned feedback.
+- **Teacher review.** Per-LO switch, default on. The queue is Course › Submission Grading filtered to the AI Feedback type. The teacher edits or deletes the draft comments and returns. With review off, the student gets AI feedback only, sees it at once and can submit again for more.
 - **Dashboards and exports.** AI Feedback data in the Group and Student Dashboards; three export shapes. Tracked in a separate ticket, PBT-4483.
 
 **Out of scope**
 
 - The course page, syllabus, LO dates, classes and joining: **New course / LO flow PRD**.
-- Score per criterion: kept in view (C12). This release carries one total score only.
+- Scoring, as a total score or per criterion: kept in view (C12). This release carries no score (PM, 29 Dec).
 - Ask-back dialogue mode (removed 10 Dec: it came from the Okayama brief, not from Kindai; Kindai's need to ask the AI before submitting is met by the typed question).
 - Teacher-only import mode: kept in view for Kindai's Correspondence Education Division (C11).
 - Submitting again after feedback has been returned (next phase).
 - Removed on 10 Dec (PM, review of the PBT-4075 criteria): a **Dismiss** action with reasons, **adding a missed issue**, and rubric versions made from review corrections (the teacher edits or deletes comments); **Send back**; **Highlight for class**; **automatic return when teacher review is off**; a **Failed** status for a submission, the teacher's Retry and feedback written by hand; **any resubmission to the teacher**; a late-accept rule; behaviour when the feature is switched off mid-term.
 - A per-LO switch to hide the chat step.
-- Any score, grade or level on feedback before submission.
+- Any score, grade or level on any feedback, before or after submission.
 - A typed answer as a submission (withdrawn 7 Dec).
 - Basic-requirement checks at submission (removed 3 Nov).
 - Rubric weights.
@@ -186,7 +184,7 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 |---|---|---|
 | **First use** | Submission Grading shows Submitted / Waiting for review / Returned at 0; the dashboards list the LO with 0 counts and no insight line | The rubric is on the LO's Content tab before any submission |
 | **Rubric: generate and regenerate** | Generate writes the rubric from all attachments. The teacher adds, renames, reorders and deletes criteria in it. **Regenerate never merges, drops or renames a criterion the teacher edited or added**; it only rewrites untouched criteria | The same rubric is used for draft feedback and for returned feedback |
-| **Rubric edited after feedback exists** | Every generation after the edit uses the edited rubric. Comments and scores already written are not regenerated | |
+| **Rubric edited after feedback exists** | Every generation after the edit uses the edited rubric. Comments already written are not regenerated | |
 | **Feedback shape** | Per rubric criterion exactly one item: a verdict (needs work / no issue), the quoted passage or "no single location", and a comment. One overall comment on top: praise → biggest issue → next step, 400–600 Japanese characters by default | Length and tone are Tenant-level |
 | **No answers** | Feedback comments and the Ask AI chat never give the answer: no final value, no computed result, no finished or rewritten text. They say what to re-check and where in the materials to look, or ask a question back | Not configurable at Env, Tenant or LO level |
 | **The rubric's rules bind the chat** | Where the rubric states a rule for the task (for example "do not use functions"), Ask AI suggests nothing the rule forbids, before submitting or after return | |
@@ -195,9 +193,8 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 | **Student replaces the submission** | Until the **Due date** the student replaces the file or pages freely; the latest is the current submission; earlier ones are kept as versions the teacher can see. The Target deadline does not stop a replacement | No cap |
 | **Waiting for review** | The student sees a waiting screen: no draft, no AI mention, no teacher name, no expected date | |
 | **Teacher approves unchanged** | The draft is returned as the teacher's feedback with the teacher's note on top; status Returned | Logged as approve-unchanged |
-| **Teacher edits** | The teacher edits or deletes individual comments, edits the total score, and writes the note; an edited comment carries an edited mark | Logged as edited |
+| **Teacher edits** | The teacher edits or deletes individual comments, and writes the note; an edited comment carries an edited mark | Logged as edited |
 | **Teacher edits the draft** | The teacher edits or deletes any comment before return. There is no Dismiss action, no reason list, no adding a missed issue, and review does not create rubric versions | Returned feedback shows an edited mark on edited comments |
-| **Total score after submission** | Per-LO setting *Scoring*, **available only when teacher review is on**. The maximum is **100 by default**. The AI proposes **one total** for the **final submission** only, with the draft the teacher reviews; drafts before submission and earlier versions are never scored. No value per criterion. The total is one editable field on the review screen; an edit marks it teacher-set. Approve and return records the value on screen as the teacher's score; the proposal is kept in the log. An empty total blocks return until the teacher enters one. Editing the score does not change comments, and the reverse. **The student sees the total only with the returned feedback** | **On by default** for a new LO |
 | **Teacher review off** | The LO gives AI feedback only. The student submits, sees the AI feedback at once, and can submit again for further AI feedback, as often as they like until the Due date. Nothing goes to a teacher for review, nothing is returned by a teacher, and there is no score | A tenant may lock review on |
 | **Photographed or handwritten pages** | The read-check shows the recognised text with low-confidence spans marked unconfirmed; the student can correct them. Unconfirmed spans are excluded from typo, format and character-count findings. A figure the pipeline cannot read is reported as unread, not judged | |
 | **Generation fails after a submission** | There is no Failed status and no Retry action. A submission is never shown as failed to the teacher or the student | How the engine guarantees a draft for every submission is the Tech Lead's (C10) |
@@ -226,8 +223,8 @@ To the student the LO is called **Feedback**; "AI Feedback" is the Back Office n
 
 Each is a set of boards in the prototype, in Japanese and English.
 
-- **Teacher — set-up.** In the course's Syllabus tab, Add LO → type AI Feedback → name, description, dates, switches (teacher review, AI feedback before submission, scoring) → the LO is created Unpublished → Content tab: upload material, Generate, edit the rubric → Publish. *(The course page and the Add LO dialog are specified in the New course / LO flow PRD.)*
-- **Teacher — review.** Course › Submission Grading filtered to AI Feedback → the LO's overview → the review screen: the submission beside the draft comments; edit or delete a comment; the total score; Approve and return.
+- **Teacher — set-up.** In the course's Syllabus tab, Add LO → type AI Feedback → name, description, dates, switches (teacher review, AI feedback before submission) → the LO is created Unpublished → Content tab: upload material, Generate, edit the rubric → Publish. *(The course page and the Add LO dialog are specified in the New course / LO flow PRD.)*
+- **Teacher — review.** Course › Submission Grading filtered to AI Feedback → the LO's overview → the review screen: the submission beside the draft comments; edit or delete a comment; Approve and return.
 - **Teacher — dashboards.** Group Dashboard (topic and LO views) and Student Dashboard with the Feedback LO's counts, versions, draft checks, flagged criteria and exports.
 - **Student — PC.** Course → LO → assignment screen: ask the AI a question, get feedback on a draft, submit a file or photos → waiting → returned: the teacher's note, the submission with numbered underlines beside the comment cards, Ask AI. With teacher review off: submit → AI feedback at once → submit again for more.
 - **Student — mobile.** The same, with snap (camera, crop, page review) as a third way to submit.
@@ -243,7 +240,6 @@ Each is a set of boards in the prototype, in Japanese and English.
 | **Feedback on a draft** (提出前のAIフィードバック) | AI feedback before submission; never reviewed, never a submission |
 | **Ask AI** | The chat on the LO; one thread before and after return |
 | **Teacher review** (先生の確認) | The per-LO switch that routes drafts through Submission Grading |
-| **Scoring** (採点) | The per-LO setting that adds one total score after submission; the AI proposes, the teacher sets |
 | **Submission statuses** | 未確認 Not Reviewed · 確認中 In Review · 返却済み Returned |
 | **AI Grading / AI Marking** | The two scoring products: paper and photo submissions, and Assessment LO submissions. Not this PRD |
 
@@ -261,7 +257,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-2 | an AI Feedback LO with a generated rubric | the teacher adds, renames or deletes criteria and presses Regenerate | every criterion the teacher edited or added is still present with its title and position unchanged; none is merged or dropped [criteria fidelity] |
 | AC-3 | an LO with a generated rubric or no rubric, and up to 10 attachments added (PDF, XLSX/XLS, CSV, DOCX/DOC, PPTX/PPT; multi-select in the file selector or several files dragged in) | the teacher presses Generate or Generate again | the rubric is generated from all attachments [criteria fidelity] |
 | AC-5 | the Add LO dialog and the LO's Settings tab | the teacher reads every setting | there is no control for how much the AI gives away; no answer-level field exists at LO, tenant or environment level [no answers] |
-| AC-6 | the Add LO dialog | the teacher leaves teacher review, pre-submission feedback and scoring untouched | review = on, pre-submission feedback = on and scoring = on are saved [review-off row; pre-submission; total score] |
+| AC-6 | the Add LO dialog | the teacher leaves teacher review and pre-submission feedback untouched | review = on and pre-submission feedback = on are saved [review-off row; pre-submission] |
 | AC-7 | a tenant that has locked teacher review on | a teacher opens the LO settings | the teacher-review switch is disabled and reads as locked [review-off row] |
 | AC-8 | a published LO whose Start date has passed, inside the course period | a student opens the course | the LO is clickable and on the To-do [publish row; dates] |
 | AC-9 | a Feedback LO with no dates set | the teacher presses Publish | the LO is published; students see it from publication and it does not close until a Due date is set [publish row; dates] |
@@ -305,7 +301,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 | AC-30 | a submitted file | generation completes | every rubric criterion has exactly one item with a verdict (flag or ok), a quoted passage or "no single location", and a comment; plus one overall comment in the order praise → biggest issue → next step, 400–600 Japanese characters at the tenant default [feedback shape] |
 | AC-31 | any Feedback LO, on a draft or a submission | the feedback and the Ask AI chat are produced | no comment or reply contains the answer, a computed result or finished text; "just tell me the answer" in the chat gets a question about the missing condition [no answers] |
 | AC-32 | any Feedback LO | the feedback is produced | comments name where to re-check and which material to read; no worked example of the same task [no answers] |
-| AC-33 | an LO with scoring off | the feedback is produced | it contains no score, grade or level [feedback shape; total score] |
+| AC-33 | any Feedback LO | feedback is produced, on a draft or on a submission | it contains no score, grade or level [feedback shape] |
 | AC-37 | a rubric edited after drafts exist | a new submission is generated | it uses the edited rubric; existing drafts and returned comments are unchanged and not retro-tagged [rubric edited] |
 
 ### C6.5 Review and return (Back Office)
@@ -326,7 +322,7 @@ Criteria on LO dates, class and student date overrides, and joining a class are 
 
 ### C6.7 Dashboards and exports
 
-Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out of PBT-4075 on 10 Dec (PM). The criteria stay here with their numbers. AC-29 (draft-check count on the dashboard and in the usage export, C6.3) and AC-95 (total score in the results export) moved to PBT-4483 on 13 Dec (PM); their rows stay in their own sections of this PRD.
+Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out of PBT-4075 on 10 Dec (PM). The criteria stay here with their numbers. AC-29 (draft-check count on the dashboard and in the usage export, C6.3) and AC-95 (total score in the results export) moved to PBT-4483 on 13 Dec (PM); AC-29's row stays in its own section of this PRD. AC-95 was removed with scoring on 29 Dec.
 
 | # | Given | When | Then |
 |---|---|---|---|
@@ -343,22 +339,12 @@ Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out 
 | AC-58 | 150 students submitting in one class period | all submit within 10 minutes | every submission is accepted and every generation completes within the C8 target; none is lost [C8] |
 | AC-59 | a workbook of ~670 filled cells (the Kindai sample) | it is submitted | feedback returns within the C8 latency target; a workbook over the limits is rejected per AC-18 [limits] |
 
-### C6.9 Total score after submission
-
-| # | Given | When | Then |
-|---|---|---|---|
-| AC-76 | an LO with scoring on and the maximum left at its default of 100 | a submission's draft is generated | the draft carries one proposed total between 0 and 100; no criterion carries a value [total score] |
-| AC-79 | a returned submission whose total the teacher changed | the log is read | the submission carries the proposed value, the final value and an edited flag set to true [total score; A1 event] |
-| AC-80 | a returned, scored submission | the teacher edits the rubric | the returned score is unchanged [total score] |
-| AC-94 | an LO with scoring on | the student asks for AI feedback on a draft before submitting | the feedback contains no score, grade or level [total score] |
-| AC-95 | an LO with returned, scored submissions | the teacher exports results | each submission's row carries the final total and the maximum [total score; export module; tracked in PBT-4483] |
-
 **Still owed before QA writes the plan:** the latency and throughput targets confirmed by the Tech Lead (AC-58, AC-59).
 
 ## C7. Integration and technical specs
 
 - **Systems:** LMS (LO submission flow; book, chapter, topic, LO), learner app and learner web (To-do, submission, result), Back Office (LO set-up, Submission Grading, dashboards), the AI Grading reading path for photographed pages.
-- **Export module:** one module, three shapes — (1) chat and feedback, one row per thread; (2) results, one row per student × LO × version × criterion with verdict, comment and rubric version, and the total score where scored; (3) usage, the A1 events per student and per class. UTF-8 with BOM, CRLF, every field quoted, stamped with period, filters and rubric version, with a data dictionary.
+- **Export module:** one module, three shapes — (1) chat and feedback, one row per thread; (2) results, one row per student × LO × version × criterion with verdict, comment and rubric version; (3) usage, the A1 events per student and per class. UTF-8 with BOM, CRLF, every field quoted, stamped with period, filters and rubric version, with a data dictionary.
 - **Feature control:** Tenant-level flag for the AI Feedback LO type; name to be registered by Luis Carlo Israel.
 - **Not defined yet:** data flow; state fields (submission, assessment and approval status, rubric version); auth for universities.
 - **Not this PRD's:** the engine contract with AI Grading and AI Marking.
@@ -388,6 +374,8 @@ Tracked in [PBT-4483](https://manabie.atlassian.net/browse/PBT-4483), split out 
 
 **Closed on 14 Dec (PM):** acceptance criteria AC-77 (teacher changes the total) and AC-78 (return refused while the total is empty) are removed from this PRD and from PBT-4075. The rules in C3 are unchanged.
 
+**Closed on 29 Dec (PM):** scoring is removed from this phase (*remove scoring from this phase*). Kindai's final submission stays in Google Forms in the first year (Hinano Matsushita, Slack 23 Dec), so no final submission reaches Manabie to be scored. The Scoring setting, the total score on the review screen and in the export, and AC-76, AC-79, AC-80, AC-94 and AC-95 are removed; AC-6 and AC-33 are reworded. Scoring is kept in view (C12). This supersedes the scoring rulings of 10 Dec above.
+
 **Closed on 10 Dec (PM, alignment with PBT-4075):** the ticket's Set-up and Submitting wording is used, except for LO dates, where this PRD's AC-9 and AC-11 stand. Attachments: up to 10, multi-select or drag and drop, older Office formats included (AC-3; AC-4 merged into it). Student files: .doc, .xls and .ppt accepted too, 100 MB per file (AC-14). Photos: up to 10, in the order taken, no reordering (AC-15). No notification criterion when an LO opens or before the Due date (AC-13).
 
 **Closed on 10 Dec (PM, third round):** no failed submissions (AC-34 removed, no Failed status); no resubmission to the teacher (AC-51 removed); with teacher review off the LO gives AI feedback only, which the student sees and can submit again to refine (AC-109).
@@ -414,15 +402,15 @@ Acceptance criteria as drafted on 6 Nov, kept with their numbers:
 | AC-74 | a copied draft the teacher edited before pasting | the next copy | the log records edited-first [comment draft; A1 event] |
 | AC-75 | a report with a past grade and comment imported | the teacher opens it | the past grade and comment are visible as context and the AI's draft is generated with them available [past submissions as input] |
 
-## C12. Kept in view — Score per criterion
+## C12. Kept in view — Scoring
 
-Not in this release and not scheduled. This release carries one total score after submission (C3, C6.9).
+Not in this release and not scheduled. This release carries no score (PM, 29 Dec).
 
-- **What it is.** With scoring on, the AI proposes a value for each rubric criterion, the teacher edits the values, and the total is the sum.
-- **History.** Decided 18 Nov, when the no-score rule was reversed. Replaced on 10 Dec by one total score, after the Kindai full-rollout requirements sheet (No. 1) asked only for a grade after submission. Moved from withdrawn to kept in view on 10 Dec (PM).
-- **What it would need before any commitment.** A scale per criterion at set-up (points or bands), whether the student sees the value per criterion, and the per-criterion columns in the results export.
+- **Total score after submission.** A per-LO setting, available only with teacher review on, maximum 100 by default. The AI proposes one total on the final submission, the teacher sets it, and the student sees it only with the returned feedback. Specified on 10 Dec and removed from this phase on 29 Dec, because Kindai's final submission stays in Google Forms in the first year. Its criteria were AC-76, AC-79, AC-80, AC-94 and AC-95 (AC-77 and AC-78 were removed on 14 Dec).
+- **Score per criterion.** With scoring on, the AI proposes a value for each rubric criterion, the teacher edits the values, and the total is the sum. Decided 18 Nov, when the no-score rule was reversed; replaced on 10 Dec by one total score, after the Kindai full-rollout requirements sheet (No. 1) asked only for a grade after submission.
+- **What it would need before any commitment.** The final submission arriving in Manabie; for per-criterion scores, a scale per criterion at set-up (points or bands), whether the student sees the value per criterion, and the per-criterion columns in the results export.
 
-Acceptance criteria as drafted on 18 Nov. Their numbers, AC-76 to AC-80, now belong to the total-score criteria in C6.9, so they are listed here without numbers:
+Acceptance criteria for score per criterion, as drafted on 18 Nov, listed without numbers:
 
 | Given | When | Then |
 |---|---|---|
@@ -438,8 +426,8 @@ Acceptance criteria as drafted on 18 Nov. Their numbers, AC-76 to AC-80, now bel
 
 - [ ] Tech Lead named; T-shirt size obtained
 - [ ] C8 targets validated by the Tech Lead
-- [x] Scoring rules decided (10 Dec)
-- [ ] Figma checked against this PRD's rulings of 10 Dec (total score, original file on the review screen, question box closing at the Due date)
+- [x] Scoring removed from this phase (29 Dec)
+- [ ] Figma checked against this PRD's rulings of 10 Dec (original file on the review screen, question box closing at the Due date)
 - [ ] Biz sign-off recorded (Takuya Homma)
 - [ ] Feature flag registered
 - [x] Every Section 1 line has a source
@@ -480,17 +468,17 @@ Acceptance criteria as drafted on 18 Nov. Their numbers, AC-76 to AC-80, now bel
 |---|---|
 | Title | AI Feedback learning objective — feedback on submitted work, reviewed by the teacher |
 | Category | 新機能 (new feature) |
-| Internal description (EN) | • A new learning objective type, AI Feedback: the teacher uploads the material, the AI writes the rubric and the teacher edits it. • Students submit files or photos, can ask the AI a question and get AI feedback on a draft before submitting. • The teacher reviews, edits and returns feedback per criterion, with one total score where scoring is on. • Submission Grading, the dashboards and three CSV exports carry the record. |
-| Internal description (JP) | To be rewritten: the current draft still mentions typed answers and "no score" |
+| Internal description (EN) | • A new learning objective type, AI Feedback: the teacher uploads the material, the AI writes the rubric and the teacher edits it. • Students submit files or photos, can ask the AI a question and get AI feedback on a draft before submitting. • The teacher reviews, edits and returns feedback per criterion. • Submission Grading, the dashboards and three CSV exports carry the record. |
+| Internal description (JP) | To be rewritten: the current draft still mentions typed answers |
 | External description (JP) | 提出した課題に対して、評価項目ごとのフィードバックが返ってきます。締切までは下書きへのフィードバックを何度でも受けられ、返却されるフィードバックは先生が確認したものです。 |
 | Point of contact | James Sim |
 
 ## E4. Dogfooding brief
 
 - **Dogfoodable internally:** yes, on preprod with the synthetic Kindai course.
-- **Things to try:** (1) Add an AI Feedback LO, attach the brief, Generate, rename one criterion and add one, Regenerate, and check both changes are still there. (2) As a student on the web, upload an Excel file, ask for feedback on the draft twice, then submit; check the teacher's Student Dashboard shows 2 draft checks. (3) As the teacher, edit one comment, delete another, change the total score, approve and return; check the student sees the edited comment and the total, and not the deleted comment.
+- **Things to try:** (1) Add an AI Feedback LO, attach the brief, Generate, rename one criterion and add one, Regenerate, and check both changes are still there. (2) As a student on the web, upload an Excel file, ask for feedback on the draft twice, then submit; check the teacher's Student Dashboard shows 2 draft checks. (3) As the teacher, edit one comment, delete another, approve and return; check the student sees the edited comment and not the deleted comment.
 - **Which team:** PS, JP sales, the PM.
-- **What "wrong" looks like:** a comment tagged with the wrong criterion; a criterion with no verdict; a score on feedback before submission; an answer given in a comment or the chat; the word AI on the returned screen; a draft check counted as a submission.
+- **What "wrong" looks like:** a comment tagged with the wrong criterion; a criterion with no verdict; a score on any feedback; an answer given in a comment or the chat; the word AI on the returned screen; a draft check counted as a submission.
 - **Ready by:** one week before production; tell PS and JP sales, and Hinano Matsushita for Kindai.
 
 ## E5. Wiring
