@@ -8644,7 +8644,7 @@ GS_FORM = "https://forms.gle/kZ3example8Qd"
 GS_EN = dict(
     gs_t1="Share to Classroom — the LO: the link students open and the Share to Classroom button",
     gs_t2="Share to Classroom — Google's pop-up: choose the class, check the assignment, post",
-    gs_t3="Share to Classroom — the student: two independent links in the Classroom assignment",
+    gs_t3="Share to Classroom — the student: the Classroom assignment and the final submission in Google Forms",
     gs_sec="Google Classroom", gs_sec_sub="For classes that run in Google Classroom and collect the final submission in Google Forms.",
     gs_f_form="Final submission link", gs_f_form_h="Optional. Paste the Google Form (or any page) where students hand in their final version. It is added to the instructions sent to Classroom.",
     gs_f_url="Link students open", gs_f_url_h="Opens this assignment in Manabie on the web. Students who are not signed in see Kindai's sign-in page first.",
@@ -8659,7 +8659,7 @@ GS_EN = dict(
     gs_g_pre=["The teacher signs in with their Google Workspace for Education account.", "The assignment form opens once the class is chosen, because Manabie sends the type as assignment.", "Filled in by Manabie: the title, the instructions and the attached link.", "Added by the teacher in this pop-up: the Google Form link, in the instructions."],
     gs_s_h_cl="Classroom: the assignment", gs_s_h_login="Manabie: sign in", gs_s_h_fb="Manabie: AI Feedback", gs_s_h_form="Google Forms: submit",
     gs_s_h_a="From the Manabie link — optional, at any time, as often as the student likes", gs_s_h_b="From the Form link — the final submission, at any time",
-    gs_s_note="The two links in the Classroom assignment are independent, not steps. A student can submit the Google Form without opening Manabie, and can use AI Feedback before or after.",
+    gs_s_note="The final submission goes through the Form link in the Classroom assignment. It is not a step after Manabie: a student can submit at any time.",
     gs_s_cl_bar="Google Classroom (wireframe)", gs_s_posted="Posted by Prof. Yasumoto", gs_s_open="Open in Manabie", gs_s_form="Google Forms (wireframe)",
     gs_s_login_h="Sign in to Kindai University", gs_s_google="Sign in with Google", gs_s_or="or", gs_s_id="User ID", gs_s_pw="Password", gs_s_login="Sign in", gs_s_login_n="Google sign-in only: no User ID and password form. The Organization ID screen is skipped, because the link carries the organisation.",
     gs_s_fb_bar="AI Feedback", gs_s_fb_ask="Ask the AI a question", gs_s_fb_draft="Get AI feedback on a draft", gs_s_fb_n="After sign-in the student lands on this assignment (or on their assignment list in the simpler version; not decided).",
@@ -8668,7 +8668,7 @@ GS_EN = dict(
 GS_JA = dict(
     gs_t1="Classroomで共有 — LO：学生が開くリンクと「Classroomで共有」ボタン",
     gs_t2="Classroomで共有 — Googleのポップアップ：クラスを選び、課題を確認して投稿",
-    gs_t3="Classroomで共有 — 学生：Classroomの課題にある2つの独立したリンク",
+    gs_t3="Classroomで共有 — 学生：Classroomの課題とGoogleフォームでの最終提出",
     gs_sec="Google Classroom", gs_sec_sub="Google Classroomで授業を運営し、最終提出をGoogleフォームで集めるクラス向けです。",
     gs_f_form="最終提出リンク", gs_f_form_h="任意。学生が最終版を提出するGoogleフォーム（または任意のページ）のURLを貼り付けます。Classroomに送る説明に追加されます。",
     gs_f_url="学生が開くリンク", gs_f_url_h="この課題をManabie（Web）で開きます。ログインしていない学生には、先に近畿大学のログイン画面が表示されます。",
@@ -8683,7 +8683,7 @@ GS_JA = dict(
     gs_g_pre=["先生は自分のGoogle Workspace for Educationアカウントでログインします。", "Manabieが種類をassignmentで送るため、クラスを選ぶと課題の作成画面が開きます。", "Manabieが入力するもの：タイトル、説明、添付リンク。", "先生がこのポップアップで追加するもの：説明の中のGoogleフォームのリンク。"],
     gs_s_h_cl="Classroom：課題", gs_s_h_login="Manabie：ログイン", gs_s_h_fb="Manabie：AIフィードバック", gs_s_h_form="Googleフォーム：提出",
     gs_s_h_a="Manabieのリンクから — 任意。いつでも、何度でも使えます", gs_s_h_b="フォームのリンクから — 最終提出。いつでも提出できます",
-    gs_s_note="Classroomの課題にある2つのリンクは独立しており、順番に行う手順ではありません。学生はManabieを開かずにGoogleフォームで提出でき、AIフィードバックは提出の前でも後でも使えます。",
+    gs_s_note="最終提出は、Classroomの課題にあるフォームのリンクから行います。Manabieの後に行う手順ではなく、学生はいつでも提出できます。",
     gs_s_cl_bar="Google Classroom（ワイヤーフレーム）", gs_s_posted="保本先生が投稿", gs_s_open="Manabieで開く", gs_s_form="Googleフォーム（ワイヤーフレーム）",
     gs_s_login_h="近畿大学にログイン", gs_s_google="Googleでログイン", gs_s_or="または", gs_s_id="ユーザーID", gs_s_pw="パスワード", gs_s_login="ログイン", gs_s_login_n="Googleログインのみで、ユーザーIDとパスワードの入力欄はありません。リンクに組織が含まれているため、組織IDの入力画面も表示されません。",
     gs_s_fb_bar="AIフィードバック", gs_s_fb_ask="AIに質問する", gs_s_fb_draft="下書きのAIフィードバック", gs_s_fb_n="ログイン後、学生はこの課題に移動します（簡易版では課題一覧。未決定）。",
@@ -8781,7 +8781,8 @@ def gs_google(S, L):
 
 def gs_student(S, L):
     """K3 — the student's path: the Classroom assignment, Kindai's sign-in with Google (no Organization ID
-    screen), the AI Feedback assignment, then back to Classroom and the Google Form."""
+    screen), the AI Feedback assignment, then back to Classroom and the Google Form.
+    29 Dec (PM): the Manabie path (sign-in, AI Feedback) is removed from this board; the Form submission is not a step after it."""
     def win(bar, inner):
         return f'<div class="gs-wbar"><span>{bar}</span></div><div class="gs-wbody">{inner}</div>'
     def head(h, sub):
@@ -8790,22 +8791,15 @@ def gs_student(S, L):
         return f'<div class="gs-box" style="display:flex;gap:10px;align-items:center;{extra}">{mi(icon, 20, "#1976D2")}{text}</div>'
     cl = win(S["gs_s_cl_bar"], head(S["nf_lo"], S["gs_s_posted"]) + f'<div style="font-size:13px;line-height:1.6">{gs_body_text(S)}</div>'
              f'<div class="gs-box fill" style="display:flex;gap:10px;align-items:center">{mi("link", 20, "#1976D2")}<span><b style="font-weight:500">{S["gs_s_open"]}</b><br><span style="font-size:11px;color:#616161">learner.manabie.io</span></span></div>')
-    lg = win("Manabie", f'<div style="font-size:17px;font-weight:500;text-align:center;margin-top:8px">{S["gs_s_login_h"]}</div>'
-             f'<div class="gs-gbtn" style="border-color:#1976D2;color:#1976D2">{mi("person", 20)}{S["gs_s_google"]}</div>'
-             '')
-    fb = win(S["gs_s_fb_bar"], head(S["nf_lo"], S["t_course_name"]) + tile("spark", S["gs_s_fb_ask"]) + tile("rateReview", S["gs_s_fb_draft"]))
     fm = win(S["gs_s_form"], head(S["gs_s_form_h"], S["nf_lo"]) + tile("cloudUp", S["gs_s_form_file"], "border-style:dashed")
              + f'<span class="gs-pbtn" style="align-self:flex-start">{S["gs_s_form_send"]}</span>')
     def col(h, w, cap="", width=300, height=300):
         return (f'<div class="gs-col" style="width:{width}px"><span class="gs-step">{h}</span><div class="gs-win" style="height:{height}px">{w}</div>'
                 + (f'<div class="gs-cap" style="max-width:{width}px">{cap}</div>' if cap else "") + '</div>')
-    arrow = f'<span style="align-self:center;color:#9E9E9E;font-size:28px;margin-top:20px">→</span>'
-    path_a = (f'<div class="gs-path"><div class="gs-ph">{S["gs_s_h_a"]}</div><div style="display:flex;gap:20px;align-items:flex-start">'
-              f'{col(S["gs_s_h_login"], lg, S["gs_s_login_n"], height=238)}{arrow}{col(S["gs_s_h_fb"], fb, S["gs_s_fb_n"], height=238)}</div></div>')
     path_b = (f'<div class="gs-path"><div class="gs-ph">{S["gs_s_h_b"]}</div><div style="display:flex;gap:20px;align-items:flex-start">'
               f'{col(S["gs_s_h_form"], fm, S["gs_s_back_n"], height=238)}</div></div>')
     body = (f'<style>{GS_CSS}</style><div class="gs-stage" style="padding:18px 40px;gap:10px"><div class="gs-note">{S["gs_s_note"]}</div><div style="display:flex;gap:36px;align-items:flex-start">'
-            f'{col(S["gs_s_h_cl"], cl, "", width=340, height=420)}<div style="display:flex;flex-direction:column;gap:12px;flex:1">{path_a}{path_b}</div></div></div>')
+            f'{col(S["gs_s_h_cl"], cl, "", width=340, height=420)}<div style="display:flex;flex-direction:column;gap:12px;flex:1">{path_b}</div></div></div>')
     return tpage(S, "K-Student", S["t_titles"]["gs3"], body)
 
 for _n, _b in (("K-Share", gs_setup), ("K-Google", gs_google), ("K-Student", gs_student)):
@@ -8987,7 +8981,7 @@ ttitles.append("N6 · Student app — joining a class: scan the QR or enter the 
 ttitles.append("H1 · Hierarchy of dates — today, proposed for AI Feedback, and Moodle and Canvas for comparison")
 ttitles.append("K1 · Share to Classroom — the LO: the link students open and the Share to Classroom button; the flow")
 ttitles.append("K2 · Share to Classroom — Google's pop-up (wireframe): choose the class, check the pre-filled assignment, post")
-ttitles.append("K3 · Share to Classroom — the student: from the Classroom assignment, AI Feedback in Manabie (Google sign-in) and the Google Form are two independent links")
+ttitles.append("K3 · Share to Classroom — the student: the Classroom assignment, and the final submission through its Google Form link at any time")
 _TT = dict(zip(TSCREENS, ttitles)); _TI = {x: i for i, x in enumerate(TSCREENS)}
 TSCREENS[:] = [x for x in TSCREENS if x not in RETIRED]
 ttitles = [_TT[x] for x in TSCREENS]

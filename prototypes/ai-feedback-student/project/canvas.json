@@ -2,7 +2,7 @@
   "v": 3,
   "createdOnFiles": {
     "v": 1,
-    "at": "2026-12-29T06:49:42Z"
+    "at": "2026-12-29T06:51:48Z"
   },
   "title": "AI Feedback — Back Office + Student Prototype",
   "launch": {
@@ -439,7 +439,7 @@
       "y": 5400,
       "w": 1440,
       "h": 900,
-      "title": "K3 · Share to Classroom — the student: from the Classroom assignment, AI Feedback in Manabie (Google sign-in) and the Google Form are two independent links (JA)",
+      "title": "K3 · Share to Classroom — the student: the Classroom assignment, and the final submission through its Google Form link at any time (JA)",
       "is_interactive": true
     },
     "T-Material-en.dc.html": {
@@ -599,7 +599,7 @@
       "y": 7000,
       "w": 1440,
       "h": 900,
-      "title": "K3 · Share to Classroom — the student: from the Classroom assignment, AI Feedback in Manabie (Google sign-in) and the Google Form are two independent links (EN)",
+      "title": "K3 · Share to Classroom — the student: the Classroom assignment, and the final submission through its Google Form link at any time (EN)",
       "is_interactive": true
     },
     "P-Dialog.dc.html": {
